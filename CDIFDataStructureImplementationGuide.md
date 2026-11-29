@@ -185,8 +185,8 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 ### cdi:has_DataStructureComponent
 
-* **Cardinality:** Required (≥1)
-* **Content:** array; each item is one of `cdif:IdentifierComponent`, `cdif:VariableDescriptorComponent`, `cdif:VariableValueComponent`, `cdif:AttributeComponent`.
+* **Cardinality:** Required (≥3): exactly one `cdif:IdentifierComponent`, exactly one `cdif:VariableDescriptorComponent` and exactly one `cdif:VariableValueComponent`, plus zero or more `cdif:AttributeComponent`.
+* **Content:** array; each item is one of `cdif:IdentifierComponent`, `cdif:VariableDescriptorComponent`, `cdif:VariableValueComponent`, `cdif:AttributeComponent`. The three required components must be given inline: the schema recognises a component by its `@type`, which an `@id` reference does not carry, so a reference cannot count as one of them. Attribute components may be given inline or as `@id` references. (The Wide and Dimensional layouts accept references for any component.)
 * **Description:** a list of data structure component object that associate variable with their roles in the data structure
 
 ( cdi:LongDataStructure inherits `cdif:has_PrimaryKey` and `cdif:has_ForeignKey` from `cdi:DataStructure`.)

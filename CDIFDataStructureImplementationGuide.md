@@ -58,7 +58,7 @@ See also [graphical presentation of the Data Structure profile model](https://cr
 
 [^ Back to TOC](#table-of-contents)
 
-A CDIF Data Description record (the parent profile) describes *what variables* a dataset measures and *how they map to physical positions in the file*. The Data Structure profile adds another layer: *what roles those variables play in the structure of the dataset and how records are keyed*. A schema:DataDownload distribution gains a `cdi:isStructuredBy` link that points to one of four concrete structure types — `cdi:DataStructure`, `cdi:WideDataStructure`, `cdi:LongDataStructure`, or `cdi:DimensionalDataStructure` — each of which lists data-structure components (identifier, measure, attribute, dimension, variable-descriptor, variable-value). Components are typed by their role and bind to a `cdif:RepresentedVariable` (a logical variable, independent of physical layout). Primary and foreign keys reference ordered sets of represented variables.
+A CDIF Data Description record (the parent profile) describes *what variables* a dataset measures and *how they map to physical positions in the file*. The Data Structure profile adds another layer: *what roles those variables play in the structure of the dataset and how records are keyed*. A schema:DataDownload distribution gains a `cdi:isStructuredBy` link that points to one of three concrete structure types — `cdi:WideDataStructure`, `cdi:LongDataStructure`, or `cdi:DimensionalDataStructure` (subtypes of the abstract `cdi:DataStructure`) — each of which lists data-structure components (identifier, measure, attribute, dimension, variable-descriptor, variable-value). Components are typed by their role and bind to a `cdif:RepresentedVariable` (a logical variable, independent of physical layout). Primary and foreign keys reference ordered sets of represented variables.
 
 
 
@@ -84,7 +84,7 @@ An instance dataset description that includes this profile must declare conforma
 }
 ```
 
-and must include at least one `schema:distribution` of type `schema:DataDownload` whose `cdi:isStructuredBy` value is either an inline instance of one of "cdi:DataStructure", "cdi:DimensionalDataStructure", "cdi:LongDataStructure", or "cdi:WideDataStructure", or an object reference to a web-accessible instance of one of these objects. At least one such download is required, not every one: a record may also distribute documentation, a checksum file or a landing page, none of which have a structure to declare.
+and must include at least one `schema:distribution` of type `schema:DataDownload` whose `cdi:isStructuredBy` value is either an inline instance of one of "cdi:DimensionalDataStructure", "cdi:LongDataStructure", or "cdi:WideDataStructure", or an object reference to a web-accessible instance of one of these objects. At least one such download is required, not every one: a record may also distribute documentation, a checksum file or a landing page, none of which have a structure to declare.
 
 Three placements satisfy this, and any one of them is enough:
 
@@ -94,7 +94,7 @@ Three placements satisfy this, and any one of them is enough:
 
 ### Standalone DataStructure
 
-A standalone DataStructure Object is a JSON-LD document that has a root @type that is one of "cdi:DataStructure","cdi:DimensionalDataStructure", "cdi:LongDataStructure", or "cdi:WideDataStructure".  This document can be referenced for use in other metadata records using its @id identifier, which must dereference on the web to GET the DataStructure object.
+A standalone DataStructure Object is a JSON-LD document that has a root @type that is one of "cdi:DimensionalDataStructure", "cdi:LongDataStructure", or "cdi:WideDataStructure".  This document can be referenced for use in other metadata records using its @id identifier, which must dereference on the web to GET the DataStructure object.
 
 ### Other Properties
 
@@ -111,7 +111,7 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 ## cdi:isStructuredBy
 
 * **Cardinality:** Required, for at least one conforming DataDownload in a Dataset document instance. The DataDownload might be a direct child of `schema:distribution`, the `schema:result` of a WebAPI action, or a `schema:hasPart` member of a bundle distribution. Repeatable: a single file holding more than one dataset -- a NeXus file with both a dimensional view and the raw wide table -- carries an array of structures, and neither is "the" structure of the file.
-* **Content:** one of: an inline `cdi:DataStructure`, `cdi:DimensionalDataStructure`, `cdi:LongDataStructure`, or `cdi:WideDataStructure`; or an `@id` reference to a DataStructure object defined elsewhere (but accessible on the web); or an array of either.
+* **Content:** one of: an inline `cdi:DimensionalDataStructure`, `cdi:LongDataStructure`, or `cdi:WideDataStructure`; or an `@id` reference to a DataStructure object defined elsewhere (but accessible on the web); or an array of either.
 * **Description:** Links a distribution to the data structure that organizes its records.
 
 # Classes added by this profile
@@ -120,7 +120,7 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 [^ Back to TOC](#table-of-contents)
 
-* Abstract base for `cdi:DimensionalDataStructure`, `cdi:LongDataStructure`, and `cdi:WideDataStructure`. Instances should always be typed as one of those subtypes. It carries the common properties listed below; the subtypes constrain which `DataStructureComponent` kinds may appear in `cdi:has_DataStructureComponent`.
+* Abstract base for `cdi:DimensionalDataStructure`, `cdi:LongDataStructure`, and `cdi:WideDataStructure`. Instances must be typed as one of those subtypes; `cdi:DataStructure` itself may not appear in a record's `@type`, alone or beside a subtype. It carries the common properties listed below; the subtypes constrain which `DataStructureComponent` kinds may appear in `cdi:has_DataStructureComponent`.
 
 ### @type
 

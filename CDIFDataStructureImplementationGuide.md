@@ -167,7 +167,7 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 ### cdi:has_DataStructureComponent
 
 * **Cardinality:** Required (≥1)
-* **Content:** array; each item is one of `cdif:DimensionComponent`, `cdif:MeasureComponent`, `cdif:AttributeComponent`.
+* **Content:** array; each item is one of `cdif:DimensionComponent`, `cdif:MeasureComponent`, `cdif:AttributeComponent`. At least one item must be a `cdif:DimensionComponent`; a structure of measures only is not a dimensional structure. An `@id` reference also satisfies the schema, which cannot see what a reference points to, so it should point to a dimension component.
 * **Description:** a list of data structure component object that associate variable with their roles in the data structure
 
 ## 
@@ -695,17 +695,35 @@ These classes appear in the DataStructure UML model because the profile referenc
 * **Content:** string
 * **Description:** free text description of the data download process and product.
 
+### schema:contentUrl
+
+* **Cardinality:** Required, except on a bundle distribution (one also typed `schema:Collection`), which must instead list its member files in `schema:hasPart`
+* **Content:** string.uri
+* **Description:** An http URI that directly GETs the content of the distribution, in the format given by schema:encodingFormat. Equivalent to dcat:accessURL. If a bundle omits it, the Dataset must give a landing page in `schema:url`.
+
 ### schema:encodingFormat
 
 * **Cardinality:** Optional, repeatable
 * **Content:** string (MIME type)
 * **Description:** Identifier for format from a registry.
 
+### spdx:checksum
+
+* **Cardinality:** Optional
+* **Content:** spdx:Checksum (`@type`, `spdx:algorithm` and `spdx:checksumValue` required)
+* **Description:** Checksum that is a 'footprint' of the described file, to allow testing for modification.
+
 ### dcterms:conformsTo
 
 * **Cardinality:** Optional, repeatable
 * **Content:** object reference
 * **Description:** Identifier(s) for specification(s) the distribution conforms to. Recommended to enable machine-actionable data access.
+
+### schema:provider
+
+* **Cardinality:** Optional, repeatable
+* **Content:** object reference, Person, or Organization
+* **Description:** The agent responsible for access to the described resource. Use the contact for this agent to report access problems.
 
 ### cdi:isStructuredBy
 

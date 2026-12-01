@@ -707,6 +707,12 @@ These classes appear in the DataStructure UML model because the profile referenc
 * **Content:** string (MIME type)
 * **Description:** Identifier for format from a registry.
 
+### schema:contentSize
+
+* **Cardinality:** Optional
+* **Content:** string
+* **Description:** File size of the download, preferably a byte count (e.g. "245000"); a size with a unit such as "2.5 MB" is accepted.
+
 ### spdx:checksum
 
 * **Cardinality:** Optional

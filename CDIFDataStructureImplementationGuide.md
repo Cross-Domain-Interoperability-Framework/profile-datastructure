@@ -76,8 +76,10 @@ An instance dataset description that includes this profile must declare conforma
 
 ```json
 "schema:subjectOf": {
-  "@type": ["schema:Dataset", "dcat:CatalogRecord"],
+  "@id": "https://example.org/metadata/record-1",
+  "@type": ["schema:Dataset"],
   "schema:additionalType": [{"@id": "dcat:CatalogRecord"}],
+  "schema:about": {"@id": "https://example.org/dataset/1"},
   "dcterms:conformsTo": [
     {"@id": "https://w3id.org/cdif/data_structure/2.0"}
   ]

@@ -268,7 +268,7 @@
         "schema:url": {},
         "cdif:physicalDataType": {"@embed": "@always"},
         "cdif:simpleUnitOfMeasure": {"@embed": "@always"},
-        "cdif:uses": {"@embed": "@always"},
+        "cdif:uses_Concept": {"@embed": "@always"},
         "cdif:isDescribedBy_StatisticsCollection": {"@embed": "@always"},
         "cdif:function": {"@embed": "@always"},
         "cdif:platformType": {"@embed": "@always"},

@@ -344,7 +344,7 @@
         "Monochromator energy",
         "mono energy"
       ],
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {
           "@id": "xas:Monochromator_Energy"
         }
@@ -364,7 +364,7 @@
         "xas:Incident_Intensity"
       ],
       "schema:unitText": "counts",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {
           "@id": "xas:Incident_Intensity"
         }
@@ -384,7 +384,7 @@
         "xas:Fluorescence_Intensity"
       ],
       "schema:unitText": "counts",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {
           "@id": "xas:Fluorescence_Intensity"
         }
@@ -407,7 +407,7 @@
         "schema:PropertyValue"
       ],
       "schema:name": "tscaler",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {
           "@id": "xas:tscaler"
         }
@@ -420,7 +420,7 @@
         "schema:PropertyValue"
       ],
       "schema:name": "i1",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {
           "@id": "xas:i1_Variable"
         }
@@ -433,7 +433,7 @@
         "schema:PropertyValue"
       ],
       "schema:name": "i2",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {
           "@id": "xas:i2_Variable"
         }
@@ -446,7 +446,7 @@
         "schema:PropertyValue"
       ],
       "schema:name": "sum outputcounts",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {
           "@id": "xas:sum_outputcounts"
         }
@@ -459,7 +459,7 @@
         "schema:PropertyValue"
       ],
       "schema:name": "outputcounts mcal",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {
           "@id": "xas:outputcounts_mcal"
         }
@@ -472,7 +472,7 @@
         "schema:PropertyValue"
       ],
       "schema:name": "outputcounts mca2",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {
           "@id": "xas:outputcounts_mca2"
         }

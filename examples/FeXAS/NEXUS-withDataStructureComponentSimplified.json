@@ -403,7 +403,7 @@
         "schema:PropertyValue"
       ],
       "schema:name": "Incident Intensity",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {
           "@id": "xas:Incident_Intensity"
         }
@@ -416,7 +416,7 @@
         "schema:PropertyValue"
       ],
       "schema:name": "Monochromator Energy",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {
           "@id": "xas:Monochromator_Energy"
         }
@@ -429,7 +429,7 @@
         "schema:PropertyValue"
       ],
       "schema:name": "i1",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {
           "@id": "xas:i1_Variable"
         }
@@ -442,7 +442,7 @@
         "schema:PropertyValue"
       ],
       "schema:name": "i2",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {
           "@id": "xas:i2_Variable"
         }
@@ -455,7 +455,7 @@
         "schema:PropertyValue"
       ],
       "schema:name": "outputcounts mca2",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {
           "@id": "xas:outputcounts_mca2_Variable"
         }
@@ -468,7 +468,7 @@
         "schema:PropertyValue"
       ],
       "schema:name": "outputcounts mcal",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {
           "@id": "xas:outputcounts_mcal_Variable"
         }
@@ -481,7 +481,7 @@
         "schema:PropertyValue"
       ],
       "schema:name": "sum fe ka",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {
           "@id": "xas:sum_fe_ka_Variable"
         }
@@ -494,7 +494,7 @@
         "schema:PropertyValue"
       ],
       "schema:name": "sum outputcounts",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {
           "@id": "xas:sum_outputcounts_Variable"
         }
@@ -507,7 +507,7 @@
         "schema:PropertyValue"
       ],
       "schema:name": "tscaler",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {
           "@id": "xas:tscaler_Variable"
         }

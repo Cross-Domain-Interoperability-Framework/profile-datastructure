@@ -19,7 +19,7 @@ See also [graphical presentation of the Data Structure profile model](https://cr
 * [Properties added to schema:DataDownload in schema:Dataset](#properties-added-to-schemadatadownload-in-schemadataset)
 
   * [cdi:isStructuredBy](#cdiisstructuredby)
-* [Classes added by this profile](#classes-added-by-this-profile)
+* [Classes](#classes)
 
   * [cdi:DataStructure and subtypes.](#cdidatastructure-and-subtypes)
   * [cdi:DimensionalDataStructure](#cdidimensionaldatastructure)
@@ -35,14 +35,17 @@ See also [graphical presentation of the Data Structure profile model](https://cr
   * [cdif:Key](#cdifkey)
   * [cdif:ForeignKey](#cdifforeignkey)
   * [cdi:RepresentedVariable](#cdirepresentedvariable)
+* [Value types](#value-types)
+
+  * [Object reference](#object-reference)
   * [schema:Identifier](#schemaidentifier)
+  * [cdifConceptOrTerm](#cdifconceptorterm)
 * [Classes referenced from other CDIF profiles](#classes-referenced-from-other-cdif-profiles)
 
   * [dcat:CatalogRecord](#dcatcatalogrecord)
   * [schema:DataDownload](#schemadatadownload)
   * [schema:DefinedTerm](#schemadefinedterm)
   * [cdi:UnitType](#cdiunittype)
-  * [cdifConceptOrTerm](#cdifconceptorterm)
   * [cdif:DescriptorVariable](#cdifdescriptorvariable)
   * [cdif:DescriptorValueDomain](#cdifdescriptorvaluedomain)
   * [cdif:SubstantiveValueDomain](#cdifsubstantivevaluedomain)
@@ -112,23 +115,58 @@ Other properties in this profile are optional; conformance requires only that th
 
 Data Structure profile adds one property to each `schema:DataDownload` distribution item that is included in a Dataset description record. Standalone data structure description instances carry no `schema:distribution` at all: the structure is the subject of the record, not something attached to downloadable data, and a distribution there would describe a different resource than the one the record is about.
 
-## cdi:isStructuredBy
+|property|cardinality|content|
+|-|-|-|
+|`cdi:isStructuredBy`|**Required** on at least one DataDownload, repeatable|inline `cdi:DimensionalDataStructure`, `cdi:LongDataStructure` or `cdi:WideDataStructure`, or an `@id` reference; or an array of these|
+
+### cdi:isStructuredBy
 
 * **Cardinality:** Required, for at least one conforming DataDownload in a Dataset document instance. The DataDownload might be a direct child of `schema:distribution`, the `schema:result` of a WebAPI action, or a `schema:hasPart` member of a bundle distribution. Repeatable: a single file holding more than one dataset -- a NeXus file with both a dimensional view and the raw wide table -- carries an array of structures, and neither is "the" structure of the file.
 * **Content:** one of: an inline `cdi:DimensionalDataStructure`, `cdi:LongDataStructure`, or `cdi:WideDataStructure`; or an `@id` reference to a DataStructure object defined elsewhere (but accessible on the web); or an array of either.
 * **Description:** Links a distribution to the data structure that organizes its records.
 
-# Classes added by this profile
+# Classes
+
+[^ Back to TOC](#table-of-contents)
+
+The profile defines the data structure classes, the role-typed components that make up a structure, the two key classes, and the represented variable that a component binds to. `cdi:DataStructure` and `cdi:DataStructureComponent` are abstract: a record never states either type, only one of their subtypes.
+
+|class|`@type` token|role|
+|-|-|-|
+|[cdi:DataStructure](#cdidatastructure-and-subtypes)|none (abstract)|Common properties of the three layouts below.|
+|[cdi:DimensionalDataStructure](#cdidimensionaldatastructure)|`cdi:DimensionalDataStructure`|Structure of a multidimensional ("cube") dataset.|
+|[cdi:LongDataStructure](#cdilongdatastructure)|`cdi:LongDataStructure`|Structure of a long ("entity-attribute-value") dataset.|
+|[cdi:WideDataStructure](#cdiwidedatastructure)|`cdi:WideDataStructure`|Structure of a wide (one-row-per-unit) dataset.|
+|[cdi:DataStructureComponent](#cdidatastructurecomponent-abstract)|none (abstract)|Base of the role-typed components; each binds a variable to a role in the structure.|
+|[cdi:AttributeComponent](#cdiattributecomponent)|`cdi:AttributeComponent`|Qualifies observations or gives supplementary information. All three layouts.|
+|[cdi:DimensionComponent](#cdidimensioncomponent)|`cdi:DimensionComponent`|A coordinate axis. Dimensional layout only.|
+|[cdi:IdentifierComponent](#cdiidentifiercomponent)|`cdi:IdentifierComponent`|Identifies the unit a record is about. Wide and Long layouts.|
+|[cdi:MeasureComponent](#cdimeasurecomponent)|`cdi:MeasureComponent`|Holds the observed or derived values. Dimensional and Wide layouts.|
+|[cdi:VariableDescriptorComponent](#cdivariabledescriptorcomponent)|`cdi:VariableDescriptorComponent`|Says which variable a row records. Long layout only.|
+|[cdi:VariableValueComponent](#cdivariablevaluecomponent)|`cdi:VariableValueComponent`|Carries the value of that variable. Long layout only.|
+|[cdif:Key](#cdifkey)|`cdif:Key`|Ordered set of variables that uniquely identify a record. The value of `cdif:has_PrimaryKey`.|
+|[cdif:ForeignKey](#cdifforeignkey)|`cdif:ForeignKey`|Variables whose values match a key in another dataset. The value of `cdif:has_ForeignKey`.|
+|[cdi:RepresentedVariable](#cdirepresentedvariable)|`cdi:RepresentedVariable`|The logical variable a component binds to.|
+
+Values that are structures rather than classes in their own right — object references, `schema:Identifier` and the `cdifConceptOrTerm` union — are described under [Value types](#value-types). Classes this profile uses whose authoritative definitions live in other profiles are under [Classes referenced from other CDIF profiles](#classes-referenced-from-other-cdif-profiles).
 
 ## cdi:DataStructure and subtypes.
 
 [^ Back to TOC](#table-of-contents)
 
-* Abstract base for `cdi:DimensionalDataStructure`, `cdi:LongDataStructure`, and `cdi:WideDataStructure`. Instances must be typed as one of those subtypes; `cdi:DataStructure` itself may not appear in a record's `@type`, alone or beside a subtype. It carries the common properties listed below; the subtypes constrain which `DataStructureComponent` kinds may appear in `cdi:has_DataStructureComponent`.
+Abstract base for `cdi:DimensionalDataStructure`, `cdi:LongDataStructure`, and `cdi:WideDataStructure`. Instances must be typed as one of those subtypes; `cdi:DataStructure` itself may not appear in a record's `@type`, alone or beside a subtype. It carries the common properties listed below; the subtypes constrain which `DataStructureComponent` kinds may appear in `cdi:has_DataStructureComponent`.
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|array of string; one of `cdi:DimensionalDataStructure`, `cdi:LongDataStructure`, `cdi:WideDataStructure`|
+|`cdi:has_DataStructureComponent`|**Required**, repeatable (≥1)|array of `cdi:DataStructureComponent` subtype instances or `@id` references|
+|`@id`|Optional|string|
+|`cdif:has_PrimaryKey`|Optional|inline `cdif:Key` or `@id` reference|
+|`cdif:has_ForeignKey`|Optional, repeatable|array of inline `cdif:ForeignKey` or `@id` references|
 
 ### @type
 
-* **Cardinality:** Required
+* **Cardinality:** Required, Repeatable
 * **Content:** array of string. Concrete value is one of `cdi:DimensionalDataStructure`, `cdi:LongDataStructure`, `cdi:WideDataStructure`.
 
 ### @id
@@ -139,7 +177,7 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 ### cdi:has_DataStructureComponent
 
-* **Cardinality:** Required (≥1)
+* **Cardinality:** Required, Repeatable (≥1)
 * **Content:** array of `cdi:DataStructureComponent` subtype instances or `@id` references.
 * **Description:** The components that make up the data structure. The valid component subtypes depend on the concrete DataStructure subtype — see each subtype below.
 
@@ -151,7 +189,7 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 ### cdif:has_ForeignKey
 
-* **Cardinality:** Optional
+* **Cardinality:** Optional, Repeatable
 * **Content:** array of inline `cdif:ForeignKey` or `@id` references.
 * **Description:** Variables whose values identify records in a different dataset.
 
@@ -161,16 +199,21 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 [^ Back to TOC](#table-of-contents)
 
-* Structure of a multidimensional ("cube") dataset, described by dimension, measure and attribute components. Subtype of `cdi:DataStructure`.
+Structure of a multidimensional ("cube") dataset, described by dimension, measure and attribute components. Subtype of `cdi:DataStructure`.
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|array of string, contains `cdi:DimensionalDataStructure`|
+|`cdi:has_DataStructureComponent`|**Required**, repeatable (≥1)|array of `cdi:DimensionComponent`, `cdi:MeasureComponent`, `cdi:AttributeComponent` or `@id` references; at least one dimension component|
 
 ### @type
 
-* **Cardinality:** Required
+* **Cardinality:** Required, Repeatable
 * **Content:** array of string, contains `cdi:DimensionalDataStructure`.
 
 ### cdi:has_DataStructureComponent
 
-* **Cardinality:** Required (≥1)
+* **Cardinality:** Required, Repeatable (≥1)
 * **Content:** array; each item is one of `cdi:DimensionComponent`, `cdi:MeasureComponent`, `cdi:AttributeComponent`. At least one item must be a `cdi:DimensionComponent`; a structure of measures only is not a dimensional structure. An `@id` reference also satisfies the schema, which cannot see what a reference points to, so it should point to a dimension component.
 * **Description:** a list of data structure component object that associate variable with their roles in the data structure
 
@@ -178,16 +221,21 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 [^ Back to TOC](#table-of-contents)
 
-* Structure of a long ("entity-attribute-value") dataset, described by identifier, measure, attribute, variable-descriptor and variable-value components. Subtype of `cdi:DataStructure`.
+Structure of a long ("entity-attribute-value") dataset, described by identifier, measure, attribute, variable-descriptor and variable-value components. Subtype of `cdi:DataStructure`.
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|array of string, contains `cdi:LongDataStructure`|
+|`cdi:has_DataStructureComponent`|**Required**, repeatable (≥3)|array of `cdi:IdentifierComponent`, `cdi:VariableDescriptorComponent`, `cdi:VariableValueComponent` (exactly one each, inline) and `cdi:AttributeComponent`|
 
 ### @type
 
-* **Cardinality:** Required
+* **Cardinality:** Required, Repeatable
 * **Content:** array of string, contains `cdi:LongDataStructure`.
 
 ### cdi:has_DataStructureComponent
 
-* **Cardinality:** Required (≥3): exactly one `cdi:IdentifierComponent`, exactly one `cdi:VariableDescriptorComponent` and exactly one `cdi:VariableValueComponent`, plus zero or more `cdi:AttributeComponent`.
+* **Cardinality:** Required, Repeatable (≥3): exactly one `cdi:IdentifierComponent`, exactly one `cdi:VariableDescriptorComponent` and exactly one `cdi:VariableValueComponent`, plus zero or more `cdi:AttributeComponent`.
 * **Content:** array; each item is one of `cdi:IdentifierComponent`, `cdi:VariableDescriptorComponent`, `cdi:VariableValueComponent`, `cdi:AttributeComponent`. The three required components must be given inline: the schema recognises a component by its `@type`, which an `@id` reference does not carry, so a reference cannot count as one of them. Attribute components may be given inline or as `@id` references. (The Wide and Dimensional layouts accept references for any component.)
 * **Description:** a list of data structure component object that associate variable with their roles in the data structure
 
@@ -197,16 +245,21 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 [^ Back to TOC](#table-of-contents)
 
-* Structure of a wide (one-row-per-unit) dataset, described by identifier, measure and attribute components. Each record represents properties of one unit in the population. Subtype of `cdi:DataStructure`.
+Structure of a wide (one-row-per-unit) dataset, described by identifier, measure and attribute components. Each record represents properties of one unit in the population. Subtype of `cdi:DataStructure`.
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|array of string, contains `cdi:WideDataStructure`|
+|`cdi:has_DataStructureComponent`|**Required**, repeatable (≥1)|array; each item is one of `cdi:IdentifierComponent`, `cdi:MeasureComponent`, `cdi:AttributeComponent`|
 
 ### @type
 
-* **Cardinality:** Required
+* **Cardinality:** Required, Repeatable
 * **Content:** array of string, contains `cdi:WideDataStructure`.
 
 ### cdi:has_DataStructureComponent
 
-* **Cardinality:** Required (≥1)
+* **Cardinality:** Required, Repeatable (≥1)
 * **Content:** array; each item is one of `cdi:IdentifierComponent`, `cdi:MeasureComponent`, `cdi:AttributeComponent`.
 * **Description:** a list of data structure component object that associate variable with their roles in the data structure
 
@@ -216,17 +269,26 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 [^ Back to TOC](#table-of-contents)
 
-* Abstract base for the role-typed components that make up a `cdi:DataStructure`. Instances are always typed as one of the concrete subtypes below. Every component binds a `cdi:RepresentedVariable` to a role inside the structure.
+Abstract base for the role-typed components that make up a `cdi:DataStructure`. Instances are always typed as one of the concrete subtypes below. Every component binds a `cdi:RepresentedVariable` to a role inside the structure.
 
 ## cdi:AttributeComponent
 
 [^ Back to TOC](#table-of-contents)
 
-* Role given to a represented variable in the context of a data structure to qualify observations or provide other supplementary information. Permitted in all three concrete DataStructure subtypes.
+Role given to a represented variable in the context of a data structure to qualify observations or provide other supplementary information. Permitted in all three concrete DataStructure subtypes.
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|array of string, contains `cdi:AttributeComponent`|
+|`@id`|Optional|string|
+|`cdif:isDefinedBy_Variable`|Optional|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
+|`cdif:qualifies`|Optional, repeatable|array of inline `cdi:DataStructureComponent` or `@id` references|
+|`schema:identifier`|Optional|inline `schema:PropertyValue` (see [schema:Identifier](#schemaidentifier))|
+|`cdif:semantic`|Optional, repeatable|array; each item is either a string IRI or a `cdifConceptOrTerm` (object or `@id` reference)|
 
 ### @type
 
-* **Cardinality:** Required
+* **Cardinality:** Required, Repeatable
 * **Content:** array of string, contains `cdi:AttributeComponent`.
 
 ### @id
@@ -242,7 +304,7 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 ### cdif:qualifies
 
-* **Cardinality:** Optional
+* **Cardinality:** Optional, Repeatable
 * **Content:** array of inline `cdi:DataStructureComponent` or `@id` references.
 * **Description:** Reference to another variable in this dataset that this variable qualifies (provides additional context for; e.g. a measurement-channel attribute qualifying a measure variable).
 
@@ -254,7 +316,7 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 ### cdif:semantic
 
-* **Cardinality:** Optional
+* **Cardinality:** Optional, Repeatable
 * **Content:** array; each item is either a string IRI or a `cdifConceptOrTerm` (object or `@id` reference).
 * **Description:** Qualifies the purpose or use of the component via an external controlled vocabulary.
 
@@ -262,11 +324,19 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 [^ Back to TOC](#table-of-contents)
 
-* Role given to a represented variable that acts as a coordinate axis in a multidimensional structure. Used only in `cdi:DimensionalDataStructure`. Dimensions are typically categorical (codelist-valued) or quantized continuous variables (e.g., time bins).  The value domain for the represented variable associated with this component defines the dimension space.
+Role given to a represented variable that acts as a coordinate axis in a multidimensional structure. Used only in `cdi:DimensionalDataStructure`. Dimensions are typically categorical (codelist-valued) or quantized continuous variables (e.g., time bins).  The value domain for the represented variable associated with this component defines the dimension space.
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|array of string, contains `cdi:DimensionComponent`|
+|`cdif:isDefinedBy_Variable`|**Required**|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
+|`@id`|Optional|string|
+|`schema:identifier`|Optional|inline `schema:PropertyValue` (see [schema:Identifier](#schemaidentifier))|
+|`cdif:semantic`|Optional, repeatable|array; each item is either a string IRI or a `cdifConceptOrTerm`|
 
 ### @type
 
-* **Cardinality:** Required
+* **Cardinality:** Required, Repeatable
 * **Content:** array of string, contains `cdi:DimensionComponent`.
 
 ### @id
@@ -288,7 +358,7 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 ### cdif:semantic
 
-* **Cardinality:** Optional
+* **Cardinality:** Optional, Repeatable
 * **Content:** array; each item is either a string IRI or a `cdifConceptOrTerm`.
 * **Description:** a concept, defined term, string, or link (object reference) that specifies the meaning of the data structure component.
 
@@ -296,11 +366,19 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 [^ Back to TOC](#table-of-contents)
 
-* Role given to a represented variable that identifies the unit (individual) that is the subject of properties specified in the record. Used in `cdi:WideDataStructure` and `cdi:LongDataStructure`.
+Role given to a represented variable that identifies the unit (individual) that is the subject of properties specified in the record. Used in `cdi:WideDataStructure` and `cdi:LongDataStructure`.
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|array of string, contains `cdi:IdentifierComponent`|
+|`cdif:isDefinedBy_Variable`|**Required**|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
+|`@id`|Optional|string|
+|`schema:identifier`|Optional|inline `schema:PropertyValue` (see [schema:Identifier](#schemaidentifier))|
+|`cdif:semantic`|Optional, repeatable|array; each item is either a string IRI or a `cdifConceptOrTerm`|
 
 ### @type
 
-* **Cardinality:** Required
+* **Cardinality:** Required, Repeatable
 * **Content:** array of string, contains `cdi:IdentifierComponent`.
 
 ### @id
@@ -322,7 +400,7 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 ### cdif:semantic
 
-* **Cardinality:** Optional
+* **Cardinality:** Optional, Repeatable
 * **Content:** array; each item is either a string IRI or a `cdifConceptOrTerm`.
 * **Description:** a concept, defined term, string, or link (object reference) that specifies the meaning of the data structure component.
 
@@ -330,11 +408,20 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 [^ Back to TOC](#table-of-contents)
 
-* Role given to a represented variable that holds the observed or derived values of the dataset. Permitted in `cdi:DimensionalDataStructure` and `cdi:WideDataStructure`. (In `cdi:LongDataStructure` the measured value is carried by `cdi:VariableValueComponent` instead.)
+Role given to a represented variable that holds the observed or derived values of the dataset. Permitted in `cdi:DimensionalDataStructure` and `cdi:WideDataStructure`. (In `cdi:LongDataStructure` the measured value is carried by `cdi:VariableValueComponent` instead.)
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|array of string, contains `cdi:MeasureComponent`|
+|`@id`|Optional|string|
+|`cdif:isDefinedBy_Variable`|Optional|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
+|`cdif:name`|Optional, repeatable|array of string|
+|`schema:identifier`|Optional|inline `schema:PropertyValue` (see [schema:Identifier](#schemaidentifier))|
+|`cdif:semantic`|Optional, repeatable|array; each item is either a string IRI or a `cdifConceptOrTerm`|
 
 ### @type
 
-* **Cardinality:** Required
+* **Cardinality:** Required, Repeatable
 * **Content:** array of string, contains `cdi:MeasureComponent`.
 
 ### @id
@@ -350,7 +437,7 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 ### cdif:name
 
-* **Cardinality:** Optional
+* **Cardinality:** Optional, Repeatable
 * **Content:** array of string
 * **Description:** Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.
 
@@ -362,7 +449,7 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 ### cdif:semantic
 
-* **Cardinality:** Optional
+* **Cardinality:** Optional, Repeatable
 * **Content:** array; each item is either a string IRI or a `cdifConceptOrTerm`.
 * **Description:** a concept, defined term, string, or link (object reference) that specifies the meaning of the data structure component.
 
@@ -370,11 +457,20 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 [^ Back to TOC](#table-of-contents)
 
-* Role given to a represented variable that holds codes identifying *which* logical variable a given row in a long-format dataset is recording. Used only in `cdi:LongDataStructure`.
+Role given to a represented variable that holds codes identifying *which* logical variable a given row in a long-format dataset is recording. Used only in `cdi:LongDataStructure`.
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|array of string, contains `cdi:VariableDescriptorComponent`|
+|`cdif:isDefinedBy_DescriptorVariable`|**Required**|object — a `cdif:DescriptorVariable`|
+|`@id`|Optional|string|
+|`cdi:refersTo`|Optional|`@id` reference to another `cdi:DataStructureComponent`|
+|`schema:identifier`|Optional|inline `schema:PropertyValue` (see [schema:Identifier](#schemaidentifier))|
+|`cdif:semantic`|Optional, repeatable|array; each item is either a string IRI or a `cdifConceptOrTerm`|
 
 ### @type
 
-* **Cardinality:** Required
+* **Cardinality:** Required, Repeatable
 * **Content:** array of string, contains `cdi:VariableDescriptorComponent`.
 
 ### @id
@@ -402,7 +498,7 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 ### cdif:semantic
 
-* **Cardinality:** Optional
+* **Cardinality:** Optional, Repeatable
 * **Content:** array; each item is either a string IRI or a `cdifConceptOrTerm`.
 * **Description:** specifies a concept that defines the meaning of a variable.
 
@@ -410,11 +506,19 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 [^ Back to TOC](#table-of-contents)
 
-* Role given to a represented variable that carries the value of whichever logical variable the row's `VariableDescriptorComponent` identifies. Used only in `cdi:LongDataStructure`.
+Role given to a represented variable that carries the value of whichever logical variable the row's `VariableDescriptorComponent` identifies. Used only in `cdi:LongDataStructure`.
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|array of string, contains `cdi:VariableValueComponent`|
+|`@id`|Optional|string|
+|`cdif:isDefinedBy_Variable`|Optional|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
+|`schema:identifier`|Optional|inline `schema:PropertyValue` (see [schema:Identifier](#schemaidentifier))|
+|`cdif:semantic`|Optional, repeatable|array; each item is either a string IRI or a `cdifConceptOrTerm`|
 
 ### @type
 
-* **Cardinality:** Required
+* **Cardinality:** Required, Repeatable
 * **Content:** array of string, contains `cdi:VariableValueComponent`.
 
 ### @id
@@ -436,7 +540,7 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 ### cdif:semantic
 
-* **Cardinality:** Optional
+* **Cardinality:** Optional, Repeatable
 * **Content:** array; each item is either a string IRI or a `cdifConceptOrTerm`.
 * **Description:** specifies a concept that defines the meaning of a variable.
 
@@ -444,12 +548,19 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 [^ Back to TOC](#table-of-contents)
 
-* An ordered set of variables whose values uniquely identify a record in the dataset. This is the same `cdif:Key` that `cdif:has_PrimaryKey` takes at dataset level — there is no separate `cdif:PrimaryKey` class, so a structure-level key and a dataset-level key can be one node referenced from both places.
-* Position is **explicit**, in `cdi:value` on a `cdi:ComponentPosition` wrapper. It is not implied by array order.
+An ordered set of variables whose values uniquely identify a record in the dataset. This is the same `cdif:Key` that `cdif:has_PrimaryKey` takes at dataset level — there is no separate `cdif:PrimaryKey` class, so a structure-level key and a dataset-level key can be one node referenced from both places.
+
+Position is **explicit**, in `cdi:value` on a `cdi:ComponentPosition` wrapper. It is not implied by array order.
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|array of string, contains `cdif:Key`|
+|`cdif:isComposedOf`|**Required**, repeatable (≥1)|array of `cdi:ComponentPosition` objects|
+|`@id`|Optional|string|
 
 ### @type
 
-* **Cardinality:** Required
+* **Cardinality:** Required, Repeatable
 * **Content:** array of string, contains `cdif:Key`.
 
 ### @id
@@ -459,7 +570,7 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 ### cdif:isComposedOf
 
-* **Cardinality:** Required (≥1)
+* **Cardinality:** Required, Repeatable (≥1)
 * **Content:** array of `cdi:ComponentPosition` objects. Each requires `@type` containing `cdi:ComponentPosition`, `cdi:indexes` (an `@id` reference — an inline variable definition is **not** permitted, because the variable is declared once in `schema:variableMeasured` and referenced from the key), and `cdi:value` (1-based position, default `1`).
 * **Description:** Ordered list of `cdi:ComponentPosition` wrappers, one per key component. Each wrapper holds a `cdi:value` (the 1-based integer position, default `1`) for its position, and `cdi:indexes` (an `@id`-reference to the variable used at that position in the key -- an inline variable definition is **not** permitted)
 
@@ -467,11 +578,18 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 [^ Back to TOC](#table-of-contents)
 
-* A set of represented variables whose values match a primary key in another dataset, expressing a cross-dataset reference.
+A set of represented variables whose values match a primary key in another dataset, expressing a cross-dataset reference.
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|array of string, contains `cdif:ForeignKey`|
+|`cdif:isComposedOf`|**Required**, repeatable (≥1)|array of `cdi:ComponentPosition` objects, same shape as on `cdif:Key`|
+|`cdif:references_PrimaryKey`|**Required**|`@id` reference to a `cdif:Key` in a different dataset|
+|`@id`|Optional|string|
 
 ### @type
 
-* **Cardinality:** Required
+* **Cardinality:** Required, Repeatable
 * **Content:** array of string, contains `cdif:ForeignKey`.
 
 ### @id
@@ -481,7 +599,7 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 ### cdif:isComposedOf
 
-* **Cardinality:** Required (≥1)
+* **Cardinality:** Required, Repeatable (≥1)
 * **Content:** array of `cdi:ComponentPosition` objects, same shape as on `cdif:Key`: `@type`, `cdi:indexes` (`@id` reference only) and `cdi:value` are all required. Until 2026-09-25 only `@type` was required here, so a wrapper naming no variable and no position validated.
 * **Description:** Ordered list of `cdi:ComponentPosition` wrappers, one per key component. Each wrapper holds a `cdi:value` (the 1-based integer position, default `1`) for its position, and `cdi:indexes` (an `@id`-reference to the variable used at that position in the key -- an inline variable definition is **not** permitted)
 
@@ -495,11 +613,30 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 [^ Back to TOC](#table-of-contents)
 
-* A conceptual variable bound to a substantive value domain — *logical* in the sense that it is not tied to a particular physical data type or column position. Components in a DataStructure reference RepresentedVariables to indicate which logical variable plays which role. RepresentedVariables are the same thing across wide / long / dimensional structures, which is what lets the same dataset be presented in more than one layout.
+A conceptual variable bound to a substantive value domain — *logical* in the sense that it is not tied to a particular physical data type or column position. Components in a DataStructure reference RepresentedVariables to indicate which logical variable plays which role. RepresentedVariables are the same thing across wide / long / dimensional structures, which is what lets the same dataset be presented in more than one layout.
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|array of string, contains `cdi:RepresentedVariable`|
+|`@id`|Optional|string|
+|`cdif:name`|Optional, repeatable|array of string|
+|`cdif:displayLabel`|Optional, repeatable|array of string|
+|`cdif:definition`|Optional|string|
+|`cdif:externalDefinition`|Optional|object — reference to an external (e.g., SKOS) definition|
+|`cdif:descriptiveText`|Optional|string|
+|`schema:identifier`|Optional|inline `schema:PropertyValue` (see [schema:Identifier](#schemaidentifier))|
+|`cdif:hasIntendedDataType`|Optional|one of: string IRI, or `cdifConceptOrTerm` `@id` reference|
+|`cdif:describedUnitOfMeasure`|Optional|one of: string, `cdifConceptOrTerm` `@id` reference|
+|`cdi:simpleUnitOfMeasure`|Optional|string|
+|`cdif:unitOfMeasureKind`|Optional|one of: string, `cdifConceptOrTerm` `@id` reference|
+|`cdi:measures`|Optional|inline [`cdi:UnitType`](#cdiunittype) or `@id` reference to one|
+|`cdi:takesSubstantiveValuesFrom`|Optional|inline `cdif:SubstantiveValueDomain` or `@id` reference|
+|`cdi:takesSentinelValuesFrom`|Optional, repeatable|array of inline `cdif:SentinelValueDomain` or `@id` references|
+|`cdif:uses_Concept`|Optional, repeatable|array of inline objects or `@id` references|
 
 ### @type
 
-* **Cardinality:** Required
+* **Cardinality:** Required, Repeatable
 * **Content:** array of string, contains `cdi:RepresentedVariable`.
 
 ### @id
@@ -509,13 +646,13 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 ### cdif:name
 
-* **Cardinality:** Optional
+* **Cardinality:** Optional, Repeatable
 * **Content:** array of string
 * **Description:** string used to identify the variable in data.
 
 ### cdif:displayLabel
 
-* **Cardinality:** Optional
+* **Cardinality:** Optional, Repeatable
 * **Content:** array of string
 * **Description:** A human-readable display label for the object for use in user interfaces.
 
@@ -582,25 +719,48 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 ### cdi:takesSentinelValuesFrom
 
-* **Cardinality:** Optional
+* **Cardinality:** Optional, Repeatable
 * **Content:** array of inline `cdif:SentinelValueDomain` or `@id` references.
 * **Description:** Sentinel (missing / not-applicable) value domain(s) for this variable. Added at the Data Description profile level; not present at the Discovery level; disallowed at the Data Structure level where the property lives on the RepresentedVariable.
 
 ### cdif:uses_Concept
 
-* **Cardinality:** Optional
+* **Cardinality:** Optional, Repeatable
 * **Content:** array of inline objects or `@id` references 
 * **Description:** specifies the concept(s) that this variable expresses or aligns with.
+
+# Value types
+
+[^ Back to TOC](#table-of-contents)
+
+Structures that recur as property values in this profile but are not classes in their own right.
+
+## Object reference
+
+[^ Back to TOC](#table-of-contents)
+
+A reference to a node defined elsewhere, by its `@id`; this guide calls it an "`@id` reference". It is sealed: `@id` is required and no other property is permitted.
+
+```json
+{"@id": "https://example.org/structure/wide-1"}
+```
 
 ## schema:Identifier
 
 [^ Back to TOC](#table-of-contents)
 
-* A reusable identifier wrapper following the schema.org `schema:PropertyValue` pattern. **Union-type policy:** in CDIF profile UML models an attribute typed `schema:Identifier` / `schema:PropertyValue` is represented as a single attribute of that class. The JSON Schema requires a `schema:PropertyValue` object with `@type` and at least one of `schema:value` or `schema:url`; a plain string is not accepted at the `schema:identifier` properties documented in this guide.
+A reusable identifier wrapper following the schema.org `schema:PropertyValue` pattern. **Union-type policy:** in CDIF profile UML models an attribute typed `schema:Identifier` / `schema:PropertyValue` is represented as a single attribute of that class. The JSON Schema requires a `schema:PropertyValue` object with `@type` and at least one of `schema:value` or `schema:url`; a plain string is not accepted at the `schema:identifier` properties documented in this guide.
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|array of string, contains `schema:PropertyValue`|
+|`schema:value`|Required if no `schema:url`|string|
+|`schema:url`|Required if no `schema:value`|string (URI)|
+|`schema:propertyID`|Optional|string, or `@id` reference for a URI-shaped scheme identifier|
 
 ### @type
 
-* **Cardinality:** Required
+* **Cardinality:** Required, Repeatable
 * **Content:** array of string, contains `schema:PropertyValue`.
 
 ### schema:propertyID
@@ -621,11 +781,37 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 * **Content:** string (URI)
 * **Description:** Resolvable URL form of the identifier, e.g., `https://doi.org/10.5066/F7VX0DMQ`.
 
+## cdifConceptOrTerm
+
+[^ Back to TOC](#table-of-contents)
+
+*Authoritative definition:* [*CDIF Data Description profile*](https://github.com/Cross-Domain-Interoperability-Framework/profile-datadescription/blob/main/CDIFDataDescriptionImplementationGuide.md#cdifconceptorterm)*.*
+
+A shared `$defs` type that accepts any of: an `@id` object reference, an inline `schema:DefinedTerm`, or a `skos:Concept` as defined in the CDIF Concept Scheme profile. Used wherever a property value can be either an external controlled-vocabulary concept or an inline definedTerm.
+
+Used in this profile in `cdif:semantic`, `cdif:hasIntendedDataType`, `cdif:describedUnitOfMeasure`, `cdif:unitOfMeasureKind`, and similar slots.
+
 # Classes referenced from other CDIF profiles
 
 [^ Back to TOC](#table-of-contents)
 
 These classes appear in the DataStructure UML model because the profile references them, but their authoritative definitions live in other profiles. The property tables below are copied here so this guide stands alone (the dcat:CatalogRecord section points to the Core guide instead); the upstream definition is cited in each section header.
+
+|class|`@type` token|authoritative definition|
+|-|-|-|
+|[dcat:CatalogRecord](#dcatcatalogrecord)|`schema:Dataset` (additionalType `dcat:CatalogRecord`)|CDIF Core profile|
+|[schema:DataDownload](#schemadatadownload)|`schema:DataDownload`|CDIF Core profile|
+|[schema:DefinedTerm](#schemadefinedterm)|`schema:DefinedTerm`|CDIF Core profile|
+|[cdi:UnitType](#cdiunittype)|`cdi:UnitType`|metadataBuildingBlocks `cdifRepresentedVariable`|
+|[cdif:DescriptorVariable](#cdifdescriptorvariable)|`cdi:DescriptorVariable`|metadataBuildingBlocks `cdifDescriptorVariable`|
+|[cdif:DescriptorValueDomain](#cdifdescriptorvaluedomain)|`cdi:DescriptorValueDomain`|metadataBuildingBlocks `cdifDescriptorVariable`|
+|[cdif:SubstantiveValueDomain](#cdifsubstantivevaluedomain)|`cdif:SubstantiveValueDomain`|CDIF Data Description profile|
+|[cdif:SentinelValueDomain](#cdifsentinelvaluedomain)|`cdif:SentinelValueDomain`|CDIF Data Description profile|
+|[cdif:EnumerationDomain](#cdifenumerationdomain)|`cdif:EnumerationDomain`|CDIF Data Description profile|
+|[CdifCodelistConcept](#cdifcodelistconcept)|`skos:Concept`|CDIF Codelist profile|
+|[cdi:ValueAndConceptDescription](#cdivalueandconceptdescription)|`cdi:ValueAndConceptDescription`|CDIF Data Description profile|
+
+The `cdifConceptOrTerm` union, also defined in the Data Description profile, is described under [Value types](#cdifconceptorterm).
 
 ## dcat:CatalogRecord
 
@@ -645,7 +831,21 @@ These classes appear in the DataStructure UML model because the profile referenc
 
 *Authoritative definition:* [*CDIF Core profile*](https://github.com/Cross-Domain-Interoperability-Framework/profile-core/blob/main/CDIFCoreImplementationGuide.md#data-download)*.*
 
-* File-based access to a resource via URL. The DataDownload object provides a link to the resource content along with information about the serialization format and conventions. The Data Structure profile adds `cdi:isStructuredBy` to this class (see [Properties added](#properties-added-to-schemadatadownload-in-schemadataset) above).
+File-based access to a resource via URL. The DataDownload object provides a link to the resource content along with information about the serialization format and conventions. The Data Structure profile adds `cdi:isStructuredBy` to this class (see [Properties added](#properties-added-to-schemadatadownload-in-schemadataset) above).
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|string.uri|
+|`schema:contentUrl`|**Required**, except on a bundle distribution|string.uri|
+|`cdi:isStructuredBy`|**Required** on at least one DataDownload, repeatable|see [cdi:isStructuredBy](#cdiisstructuredby)|
+|`@id`|Optional|string.uri|
+|`schema:name`|Optional|string|
+|`schema:description`|Optional|string|
+|`schema:encodingFormat`|Optional, repeatable|string (MIME type)|
+|`schema:contentSize`|Optional|string|
+|`spdx:checksum`|Optional|spdx:Checksum (`@type`, `spdx:algorithm` and `spdx:checksumValue` required)|
+|`dcterms:conformsTo`|Optional, repeatable|object reference|
+|`schema:provider`|Optional, repeatable|object reference, Person, or Organization|
 
 ### @id
 
@@ -655,7 +855,7 @@ These classes appear in the DataStructure UML model because the profile referenc
 
 ### @type
 
-* **Cardinality:** Required — `"schema:DataDownload"`, other types optional
+* **Cardinality:** Required, Repeatable — `"schema:DataDownload"`, other types optional
 * **Content:** string.uri
 
 ### schema:name
@@ -678,7 +878,7 @@ These classes appear in the DataStructure UML model because the profile referenc
 
 ### schema:encodingFormat
 
-* **Cardinality:** Optional, repeatable
+* **Cardinality:** Optional, Repeatable
 * **Content:** string (MIME type)
 * **Description:** Identifier for format from a registry.
 
@@ -696,13 +896,13 @@ These classes appear in the DataStructure UML model because the profile referenc
 
 ### dcterms:conformsTo
 
-* **Cardinality:** Optional, repeatable
+* **Cardinality:** Optional, Repeatable
 * **Content:** object reference
 * **Description:** Identifier(s) for specification(s) the distribution conforms to. Recommended to enable machine-actionable data access.
 
 ### schema:provider
 
-* **Cardinality:** Optional, repeatable
+* **Cardinality:** Optional, Repeatable
 * **Content:** object reference, Person, or Organization
 * **Description:** The agent responsible for access to the described resource. Use the contact for this agent to report access problems.
 
@@ -716,11 +916,19 @@ These classes appear in the DataStructure UML model because the profile referenc
 
 *Authoritative definition:* [*CDIF Core profile*](https://github.com/Cross-Domain-Interoperability-Framework/profile-core/blob/main/CDIFCoreImplementationGuide.md#defined-term)*.*
 
-* A term from a controlled vocabulary. Used as the value type for `cdi:semantic`, unit-of-measure, and similar properties when the term is supplied as a structured object rather than a bare IRI string.
+A term from a controlled vocabulary. Used as the value type for `cdi:semantic`, unit-of-measure, and similar properties when the term is supplied as a structured object rather than a bare IRI string.
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|string.uri|
+|`schema:name`|Required if no `identifier` or `termCode`|string|
+|`schema:identifier`|Required if no `name` or `termCode`|string.uri or PropertyValue-(identifier)|
+|`schema:termCode`|Required if no `name` or `identifier`|string|
+|`schema:inDefinedTermSet`|Optional|string|
 
 ### @type
 
-* **Cardinality:** Required — `"DefinedTerm"`, repeatable
+* **Cardinality:** Required, Repeatable — `"DefinedTerm"`
 * **Content:** string.uri
 
 ### schema:name
@@ -753,12 +961,24 @@ These classes appear in the DataStructure UML model because the profile referenc
 
 *Authoritative definition: `_sources/cdifDataType/cdifRepresentedVariable/` (`$defs/UnitType`) in* [*metadataBuildingBlocks*](https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks)*.*
 
-* A type or class of objects of interest (units): the type of unit (population) a variable measures. Used here as the value of `cdi:measures` on a `cdi:RepresentedVariable`.
+A type or class of objects of interest (units): the type of unit (population) a variable measures. Used here as the value of `cdi:measures` on a `cdi:RepresentedVariable`.
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|array of string, contains `cdi:UnitType`|
+|`@id`|Optional|string|
+|`cdif:name`|Optional, repeatable|string or array of string|
+|`cdif:displayLabel`|Optional, repeatable|array of string|
+|`cdif:definition`|Optional|string|
+|`cdif:externalDefinition`|Optional|object — reference to an external (e.g., SKOS) definition|
+|`cdif:descriptiveText`|Optional|string|
+|`schema:identifier`|Optional|inline `schema:PropertyValue` (see [schema:Identifier](#schemaidentifier))|
+|`cdif:uses_Concept`|Optional, repeatable|array of inline `skos:Concept` objects or `@id` references|
 
 ### @type
 
-* **Cardinality:** Required, contains `cdi:UnitType`
-* **Content:** array of string
+* **Cardinality:** Required, Repeatable
+* **Content:** array of string, contains `cdi:UnitType`
 
 ### @id
 
@@ -767,13 +987,13 @@ These classes appear in the DataStructure UML model because the profile referenc
 
 ### cdif:name
 
-* **Cardinality:** Optional
+* **Cardinality:** Optional, Repeatable
 * **Content:** string or array of string
 * **Description:** Human-understandable name (linguistic signifier, word, phrase, or mnemonic) for the unit type.
 
 ### cdif:displayLabel
 
-* **Cardinality:** Optional
+* **Cardinality:** Optional, Repeatable
 * **Content:** array of string
 * **Description:** A human-readable display label for the object for use in user interfaces.
 
@@ -803,19 +1023,9 @@ These classes appear in the DataStructure UML model because the profile referenc
 
 ### cdif:uses_Concept
 
-* **Cardinality:** Optional
+* **Cardinality:** Optional, Repeatable
 * **Content:** array of inline `skos:Concept` objects or `@id` references
 * **Description:** specifies the concept(s) that this unit type expresses or aligns with.
-
-## cdifConceptOrTerm
-
-[^ Back to TOC](#table-of-contents)
-
-*Authoritative definition:* [*CDIF Data Description profile*](https://github.com/Cross-Domain-Interoperability-Framework/profile-datadescription/blob/main/CDIFDataDescriptionImplementationGuide.md#cdifconceptorterm)*.*
-
-* A shared `$defs` type that accepts any of: an `@id` object reference, an inline `schema:DefinedTerm`, or a `skos:Concept` as defined in the CDIF Concept Scheme profile. Used wherever a property value can be either an external controlled-vocabulary concept or an inline definedTerm.
-
-Used in this profile in `cdi:semantic`, `cdi:hasIntendedDataType`, `cdi:describedUnitOfMeasure`, `cdi:unitOfMeasureKind`, and similar slots.
 
 ## cdif:DescriptorVariable
 
@@ -823,12 +1033,19 @@ Used in this profile in `cdi:semantic`, `cdi:hasIntendedDataType`, `cdi:describe
 
 *Authoritative definition: `_sources/cdifDataType/cdifDescriptorVariable/` in* [*metadataBuildingBlocks*](https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks)*.*
 
-* A presentational variable found only in long-format datasets. Its values reference the logical variables whose values populate the row — i.e., a `DescriptorVariable` answers "which represented variable's value is in this row's value column?" Referenced from `cdi:VariableDescriptorComponent.cdif:isDefinedBy_DescriptorVariable`.
+A presentational variable found only in long-format datasets. Its values reference the logical variables whose values populate the row — i.e., a `DescriptorVariable` answers "which represented variable's value is in this row's value column?" Referenced from `cdi:VariableDescriptorComponent.cdif:isDefinedBy_DescriptorVariable`.
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|array of string, contains `cdi:DescriptorVariable`|
+|`cdif:name`|**Required**, repeatable (≥1)|array of string|
+|`cdif:hasValuesFrom`|**Required**|`cdif:DescriptorValueDomain` (inline)|
+|`@id`|Optional|string|
 
 ### @type
 
-* **Cardinality:** Required, contains `cdi:DescriptorVariable`
-* **Content:** array of string
+* **Cardinality:** Required, Repeatable
+* **Content:** array of string, contains `cdi:DescriptorVariable`
 
 ### @id
 
@@ -837,7 +1054,7 @@ Used in this profile in `cdi:semantic`, `cdi:hasIntendedDataType`, `cdi:describe
 
 ### cdif:name
 
-* **Cardinality:** Required (≥1)
+* **Cardinality:** Required, Repeatable (≥1)
 * **Content:** array of string
 * **Description:** Human-understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles.
 
@@ -853,12 +1070,18 @@ Used in this profile in `cdi:semantic`, `cdi:hasIntendedDataType`, `cdi:describe
 
 *Authoritative definition: `_sources/cdifDataType/cdifDescriptorVariable/` (`$defs/DescriptorValueDomain`).*
 
-* The set of permissible values for a variable playing the role of a variable descriptor component. Each entry pairs a code (`cdif:value`) with the represented variable that the code identifies (`cdif:isDefinedBy`).
+The set of permissible values for a variable playing the role of a variable descriptor component. Each entry pairs a code (`cdif:value`) with the represented variable that the code identifies (`cdif:isDefinedBy`).
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|array of string, contains `cdi:DescriptorValueDomain`|
+|`cdif:takesValuesFrom`|**Required**, repeatable (≥1)|array of objects, each with `cdif:value` and `cdif:isDefinedBy`|
+|`@id`|Optional|string|
 
 ### @type
 
-* **Cardinality:** Required, contains `cdi:DescriptorValueDomain`
-* **Content:** array of string
+* **Cardinality:** Required, Repeatable
+* **Content:** array of string, contains `cdi:DescriptorValueDomain`
 
 ### @id
 
@@ -867,12 +1090,11 @@ Used in this profile in `cdi:semantic`, `cdi:hasIntendedDataType`, `cdi:describe
 
 ### cdif:takesValuesFrom
 
-* **Cardinality:** Required (≥1)
+* **Cardinality:** Required, Repeatable (≥1)
 * **Content:** array of objects. Each item has:
-* **Description:** definition of an enumeration domain that contains valid values to populate the descriptor variable, or a link (object reference) to an enumeration domain.
-
   * **cdif:value** (required, string) — the code as it appears in the descriptor column.
   * **cdif:isDefinedBy** (required) — inline `cdi:RepresentedVariable` or `@id` reference to a represented variable defined elsewhere in the document.
+* **Description:** definition of an enumeration domain that contains valid values to populate the descriptor variable, or a link (object reference) to an enumeration domain.
 
 ## cdif:SubstantiveValueDomain
 
@@ -880,12 +1102,20 @@ Used in this profile in `cdi:semantic`, `cdi:hasIntendedDataType`, `cdi:describe
 
 *Authoritative definition:* [*CDIF Data Description profile*](https://github.com/Cross-Domain-Interoperability-Framework/profile-datadescription/blob/main/CDIFDataDescriptionImplementationGuide.md#cdifsentinelvaluedomain-cdifsubstantivevaluedomain)*.*
 
-* The substantive (meaningful-value) domain of a `cdi:RepresentedVariable`. Differs from `cdif:SentinelValueDomain` only in the `@type` value: `cdif:SubstantiveValueDomain` vs. `cdif:SentinelValueDomain`. May be an enumerated codelist or a value space described via `cdi:ValueAndConceptDescription`.
+The substantive (meaningful-value) domain of a `cdi:RepresentedVariable`. Differs from `cdif:SentinelValueDomain` only in the `@type` value: `cdif:SubstantiveValueDomain` vs. `cdif:SentinelValueDomain`. May be an enumerated codelist or a value space described via `cdi:ValueAndConceptDescription`.
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|array of string, contains `cdif:SubstantiveValueDomain`|
+|`cdif:takesValuesFrom`|Required if no `cdif:recommendedDataType`|`cdif:EnumerationDomain` inline or `@id` reference|
+|`cdif:recommendedDataType`|Required if no `cdif:takesValuesFrom`; repeatable|array of xsd data type strings|
+|`cdif:displayLabel`|Optional, repeatable|string|
+|`cdi:isDescribedBy`|Optional|`cdi:ValueAndConceptDescription` inline or `@id` reference|
 
 ### @type
 
-* **Cardinality:** Required, contains `cdif:SubstantiveValueDomain`
-* **Content:** array of string
+* **Cardinality:** Required, Repeatable
+* **Content:** array of string, contains `cdif:SubstantiveValueDomain`
 
 ### cdif:takesValuesFrom
 
@@ -895,13 +1125,13 @@ Used in this profile in `cdi:semantic`, `cdi:hasIntendedDataType`, `cdi:describe
 
 ### cdif:displayLabel
 
-* **Cardinality:** Optional
-* **Content:** string
+* **Cardinality:** Optional, Repeatable
+* **Content:** array of string
 * **Description:** A human-readable display label for the object for use in user interfaces.
 
 ### cdif:recommendedDataType
 
-* **Cardinality:** Choice-at least one of cdif:recommendedDataType, cdif:takesValuesFrom is required
+* **Cardinality:** Choice-at least one of cdif:recommendedDataType, cdif:takesValuesFrom is required; Repeatable
 * **Content:** array of xsd data type strings.
 * **Description:** One or more XSD data type tokens recommended for values from this domain. Required if `cdif:takesValuesFrom` is not provided; a SubstantiveValueDomain node MUST carry at least one of `cdif:takesValuesFrom` or `cdif:recommendedDataType`.
 
@@ -917,7 +1147,7 @@ Used in this profile in `cdi:semantic`, `cdi:hasIntendedDataType`, `cdi:describe
 
 *Authoritative definition:* [*CDIF Data Description profile*](https://github.com/Cross-Domain-Interoperability-Framework/profile-datadescription/blob/main/CDIFDataDescriptionImplementationGuide.md#cdifsentinelvaluedomain-cdifsubstantivevaluedomain)*.*
 
-* The sentinel (missing / not-applicable / N/A code) value domain of a `cdi:RepresentedVariable`. Property set is the same as `cdif:SubstantiveValueDomain` (see above); only the `@type` differs (`cdif:SentinelValueDomain`). A represented variable may have multiple sentinel domains referenced from `cdi:takesSentinelValuesFrom`.
+The sentinel (missing / not-applicable / N/A code) value domain of a `cdi:RepresentedVariable`. Property set is the same as `cdif:SubstantiveValueDomain` (see above); only the `@type` differs (`cdif:SentinelValueDomain`). A represented variable may have multiple sentinel domains referenced from `cdi:takesSentinelValuesFrom`.
 
 ## cdif:EnumerationDomain
 
@@ -925,12 +1155,21 @@ Used in this profile in `cdi:semantic`, `cdi:hasIntendedDataType`, `cdi:describe
 
 *Authoritative definition:* [*CDIF Data Description profile*](https://github.com/Cross-Domain-Interoperability-Framework/profile-datadescription/blob/main/CDIFDataDescriptionImplementationGuide.md#cdifenumerationdomain)*.*
 
-* A wrapper acting as an extension point that allows a CDIF Codelist to be documented as an enumerated value domain.
+A wrapper acting as an extension point that allows a CDIF Codelist to be documented as an enumerated value domain.
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|array of string, contains `cdif:EnumerationDomain`|
+|`cdif:references`|Required if no `schema:description`|CDIF Codelist (`skos:ConceptScheme`) or `@id` reference to one|
+|`schema:description`|Required if no `cdif:references`|string|
+|`schema:identifier`|Optional|inline `schema:PropertyValue` (see [schema:Identifier](#schemaidentifier))|
+|`schema:name`|Optional|string|
+|`cdif:purpose`|Optional|string|
 
 ### @type
 
-* **Cardinality:** Required, contains `cdif:EnumerationDomain`
-* **Content:** array of string
+* **Cardinality:** Required, Repeatable
+* **Content:** array of string, contains `cdif:EnumerationDomain`
 
 ### schema:identifier
 
@@ -946,13 +1185,13 @@ Used in this profile in `cdi:semantic`, `cdi:hasIntendedDataType`, `cdi:describe
 
 ### cdif:references
 
-* **Cardinality:** Conditional — required unless `schema:description` is present. A domain must state its values either by naming the codelist that defines them or in prose.
+* **Cardinality:** Choice-at least one of cdif:references, schema:description is required. A domain must state its values either by naming the codelist that defines them or in prose.
 * **Content:** CDIF Codelist (`skos:ConceptScheme`) or `@id` reference to one.
 * **Description:** The codelist whose notation values define the allowed values of this enumeration domain.
 
 ### schema:description
 
-* **Cardinality:** Conditional — required if `cdif:references` is absent.
+* **Cardinality:** Choice-at least one of schema:description, cdif:references is required.
 * **Content:** string
 * **Description:** Prose statement of the values this domain admits.
 
@@ -968,7 +1207,17 @@ Used in this profile in `cdi:semantic`, `cdi:hasIntendedDataType`, `cdi:describe
 
 *Authoritative definition:* [*CDIF Codelist profile*](https://github.com/Cross-Domain-Interoperability-Framework/profile-codelist/blob/main/CDIFCodelistImplementationGuide.md)*.*
 
-* A SKOS Concept constrained for CDIF codelist use. Must have a resolvable `@id`, `skos:inScheme`, `skos:notation`, and `skos:prefLabel`. Because JSON-LD is an open-world implementation, any other SKOS properties may be included. Used here as the value type of the codelist concepts that populate a `cdif:EnumerationDomain` referenced from a `cdif:SubstantiveValueDomain`.
+A SKOS Concept constrained for CDIF codelist use. Must have a resolvable `@id`, `skos:inScheme`, `skos:notation`, and `skos:prefLabel`. Because JSON-LD is an open-world implementation, any other SKOS properties may be included. Used here as the value type of the codelist concepts that populate a `cdif:EnumerationDomain` referenced from a `cdif:SubstantiveValueDomain`.
+
+|property|cardinality|content|
+|-|-|-|
+|`@id`|**Required**|string|
+|`skos:inScheme`|**Required**, repeatable|array of object|
+|`skos:prefLabel`|**Required**|string|
+|`skos:notation`|**Required**|string|
+|`skos:broader`|Required if this concept is a `skos:narrower` value; repeatable|array of object|
+|`skos:definition`|Optional|string|
+|`skos:narrower`|Optional, repeatable|array of object|
 
 ### @id
 
@@ -978,7 +1227,7 @@ Used in this profile in `cdi:semantic`, `cdi:hasIntendedDataType`, `cdi:describe
 
 ### skos:inScheme
 
-* **Cardinality:** Required
+* **Cardinality:** Required, Repeatable
 * **Content:** array of object
 * **Description:** The concept scheme this concept belongs to. Required for CDIF codelist concepts.
 
@@ -1002,13 +1251,13 @@ Used in this profile in `cdi:semantic`, `cdi:hasIntendedDataType`, `cdi:describe
 
 ### skos:narrower
 
-* **Cardinality:** Optional
+* **Cardinality:** Optional, Repeatable
 * **Content:** array of object
 * **Description:** Narrower (child) concepts. If present, each inline concept must also declare `skos:broader` pointing back to the parent concept. Both `skos:narrower` and `skos:broader` must be explicit in CDIF codelists.
 
 ### skos:broader
 
-* **Cardinality:** Optional
+* **Cardinality:** Required if this concept appears as a `skos:narrower` value; Repeatable
 * **Content:** array of object
 * **Description:** Broader (parent) concepts. Required on any concept that appears as a `skos:narrower` value of another concept. CDIF requires both directions to be explicit for hierarchy traversal.
 
@@ -1018,7 +1267,19 @@ Used in this profile in `cdi:semantic`, `cdi:hasIntendedDataType`, `cdi:describe
 
 *Authoritative definition:* [*CDIF Data Description profile*](https://github.com/Cross-Domain-Interoperability-Framework/profile-datadescription/blob/main/CDIFDataDescriptionImplementationGuide.md#cdivalueandconceptdescription)*.*
 
-* A formal description of a set of values — used when the substantive value domain is non-enumerated and must be characterized by patterns, ranges, expressions, or classification level rather than a discrete list.
+A formal description of a set of values — used when the substantive value domain is non-enumerated and must be characterized by patterns, ranges, expressions, or classification level rather than a discrete list.
+
+|property|cardinality|content|
+|-|-|-|
+|`cdi:classificationLevel`|Optional|enumeration: `Continuous`, `Interval`, `Nominal`, `Ordinal`, `Ratio`|
+|`cdi:description`|Optional|string|
+|`cdif:formatPattern`|Optional|string|
+|`cdif:logicalExpression`|Optional|string|
+|`cdi:maximumValueExclusive`|Optional|string|
+|`cdi:maximumValueInclusive`|Optional|string|
+|`cdi:minimumValueExclusive`|Optional|string|
+|`cdi:minimumValueInclusive`|Optional|string|
+|`cdif:regularExpression`|Optional|string|
 
 ### cdi:classificationLevel
 

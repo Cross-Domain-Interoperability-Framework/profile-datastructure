@@ -12,6 +12,10 @@ This repository holds the published artifacts for the **CDIF Data Structure prof
 - **[CDIFDataStructure-frame.jsonld](CDIFDataStructure-frame.jsonld)** — JSON-LD frame for Dataset-rooted documents (a `schema:Dataset` whose distribution carries the structure via `cdi:isStructuredBy`).
 - **[CDIFDataStructure-structure-frame.jsonld](CDIFDataStructure-structure-frame.jsonld)** — JSON-LD frame for **bare** DataStructure documents (root `@type` = `cdi:DataStructure` / `cdi:DimensionalDataStructure` / `cdi:LongDataStructure` / `cdi:WideDataStructure`). `FrameAndValidate.py` auto-selects between the two frames by the document's root `@type`.
 
+## Validating a whole record
+
+This module is a **slice**: its schema and `dataStructureRules.shacl` check the data-structure terms, not the rest of the record. The CDIF core requirements (identifier, licence, catalog record and so on) are not in these files, so a record can pass here and still not be a conforming CDIF record. To validate a whole record, use the composite profile that includes this module, [doc-discoverydatadescriptionstructure](https://github.com/Cross-Domain-Interoperability-Framework/doc-discoverydatadescriptionstructure): `CDIFDiscoveryDataDescriptionStructureProfileStructuredSchema.json` and `discoveryDataDescriptionStructureRules.shacl`.
+
 ## Examples
 
 `examples/` holds JSON-LD examples illustrating the dimensional, long, wide, minimal-complete, and foreign-key data-structure shapes. Validate one with:

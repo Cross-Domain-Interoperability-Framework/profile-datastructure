@@ -89,7 +89,7 @@ An instance dataset description that includes this profile must declare conforma
 }
 ```
 
-A record conforming to several profiles lists every profile IRI in `dcterms:conformsTo`.
+A record conforming to several profiles lists every profile IRI in `dcterms:conformsTo`. A record that uses this module through the DiscoveryDataDescriptionStructure composite must also declare `https://w3id.org/cdif/core/2.0` and `https://w3id.org/cdif/discovery/2.0`, and `https://w3id.org/cdif/data_description/2.0` when its `schema:variableMeasured` is non-empty.
 
 The record must also include at least one `schema:distribution` of type `schema:DataDownload` whose `cdi:isStructuredBy` value is either an inline instance of one of "cdi:DimensionalDataStructure", "cdi:LongDataStructure", or "cdi:WideDataStructure", or an object reference to a web-accessible instance of one of these objects. At least one such download is required, not every one: a record may also distribute documentation, a checksum file or a landing page, none of which have a structure to declare.
 
@@ -685,7 +685,7 @@ A conceptual variable bound to a substantive value domain — *logical* in the s
 
 * **Cardinality:** Optional
 * **Content:** one of: string IRI, or `cdifConceptOrTerm` `@id` reference.
-* **Description:** The physical datatype intended to be used for values of this variable. Supports the optional use of an external controlled vocabulary.Recommended values are XML Schema datatypes; see [xsdDataType](#xsddatatype)
+* **Description:** The physical datatype intended to be used for values of this variable. Supports the optional use of an external controlled vocabulary.Recommended values are XML Schema datatypes (`xsdDataType`).
 
 ### cdif:describedUnitOfMeasure
 

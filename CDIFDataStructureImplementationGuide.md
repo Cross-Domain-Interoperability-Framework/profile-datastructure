@@ -1,6 +1,6 @@
 # CDIF Data Structure Profile — Implementation Guide
 
-The **CDIF Data Structure profile** (`cdifDataStructure`) documents the *organization of values inside a dataset* — how variables play roles in a data structure (dimension, measure, identifier, attribute), how the variables are keyed (primary and foreign keys), and which physical data layout is in use (wide, long, dimensional). It builds on the CDIF Data Description profile (which describes the variables themselves) and adds the structural relationships among them. There are two typical applications of the profile 1.)to represent a data structure as a reusable object that can be referenced from multiple dataset descriptions; and 2.) to represent the data structure of a distribution inline in a dataset description.
+The **CDIF Data Structure profile** (`cdifDataStructure`) documents the *organisation of values inside a dataset* — how variables play roles in a data structure (dimension, measure, identifier, attribute), how the variables are keyed (primary and foreign keys), and which physical data layout is in use (wide, long, dimensional). It builds on the CDIF Data Description profile (which describes the variables themselves) and adds the structural relationships among them. There are two typical applications of the profile 1.)to represent a data structure as a reusable object that can be referenced from multiple dataset descriptions; and 2.) to represent the data structure of a distribution inline in a dataset description.
 
 
 
@@ -54,7 +54,7 @@ See also [graphical presentation of the Data Structure profile model](https://cr
   * [CdifCodelistConcept](#cdifcodelistconcept)
   * [cdi:ValueAndConceptDescription](#cdivalueandconceptdescription)
 * [Validation](#validation)
-* [Provenance of the artifacts](#provenance-of-the-artifacts)
+* [Provenance of the artefacts](#provenance-of-the-artefacts)
 
 ## 1. Purpose and scope
 
@@ -123,7 +123,7 @@ Data Structure profile adds one property to each `schema:DataDownload` distribut
 
 * **Cardinality:** Required, for at least one conforming DataDownload in a Dataset document instance. The DataDownload might be a direct child of `schema:distribution`, the `schema:result` of a WebAPI action, or a `schema:hasPart` member of a bundle distribution. Repeatable: a single file holding more than one dataset -- a NeXus file with both a dimensional view and the raw wide table -- carries an array of structures, and neither is "the" structure of the file.
 * **Content:** one of: an inline `cdi:DimensionalDataStructure`, `cdi:LongDataStructure`, or `cdi:WideDataStructure`; or an `@id` reference to a DataStructure object defined elsewhere (but accessible on the web); or an array of either.
-* **Description:** Links a distribution to the data structure that organizes its records.
+* **Description:** Links a distribution to the data structure that organises its records.
 
 # Classes
 
@@ -324,7 +324,7 @@ Role given to a represented variable in the context of a data structure to quali
 
 [^ Back to TOC](#table-of-contents)
 
-Role given to a represented variable that acts as a coordinate axis in a multidimensional structure. Used only in `cdi:DimensionalDataStructure`. Dimensions are typically categorical (codelist-valued) or quantized continuous variables (e.g., time bins).  The value domain for the represented variable associated with this component defines the dimension space.
+Role given to a represented variable that acts as a coordinate axis in a multidimensional structure. Used only in `cdi:DimensionalDataStructure`. Dimensions are typically categorical (codelist-valued) or quantised continuous variables (e.g., time bins).  The value domain for the represented variable associated with this component defines the dimension space.
 
 |property|cardinality|content|
 |-|-|-|
@@ -831,7 +831,7 @@ The `cdifConceptOrTerm` union, also defined in the Data Description profile, is 
 
 *Authoritative definition:* [*CDIF Core profile*](https://github.com/Cross-Domain-Interoperability-Framework/profile-core/blob/main/CDIFCoreImplementationGuide.md#data-download)*.*
 
-File-based access to a resource via URL. The DataDownload object provides a link to the resource content along with information about the serialization format and conventions. The Data Structure profile adds `cdi:isStructuredBy` to this class (see [Properties added](#properties-added-to-schemadatadownload-in-schemadataset) above).
+File-based access to a resource via URL. The DataDownload object provides a link to the resource content along with information about the serialisation format and conventions. The Data Structure profile adds `cdi:isStructuredBy` to this class (see [Properties added](#properties-added-to-schemadatadownload-in-schemadataset) above).
 
 |property|cardinality|content|
 |-|-|-|
@@ -1267,7 +1267,7 @@ A SKOS Concept constrained for CDIF codelist use. Must have a resolvable `@id`, 
 
 *Authoritative definition:* [*CDIF Data Description profile*](https://github.com/Cross-Domain-Interoperability-Framework/profile-datadescription/blob/main/CDIFDataDescriptionImplementationGuide.md#cdivalueandconceptdescription)*.*
 
-A formal description of a set of values — used when the substantive value domain is non-enumerated and must be characterized by patterns, ranges, expressions, or classification level rather than a discrete list.
+A formal description of a set of values — used when the substantive value domain is non-enumerated and must be characterised by patterns, ranges, expressions, or classification level rather than a discrete list.
 
 |property|cardinality|content|
 |-|-|-|
@@ -1352,7 +1352,7 @@ python FrameAndValidate.py examples/<file>.json --validate \
 
 Validation is **open-world**: properties not described by the profile are allowed.
 
-# Provenance of the artifacts
+# Provenance of the artefacts
 
 [^ Back to TOC](#table-of-contents)
 

@@ -9,7 +9,7 @@ This repository publishes the **CDIF Data Structure profile module** (`cdifDataS
 - `CDIFDataStructureImplementationGuide.md` — implementation guide (auto-generated draft from the StructuredSchema; hand-curated content pending)
 - `cdifDataStructureStructuredSchema.json` — JSON Schema (generated)
 - `dataStructureRules.shacl` — merged SHACL shapes (generated)
-- `CDIFDataStructure-frame.jsonld` — JSON-LD frame for Dataset-rooted documents (structure nested under a `schema:Dataset` distribution via `cdi:isStructuredBy`)
+- `CDIFDataStructure-frame.jsonld` — JSON-LD frame for Dataset-rooted documents (structure nested under a `schema:Dataset` distribution via `cdif:isStructuredBy`)
 - `CDIFDataStructure-structure-frame.jsonld` — JSON-LD frame for **bare** DataStructure documents (root `@type` = `cdi:*DataStructure`); `FrameAndValidate.py` auto-selects by root `@type`
 - `examples/` — validated JSON-LD examples: bare-structure (dimensional, long, wide, minimal, complete) under the structure frame; `FeXAS/` Dataset-rooted examples under the Dataset frame
 - `FrameAndValidate.py` — frame + JSON Schema validation (multi-frame selection by root `@type`)

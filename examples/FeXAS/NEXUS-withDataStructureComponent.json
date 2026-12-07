@@ -30,18 +30,18 @@
         "schema:DataDownload",
         "cdi:StructuredDataset"
       ],
-      "cdi:isStructuredBy": [
+      "cdif:isStructuredBy": [
         {
           "@id": "ex:testComplexStructure_346",
           "@type": [
             "cdi:DimensionalDataStructure"
           ],
-          "cdi:has_DataStructureComponent": [
+          "cdif:hasDataStructureComponent": [
             {
               "@type": [
                 "cdi:DimensionComponent"
               ],
-              "cdif:isDefinedBy_Variable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:Monochromator_Energy_Variable",
                 "@type": [
                   "cdi:InstanceVariable",
@@ -64,7 +64,7 @@
               "@type": [
                 "cdi:MeasureComponent"
               ],
-              "cdif:isDefinedBy_Variable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:Incident_Intensity_Variable",
                 "@type": [
                   "cdi:InstanceVariable",
@@ -84,7 +84,7 @@
               "@type": [
                 "cdi:MeasureComponent"
               ],
-              "cdif:isDefinedBy_Variable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:Fluorescence_Intensity_Variable",
                 "@type": [
                   "cdi:InstanceVariable",
@@ -104,7 +104,7 @@
               "@type": [
                 "cdi:MeasureComponent"
               ],
-              "cdif:isDefinedBy_Variable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:Fluorescence_Absorption_Coefficient_Variable"
               }
             }
@@ -117,14 +117,14 @@
           ],
           "cdifq:nColumns": 9,
           "cdifq:nRows": 443,
-          "cdi:has_DataStructureComponent": [
+          "cdif:hasDataStructureComponent": [
             {
               "@type": [
                 "cdi:IdentifierComponent"
               ],
               "cdi:has_ValueMappingPosition": 0,
               "cdi:name": "energy",
-              "cdif:isDefinedBy_Variable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:Monochromator_Energy_Variable"
               }
             },
@@ -134,7 +134,7 @@
               ],
               "cdi:has_ValueMappingPosition": 1,
               "cdi:name": "tscaler",
-              "cdif:isDefinedBy_Variable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:tscaler_Variable"
               }
             },
@@ -144,7 +144,7 @@
               ],
               "cdi:has_ValueMappingPosition": 2,
               "cdi:name": "i0",
-              "cdif:isDefinedBy_Variable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:Incident_Intensity_Variable"
               }
             },
@@ -154,7 +154,7 @@
               ],
               "cdi:has_ValueMappingPosition": 3,
               "cdi:name": "i1",
-              "cdif:isDefinedBy_Variable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:i1_Variable"
               }
             },
@@ -164,7 +164,7 @@
               ],
               "cdi:has_ValueMappingPosition": 4,
               "cdi:name": "i2",
-              "cdif:isDefinedBy_Variable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:i2_Variable"
               }
             },
@@ -174,7 +174,7 @@
               ],
               "cdi:has_ValueMappingPosition": 5,
               "cdi:name": "sum_outputcounts",
-              "cdif:isDefinedBy_Variable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:sum_outputcounts_Variable"
               }
             },
@@ -184,7 +184,7 @@
               ],
               "cdi:has_ValueMappingPosition": 6,
               "cdi:name": "sum_fe_ka",
-              "cdif:isDefinedBy_Variable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:sum_fe_ka_Variable"
               }
             },
@@ -194,7 +194,7 @@
               ],
               "cdi:has_ValueMappingPosition": 7,
               "cdi:name": "outputcounts_mca1",
-              "cdif:isDefinedBy_Variable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:outputcounts_mcal_Variable"
               }
             },
@@ -204,12 +204,12 @@
               ],
               "cdi:has_ValueMappingPosition": 8,
               "cdi:name": "outputcounts_mca2",
-              "cdif:isDefinedBy_Variable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:outputcounts_mca2_Variable"
               }
             }
           ],
-          "cdif:isDefinedBy_Variable": {
+          "cdif:isDefinedByRepresentedVariable": {
             "@id": "xas:Raw_Data_Variable",
             "@type": [
               "cdi:InstanceVariable",
@@ -249,7 +249,7 @@
               "mono energy"
             ]
           },
-          "cdi:locator": "Fe_c3d.001/instrument/monochromator/energy"
+          "cdif:locator": "Fe_c3d.001/instrument/monochromator/energy"
         },
         {
           "@type": [
@@ -266,7 +266,7 @@
             "schema:propertyID": {"@id": "xas:Incident_Intensity"},
             "schema:unitText": "counts"
           },
-          "cdi:locator": "Fe_c3d.001/instrument/i0/data"
+          "cdif:locator": "Fe_c3d.001/instrument/i0/data"
         },
         {
           "@type": [
@@ -287,7 +287,7 @@
             ],
             "schema:unitText": "counts"
           },
-          "cdi:locator": "Fe_c3d.001/instrument/ifluor/data"
+          "cdif:locator": "Fe_c3d.001/instrument/ifluor/data"
         },
         {
           "@type": [
@@ -308,7 +308,7 @@
             ],
             "schema:name": "data"
           },
-          "cdi:locator": "Fe_c3d.001/scan/data"
+          "cdif:locator": "Fe_c3d.001/scan/data"
         }
       ],
       "dcterms:conformsTo": [
@@ -344,7 +344,7 @@
         "Monochromator energy",
         "mono energy"
       ],
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "xas:Monochromator_Energy"
         }
@@ -364,7 +364,7 @@
         {"@id": "xas:Incident_Intensity"}
       ],
       "schema:unitText": "counts",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "xas:Incident_Intensity"
         }
@@ -384,7 +384,7 @@
         {"@id": "xas:Fluorescence_Intensity"}
       ],
       "schema:unitText": "counts",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "xas:Fluorescence_Intensity"
         }
@@ -407,7 +407,7 @@
         "schema:PropertyValue"
       ],
       "schema:name": "tscaler",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "xas:tscaler"
         }
@@ -420,7 +420,7 @@
         "schema:PropertyValue"
       ],
       "schema:name": "i1",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "xas:i1_Variable"
         }
@@ -433,7 +433,7 @@
         "schema:PropertyValue"
       ],
       "schema:name": "i2",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "xas:i2_Variable"
         }
@@ -446,7 +446,7 @@
         "schema:PropertyValue"
       ],
       "schema:name": "sum outputcounts",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "xas:sum_outputcounts"
         }
@@ -459,7 +459,7 @@
         "schema:PropertyValue"
       ],
       "schema:name": "outputcounts mcal",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "xas:outputcounts_mcal"
         }
@@ -472,7 +472,7 @@
         "schema:PropertyValue"
       ],
       "schema:name": "outputcounts mca2",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "xas:outputcounts_mca2"
         }

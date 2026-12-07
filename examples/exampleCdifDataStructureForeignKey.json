@@ -8,13 +8,13 @@
     "cdi:WideDataStructure"
   ],
   "@id": "ex:struct/measurements",
-  "cdi:has_DataStructureComponent": [
+  "cdif:hasDataStructureComponent": [
     {
       "@type": [
         "cdi:IdentifierComponent"
       ],
       "@id": "ex:struct/measurements/comp/siteId",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -30,7 +30,7 @@
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/measurements/comp/temperature",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -42,7 +42,7 @@
       }
     }
   ],
-  "cdif:has_ForeignKey": [
+  "cdif:hasForeignKey": [
     {
       "@type": [
         "cdif:ForeignKey"
@@ -54,13 +54,13 @@
             "cdi:ComponentPosition"
           ],
           "@id": "ex:struct/measurements/fk/site/pos/1",
-          "cdi:indexes": {
+          "cdif:indexes": {
             "@id": "ex:struct/measurements/rv/siteId"
           },
-          "cdi:value": 1
+          "cdif:value": 1
         }
       ],
-      "cdif:references_PrimaryKey": {
+      "cdif:references": {
         "@id": "ex:struct/sites/pk/siteId"
       }
     }

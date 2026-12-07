@@ -52,7 +52,7 @@ Attributes for dimensions, with CDIF notes.
 ### Arrays
 In the Nexus HDF5 file for XAS data the Scan variable has an array for a value. This array contains the variables (Dimension, Measure) that are defined as separate variables with a separate locator path, but has 28 other columns with various measurement-specific variables.  We need a way to describe such array (compound) value types for Measures. To represent Data with complex value types, the Dataset/DataStructure/DataStructureComponent [choose subclass for concrete implementation] schema must be used. 
 	
-The DDI-CDI model has DataStructure as a SubClass of DataStructureComponent, and a DataStructure is an aggregation of DataStructureComponents. If a component has an array value, we are assuming that the array is logically like a wide data structure-- each column of the array quantifies a variable, and is a dimension, measure, or attribute of some other column in the array.  Note that this structure might be transposed in some implementations such that the rows are the variables and the columns are observation instances, in which case the rows need to be considered as columns.  For an example implementation see the cdi:isStructuredBy value in  [NEXUS-withDataStructureComponentSimplified](https://github.com/Cross-Domain-Interoperability-Framework/data-structure-description/blob/main/exampleMetadata/FeXAS/NEXUS-withDataStructureComponentSimplified.json)
+The DDI-CDI model has DataStructure as a SubClass of DataStructureComponent, and a DataStructure is an aggregation of DataStructureComponents. If a component has an array value, we are assuming that the array is logically like a wide data structure-- each column of the array quantifies a variable, and is a dimension, measure, or attribute of some other column in the array.  Note that this structure might be transposed in some implementations such that the rows are the variables and the columns are observation instances, in which case the rows need to be considered as columns.  For an example implementation see the cdif:isStructuredBy value in  [NEXUS-withDataStructureComponentSimplified](https://github.com/Cross-Domain-Interoperability-Framework/data-structure-description/blob/main/exampleMetadata/FeXAS/NEXUS-withDataStructureComponentSimplified.json)
 
 ## Long Data Structure
 
@@ -83,7 +83,7 @@ In the schema.org implementation for CDIF (see [example](https://github.com/Cros
 
 The cdi:LongDataStructure defines three components-- an IdentifierComponent, the VariableDescriptorComponent, and VariableValueComponent, that are linked (cdi:isDefinedBy) the appropriate variable defined in schema:variableMeasured element. The array in schema:variableMeasured thus plays the role of cdi:LogicalRecord. 
 
-The physical dataset structure description is in the schema:distribution object, typed as both "schema:DataDownload" and "cdi:TabularTextDataset". because from the physical structure point of view, the data are just a three column tabular text dataset. There is one header row with the column names. The cdi:LocatorMapping associates column name (cdi:locator) and column number (cdi:index) with the appropriate variable.
+The physical dataset structure description is in the schema:distribution object, typed as both "schema:DataDownload" and "cdi:TabularTextDataset". because from the physical structure point of view, the data are just a three column tabular text dataset. There is one header row with the column names. The cdi:LocatorMapping associates column name (cdif:locator) and column number (cdi:index) with the appropriate variable.
 
 A machine agent using this metadata to parse a data file would first look at the cdi:LocatorMapping to determine which column is the descriptor and which is contains the result values. The access the descriptor variable definition to get the mapping from descriptor string values to instance variable. Given this information, the table could be read processing each row as appropriate for the InstanceVariable result value it contains.
 
@@ -102,7 +102,7 @@ Next, consider adding a unit of measure for each result value. The updated table
 
 The MeasureUnitCode is an attribute of the ResultMeasureVallue (we'll ignore for now the question of whether the 'as ...' should be part of the characteristicName...). So we need to 
 1. add a new InstanceVariable for MeasureUnitCode in the schema:variableMeasuredSection
-1. add a cdi:AttributeComponent in the cdi:isStructuredBy section with a cdi:qualifies link to the resultMeasureComponent
+1. add a cdi:AttributeComponent in the cdif:isStructuredBy section with a cdif:qualifies link to the resultMeasureComponent
 1. add a cdi:has_LocatorMapping indicating the column name and index for the measurement units property.
 
 See CDIF implementation at [LongDataTestMetadata_wAttrib.json](https://github.com/Cross-Domain-Interoperability-Framework/data-structure-description/blob/main/LongData/LongDataTestMetadata_wAttrib.json)

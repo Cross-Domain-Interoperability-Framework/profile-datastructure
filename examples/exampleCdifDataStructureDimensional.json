@@ -11,13 +11,13 @@
     "cdi:DimensionalDataStructure"
   ],
   "@id": "ex:struct/salesCube",
-  "cdi:has_DataStructureComponent": [
+  "cdif:hasDataStructureComponent": [
     {
       "@type": [
         "cdi:DimensionComponent"
       ],
       "@id": "ex:struct/salesCube/comp/country",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -33,7 +33,7 @@
         "cdi:DimensionComponent"
       ],
       "@id": "ex:struct/salesCube/comp/quarter",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -49,7 +49,7 @@
         "cdi:DimensionComponent"
       ],
       "@id": "ex:struct/salesCube/comp/productCategory",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -65,7 +65,7 @@
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/salesCube/comp/salesAmount",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -73,7 +73,7 @@
         "cdif:name": [
           "sales_amount"
         ],
-        "cdi:simpleUnitOfMeasure": "USD",
+        "cdif:simpleUnitOfMeasure": "USD",
         "cdif:hasIntendedDataType": "xsd:decimal"
       },
       "cdif:semantic": [
@@ -101,7 +101,7 @@
           "@id": "ex:struct/salesCube/comp/salesAmount"
         }
       ],
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -113,7 +113,7 @@
       }
     }
   ],
-  "cdif:has_PrimaryKey": {
+  "cdif:hasPrimaryKey": {
     "@type": [
       "cdif:PrimaryKey"
     ],
@@ -123,28 +123,28 @@
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var/country"
         },
-        "cdi:value": 1
+        "cdif:value": 1
       },
       {
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var/quarter"
         },
-        "cdi:value": 2
+        "cdif:value": 2
       },
       {
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var/productCategory"
         },
-        "cdi:value": 3
+        "cdif:value": 3
       }
     ]
   }

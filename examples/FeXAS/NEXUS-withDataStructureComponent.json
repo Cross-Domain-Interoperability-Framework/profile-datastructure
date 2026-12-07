@@ -51,7 +51,7 @@
                 "schema:minValue": 7052,
                 "schema:name": "energy",
                 "schema:propertyID": [
-                  "xas:Monochromator_Energy"
+                  {"@id": "xas:Monochromator_Energy"}
                 ],
                 "schema:unitText": "eV",
                 "schema:alternateName": [
@@ -75,7 +75,7 @@
                 ],
                 "schema:name": "i0",
                 "schema:propertyID": [
-                  "xas:Incident_Intensity"
+                  {"@id": "xas:Incident_Intensity"}
                 ],
                 "schema:unitText": "counts"
               }
@@ -95,7 +95,7 @@
                 ],
                 "schema:name": "ifluor",
                 "schema:propertyID": [
-                  "xas:Fluorescence_Intensity"
+                  {"@id": "xas:Fluorescence_Intensity"}
                 ],
                 "schema:unitText": "counts"
               }
@@ -241,7 +241,7 @@
             "schema:minValue": 7052,
             "schema:name": "energy",
             "schema:propertyID": [
-              "xas:Monochromator_Energy"
+              {"@id": "xas:Monochromator_Energy"}
             ],
             "schema:unitText": "eV",
             "schema:alternateName": [
@@ -263,7 +263,7 @@
             ],
             "schema:alternateName": "Monitor intensity",
             "schema:name": "i0",
-            "schema:propertyID": "xas:Incident_Intensity",
+            "schema:propertyID": {"@id": "xas:Incident_Intensity"},
             "schema:unitText": "counts"
           },
           "cdi:locator": "Fe_c3d.001/instrument/i0/data"
@@ -283,7 +283,7 @@
             ],
             "schema:name": "ifluor",
             "schema:propertyID": [
-              "xas:Fluorescence_Intensity"
+              {"@id": "xas:Fluorescence_Intensity"}
             ],
             "schema:unitText": "counts"
           },
@@ -337,7 +337,7 @@
       "schema:minValue": 7052,
       "schema:name": "energy",
       "schema:propertyID": [
-        "xas:Monochromator_Energy"
+        {"@id": "xas:Monochromator_Energy"}
       ],
       "schema:unitText": "eV",
       "schema:alternateName": [
@@ -361,7 +361,7 @@
       ],
       "schema:name": "i0",
       "schema:propertyID": [
-        "xas:Incident_Intensity"
+        {"@id": "xas:Incident_Intensity"}
       ],
       "schema:unitText": "counts",
       "cdif:uses_Concept": [
@@ -381,7 +381,7 @@
       ],
       "schema:name": "ifluor",
       "schema:propertyID": [
-        "xas:Fluorescence_Intensity"
+        {"@id": "xas:Fluorescence_Intensity"}
       ],
       "schema:unitText": "counts",
       "cdif:uses_Concept": [

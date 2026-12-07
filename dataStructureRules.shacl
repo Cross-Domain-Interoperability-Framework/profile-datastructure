@@ -8,6 +8,13 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+cdifd:AdditionalTypeUriShouldBeIRIShape a sh:NodeShape ;
+    sh:message "schema:additionalType value looks like a URI or CURIE (prefix:localname) but is serialized as a string literal. Serialize URI values as JSON-LD IRI references: {\"@id\":\"...\"}. Free-label strings like 'MaterialSample' remain valid as strings; schema:DefinedTerm objects are also permitted." ;
+    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:class schema:DefinedTerm ] [ sh:datatype xsd:string ;
+                sh:not [ sh:pattern "^[A-Za-z][A-Za-z0-9+.\\-]*:[^\\s\"]+$" ] ] ) ;
+    sh:severity sh:Violation ;
+    sh:targetObjectsOf schema:additionalType .
+
 cdifd:CDIFCodelistAccessShape a sh:NodeShape ;
     sh:message "Either schema:license or schema:conditionsOfAccess must be provided." ;
     sh:or ( [ a sh:PropertyShape ;
@@ -405,6 +412,13 @@ cdifd:InstanceVariableRepresentedVariableExclusivityShape a sh:NodeShape ;
                 ?this cdif:isDefinedBy_RepresentedVariable ?rv .
                 FILTER ( isIRI(?rv) || isBlank(?rv) )
             }""" ] .
+
+cdifd:PropertyIDUriShouldBeIRIShape a sh:NodeShape ;
+    sh:message "schema:propertyID value looks like a URI or CURIE (prefix:localname) but is serialized as a string literal. Serialize URI values as JSON-LD IRI references: {\"@id\":\"...\"}. Free-label strings like 'temperature' remain valid as strings." ;
+    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:class schema:DefinedTerm ] [ sh:datatype xsd:string ;
+                sh:not [ sh:pattern "^[A-Za-z][A-Za-z0-9+.\\-]*:[^\\s\"]+$" ] ] ) ;
+    sh:severity sh:Violation ;
+    sh:targetObjectsOf schema:propertyID .
 
 cdifd:QualifiesCoherenceShape a sh:NodeShape ;
     sh:severity sh:Warning ;

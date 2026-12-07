@@ -32,7 +32,7 @@ See also [graphical presentation of the Data Structure profile model](https://cr
   * [cdi:MeasureComponent](#cdimeasurecomponent)
   * [cdi:VariableDescriptorComponent](#cdivariabledescriptorcomponent)
   * [cdi:VariableValueComponent](#cdivariablevaluecomponent)
-  * [cdif:Key](#cdifkey)
+  * [cdif:PrimaryKey](#cdifprimarykey)
   * [cdif:ForeignKey](#cdifforeignkey)
   * [cdi:RepresentedVariable](#cdirepresentedvariable)
 * [Value types](#value-types)
@@ -144,7 +144,7 @@ The profile defines the data structure classes, the role-typed components that m
 |[cdi:MeasureComponent](#cdimeasurecomponent)|`cdi:MeasureComponent`|Holds the observed or derived values. Dimensional and Wide layouts.|
 |[cdi:VariableDescriptorComponent](#cdivariabledescriptorcomponent)|`cdi:VariableDescriptorComponent`|Says which variable a row records. Long layout only.|
 |[cdi:VariableValueComponent](#cdivariablevaluecomponent)|`cdi:VariableValueComponent`|Carries the value of that variable. Long layout only.|
-|[cdif:Key](#cdifkey)|`cdif:Key`|Ordered set of variables that uniquely identify a record. The value of `cdif:has_PrimaryKey`.|
+|[cdif:PrimaryKey](#cdifprimarykey)|`cdif:PrimaryKey`|Ordered set of variables that uniquely identify a record. The value of `cdif:has_PrimaryKey`.|
 |[cdif:ForeignKey](#cdifforeignkey)|`cdif:ForeignKey`|Variables whose values match a key in another dataset. The value of `cdif:has_ForeignKey`.|
 |[cdi:RepresentedVariable](#cdirepresentedvariable)|`cdi:RepresentedVariable`|The logical variable a component binds to.|
 
@@ -161,7 +161,7 @@ Abstract base for `cdi:DimensionalDataStructure`, `cdi:LongDataStructure`, and `
 |`@type`|**Required**, repeatable|array of string; one of `cdi:DimensionalDataStructure`, `cdi:LongDataStructure`, `cdi:WideDataStructure`|
 |`cdi:has_DataStructureComponent`|**Required**, repeatable (≥1)|array of `cdi:DataStructureComponent` subtype instances or `@id` references|
 |`@id`|Optional|string|
-|`cdif:has_PrimaryKey`|Optional|inline `cdif:Key` or `@id` reference|
+|`cdif:has_PrimaryKey`|Optional|inline `cdif:PrimaryKey` or `@id` reference|
 |`cdif:has_ForeignKey`|Optional, repeatable|array of inline `cdif:ForeignKey` or `@id` references|
 
 ### @type
@@ -184,7 +184,7 @@ Abstract base for `cdi:DimensionalDataStructure`, `cdi:LongDataStructure`, and `
 ### cdif:has_PrimaryKey
 
 * **Cardinality:** Optional
-* **Content:** inline `cdif:Key` or `@id` reference.
+* **Content:** inline `cdif:PrimaryKey` or `@id` reference.
 * **Description:** Variables in the structure that uniquely identify a record.
 
 ### cdif:has_ForeignKey
@@ -544,24 +544,24 @@ Role given to a represented variable that carries the value of whichever logical
 * **Content:** array; each item is either a string IRI or a `cdifConceptOrTerm`.
 * **Description:** specifies a concept that defines the meaning of a variable.
 
-## cdif:Key
+## cdif:PrimaryKey
 
 [^ Back to TOC](#table-of-contents)
 
-An ordered set of variables whose values uniquely identify a record in the dataset. This is the same `cdif:Key` that `cdif:has_PrimaryKey` takes at dataset level — there is no separate `cdif:PrimaryKey` class, so a structure-level key and a dataset-level key can be one node referenced from both places.
+An ordered set of variables whose values uniquely identify a record in the dataset. This is the same `cdif:PrimaryKey` that `cdif:has_PrimaryKey` takes at dataset level — there is no separate `cdif:PrimaryKey` class, so a structure-level key and a dataset-level key can be one node referenced from both places.
 
 Position is **explicit**, in `cdi:value` on a `cdi:ComponentPosition` wrapper. It is not implied by array order.
 
 |property|cardinality|content|
 |-|-|-|
-|`@type`|**Required**, repeatable|array of string, contains `cdif:Key`|
+|`@type`|**Required**, repeatable|array of string, contains `cdif:PrimaryKey`|
 |`cdif:isComposedOf`|**Required**, repeatable (≥1)|array of `cdi:ComponentPosition` objects|
 |`@id`|Optional|string|
 
 ### @type
 
 * **Cardinality:** Required, Repeatable
-* **Content:** array of string, contains `cdif:Key`.
+* **Content:** array of string, contains `cdif:PrimaryKey`.
 
 ### @id
 
@@ -583,8 +583,8 @@ A set of represented variables whose values match a primary key in another datas
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, repeatable|array of string, contains `cdif:ForeignKey`|
-|`cdif:isComposedOf`|**Required**, repeatable (≥1)|array of `cdi:ComponentPosition` objects, same shape as on `cdif:Key`|
-|`cdif:references_PrimaryKey`|**Required**|`@id` reference to a `cdif:Key` in a different dataset|
+|`cdif:isComposedOf`|**Required**, repeatable (≥1)|array of `cdi:ComponentPosition` objects, same shape as on `cdif:PrimaryKey`|
+|`cdif:references_PrimaryKey`|**Required**|`@id` reference to a `cdif:PrimaryKey` in a different dataset|
 |`@id`|Optional|string|
 
 ### @type
@@ -600,13 +600,13 @@ A set of represented variables whose values match a primary key in another datas
 ### cdif:isComposedOf
 
 * **Cardinality:** Required, Repeatable (≥1)
-* **Content:** array of `cdi:ComponentPosition` objects, same shape as on `cdif:Key`: `@type`, `cdi:indexes` (`@id` reference only) and `cdi:value` are all required. Until 2026-09-25 only `@type` was required here, so a wrapper naming no variable and no position validated.
+* **Content:** array of `cdi:ComponentPosition` objects, same shape as on `cdif:PrimaryKey`: `@type`, `cdi:indexes` (`@id` reference only) and `cdi:value` are all required. Until 2026-09-25 only `@type` was required here, so a wrapper naming no variable and no position validated.
 * **Description:** Ordered list of `cdi:ComponentPosition` wrappers, one per key component. Each wrapper holds a `cdi:value` (the 1-based integer position, default `1`) for its position, and `cdi:indexes` (an `@id`-reference to the variable used at that position in the key -- an inline variable definition is **not** permitted)
 
 ### cdif:references_PrimaryKey
 
 * **Cardinality:** Required
-* **Content:** `@id` reference to a `cdif:Key` in a different dataset.
+* **Content:** `@id` reference to a `cdif:PrimaryKey` in a different dataset.
 * **Description:** object reference to the target of the foreign key. Required: a foreign key that references nothing is not a foreign key
 
 ## cdi:RepresentedVariable

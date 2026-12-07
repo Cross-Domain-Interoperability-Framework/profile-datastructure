@@ -115,7 +115,7 @@
   ],
   "cdif:has_PrimaryKey": {
     "@type": [
-      "cdif:Key"
+      "cdif:PrimaryKey"
     ],
     "@id": "ex:struct/salesCube/pk",
     "cdif:isComposedOf": [

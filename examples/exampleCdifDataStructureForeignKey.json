@@ -14,7 +14,7 @@
         "cdi:IdentifierComponent"
       ],
       "@id": "ex:struct/measurements/comp/siteId",
-      "cdif:isDefinedByRepresentedVariable": {
+      "cdif:isDefinedByVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -30,7 +30,7 @@
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/measurements/comp/temperature",
-      "cdif:isDefinedByRepresentedVariable": {
+      "cdif:isDefinedByVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],

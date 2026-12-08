@@ -35,6 +35,11 @@ cdifd:CDIFCodelistConceptShape a sh:NodeShape ;
     sh:message "A CDIF codelist concept must have a resolvable IRI as @id." ;
     sh:nodeKind sh:IRI ;
     sh:property [ a sh:PropertyShape ;
+            sh:datatype xsd:string ;
+            sh:message "skos:notation is required on every concept." ;
+            sh:minCount 1 ;
+            sh:path skos:notation ],
+        [ a sh:PropertyShape ;
             sh:class skos:Concept ;
             sh:message "skos:broader should reference a skos:Concept." ;
             sh:path skos:broader ;
@@ -43,12 +48,7 @@ cdifd:CDIFCodelistConceptShape a sh:NodeShape ;
             sh:class skos:ConceptScheme ;
             sh:message "Every concept must declare skos:inScheme referencing its ConceptScheme." ;
             sh:minCount 1 ;
-            sh:path skos:inScheme ],
-        [ a sh:PropertyShape ;
-            sh:datatype xsd:string ;
-            sh:message "skos:notation is required on every concept." ;
-            sh:minCount 1 ;
-            sh:path skos:notation ] ;
+            sh:path skos:inScheme ] ;
     sh:targetObjectsOf skos:hasTopConcept,
         skos:narrower .
 
@@ -74,6 +74,10 @@ cdifd:CDIFCodelistShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path schema:identifier ],
         [ a sh:PropertyShape ;
+            sh:message "A codelist should have at most one skos:prefLabel per language tag (SKOS integrity condition S14)." ;
+            sh:path skos:prefLabel ;
+            sh:uniqueLang true ],
+        [ a sh:PropertyShape ;
             sh:datatype xsd:string ;
             sh:maxCount 1 ;
             sh:message "schema:dateModified is required, as an ISO 8601 date: YYYY, YYYY-MM, YYYY-MM-DD or a date-time." ;
@@ -86,6 +90,25 @@ cdifd:CDIFCodelistShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path skos:hasTopConcept ] ;
     sh:targetClass skos:ConceptScheme .
+
+cdifd:CDIFContactPointShape a sh:NodeShape ;
+    sh:message "a contact point should give an e-mail address or a contact web page (schema:url); an e-mail address is strongly recommended" ;
+    sh:or ( [ sh:property [ sh:minCount 1 ;
+                        sh:path schema:email ] ] [ sh:property [ sh:minCount 1 ;
+                        sh:path schema:url ] ] ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:flags "i" ;
+            sh:message "a contact point e-mail address should be well formed" ;
+            sh:path schema:email ;
+            sh:pattern "^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$" ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:message "a contact point web page should be an http(s) URL" ;
+            sh:path schema:url ;
+            sh:pattern "^https?://[^\\s]+$" ;
+            sh:severity sh:Info ] ;
+    sh:severity sh:Info ;
+    sh:targetClass schema:ContactPoint .
 
 cdifd:CDIFDataStructureConformsToShape a sh:NodeShape ;
     sh:property [ a sh:PropertyShape ;
@@ -253,6 +276,35 @@ cdifd:CDIFLabeledLinkUrlValueShape a sh:NodeShape ;
             sh:pattern "^(https?|ftps?|sftp|s3|gs)://[^\\s]+$" ;
             sh:severity sh:Warning ] ;
     sh:targetClass schema:CreativeWork .
+
+cdifd:CDIFOrganizationShape a sh:NodeShape ;
+    sh:message "Organization must have a non-empty schema:name or a schema:identifier; an @id alone is not enough. A name that is present but empty does not satisfy this." ;
+    sh:or ( [ sh:property cdifd:organizationNameProperty ] [ sh:property [ sh:message "an organization should have an identifier that is a URI; a ROR IRI (https://ror.org/...) is preferred" ;
+                        sh:minCount 1 ;
+                        sh:nodeKind sh:IRIOrLiteral ;
+                        sh:path schema:identifier ] ] ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "schema:name of an Organization, if given, must be a string." ;
+            sh:path schema:name ] ;
+    sh:targetClass schema:Organization .
+
+cdifd:CDIFPersonShape a sh:NodeShape ;
+    sh:message "A person must have a non-empty schema:name or an identifier; a name that is present but empty does not satisfy this. Affiliation to an organization is recommended." ;
+    sh:or ( [ sh:property [ sh:message "a person should have an identifier that is a URI; use of ORCID is strongly encouraged" ;
+                        sh:minCount 1 ;
+                        sh:nodeKind sh:IRIOrLiteral ;
+                        sh:path schema:identifier ] ] [ sh:property cdifd:personNameProperty ] ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "schema:name of a Person, if given, must be a string." ;
+            sh:path schema:name ],
+        [ sh:message "A Person's schema:contactPoint must be an IRI (e.g. mailto:) or give a schema:email or a schema:url." ;
+            sh:or ( [ sh:nodeKind sh:IRI ] [ sh:property [ sh:minCount 1 ;
+                                sh:path schema:email ] ] [ sh:property [ sh:minCount 1 ;
+                                sh:path schema:url ] ] ) ;
+            sh:path schema:contactPoint ],
+        cdifd:affiliationProperty,
+        cdifd:contactPointProperty ;
+    sh:targetClass schema:Person .
 
 cdifd:CDIFRelationShape a sh:NodeShape ;
     sh:message "On a dcat:Relationship, dcterms:relation names the related resource and dcat:hadRole (a skos:Concept) classifies the relation. A Relationship that also declares schema:CreativeWork is a labeled link as well, and CDIFLabeledLinkShape asks for its schema:url." ;
@@ -487,6 +539,19 @@ cdifd:QualifiesRequiredForAttributeShape a sh:NodeShape ;
                 ?this cdif:role "Attribute" .
             }""" ] .
 
+cdifd:catalogRecordAdditionalTypeIRIShape a sh:NodeShape ;
+    sh:property [ sh:message "Every schema:additionalType of a catalog record must be an IRI reference, written {\"@id\": ...}." ;
+            sh:nodeKind sh:IRI ;
+            sh:path schema:additionalType ;
+            sh:severity sh:Violation ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                ?this <http://schema.org/additionalType> <http://www.w3.org/ns/dcat#CatalogRecord> .
+            }
+        """ ] .
+
 cdifd:catalogRecordNotAClassShape a sh:NodeShape ;
     sh:message "dcat:CatalogRecord must not be an @type. Type the catalog record schema:Dataset and give dcat:CatalogRecord in schema:additionalType as the IRI reference {\"@id\": \"dcat:CatalogRecord\"}." ;
     sh:not [ sh:nodeKind sh:BlankNodeOrIRI ] ;
@@ -607,9 +672,9 @@ cdifd:cdifDescriptorVariableShape a sh:NodeShape ;
     sh:targetClass cdi:DescriptorVariable .
 
 cdifd:cdifDimensionComponentShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:DimensionComponent must carry cdif:isDefinedByRepresentedVariable (the RepresentedVariable or InstanceVariable it is a role of)." ;
+    sh:property [ sh:message "A cdi:DimensionComponent must carry cdif:isDefinedByVariable (the RepresentedVariable or InstanceVariable it is a role of)." ;
             sh:minCount 1 ;
-            sh:path <https://w3id.org/cdif/isDefinedByRepresentedVariable> ;
+            sh:path <https://w3id.org/cdif/isDefinedByVariable> ;
             sh:severity sh:Violation ] ;
     sh:targetClass cdi:DimensionComponent .
 
@@ -634,9 +699,9 @@ cdifd:cdifEnumerationDomainValuesStatedShape a sh:NodeShape ;
     sh:targetClass <https://w3id.org/cdif/EnumerationDomain> .
 
 cdifd:cdifIdentifierComponentShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:IdentifierComponent must carry cdif:isDefinedByRepresentedVariable (the RepresentedVariable or InstanceVariable it is a role of)." ;
+    sh:property [ sh:message "A cdi:IdentifierComponent must carry cdif:isDefinedByVariable (the RepresentedVariable or InstanceVariable it is a role of)." ;
             sh:minCount 1 ;
-            sh:path <https://w3id.org/cdif/isDefinedByRepresentedVariable> ;
+            sh:path <https://w3id.org/cdif/isDefinedByVariable> ;
             sh:severity sh:Violation ] ;
     sh:targetClass cdi:IdentifierComponent .
 
@@ -825,10 +890,10 @@ cdifd:componentRoleAgreementShape a sh:NodeShape ;
                 FILTER ( ?expected != "" )
                 BIND ( REPLACE(STR(?ct), "^http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/", "cdi:") AS ?ctype )
                 {
-                    $this <https://w3id.org/cdif/isDefinedByRepresentedVariable> ?value .
+                    $this <https://w3id.org/cdif/isDefinedByVariable> ?value .
                     ?value <https://w3id.org/cdif/role> ?role .
                 } UNION {
-                    $this <https://w3id.org/cdif/isDefinedByRepresentedVariable> ?rv .
+                    $this <https://w3id.org/cdif/isDefinedByVariable> ?rv .
                     ?value <https://w3id.org/cdif/isDefinedByRepresentedVariable> ?rv ;
                            <https://w3id.org/cdif/role> ?role .
                 }
@@ -868,16 +933,46 @@ cdifd:dimensionGroupShape a sh:NodeShape ;
             }
         """ ] .
 
+cdifd:maintainerOrProviderContactPointShape a sh:NodeShape ;
+    sh:property [ sh:message "A maintainer or provider Person should have a contactPoint for users to reach" ;
+            sh:minCount 1 ;
+            sh:or ( [ sh:class schema:ContactPoint ] [ sh:nodeKind sh:IRI ] ) ;
+            sh:path schema:contactPoint ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:select """
+            PREFIX schema: <http://schema.org/>
+            SELECT ?this WHERE {
+                { ?record schema:maintainer ?this . }
+                UNION
+                { ?record schema:provider ?this . }
+                ?this a schema:Person .
+            }
+        """ ] .
+
 cdifd:prefLabelUniqueLangShape a sh:NodeShape ;
     sh:property [ sh:message "A Concept should have at most one skos:prefLabel per language tag (SKOS integrity condition S14)." ;
             sh:path skos:prefLabel ;
             sh:uniqueLang true ] ;
     sh:targetClass skos:Concept .
 
+cdifd:affiliationProperty a sh:PropertyShape ;
+    sh:message "Optional: an affiliation must have object schema:Organization" ;
+    sh:or ( [ sh:class schema:Organization ] [ sh:nodeKind sh:IRI ] ) ;
+    sh:path schema:affiliation ;
+    sh:severity sh:Warning .
+
 cdifd:conceptPrefLabelProperty a sh:PropertyShape ;
     sh:message "Every skos:Concept must have at least one skos:prefLabel." ;
     sh:minCount 1 ;
     sh:path skos:prefLabel .
+
+cdifd:contactPointProperty a sh:PropertyShape ;
+    sh:message "A Person should have a contactPoint (schema:ContactPoint or mailto: IRI)" ;
+    sh:minCount 1 ;
+    sh:or ( [ sh:class schema:ContactPoint ] [ sh:nodeKind sh:IRI ] ) ;
+    sh:path schema:contactPoint ;
+    sh:severity sh:Info .
 
 cdifd:name3Property a sh:PropertyShape ;
     sh:datatype xsd:string ;
@@ -889,6 +984,20 @@ cdifd:name3Property a sh:PropertyShape ;
 cdifd:nameRequiredProperty a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:message "variableMeasured must have a non-empty schema:name." ;
+    sh:minCount 1 ;
+    sh:minLength 1 ;
+    sh:path schema:name .
+
+cdifd:organizationNameProperty a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:message "a label (schema:name) for the Organization must be provided, and must not be empty" ;
+    sh:minCount 1 ;
+    sh:minLength 1 ;
+    sh:path schema:name .
+
+cdifd:personNameProperty a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:message "a name for the person must be provided, and must not be empty." ;
     sh:minCount 1 ;
     sh:minLength 1 ;
     sh:path schema:name .

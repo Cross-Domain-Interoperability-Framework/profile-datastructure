@@ -1111,7 +1111,7 @@
           },
           "required": [
             "@type",
-            "cdif:isDefinedByRepresentedVariable"
+            "cdif:isDefinedByVariable"
           ]
         }
       ]
@@ -1237,7 +1237,7 @@
           },
           "required": [
             "@type",
-            "cdif:isDefinedByRepresentedVariable"
+            "cdif:isDefinedByVariable"
           ]
         }
       ]
@@ -1858,7 +1858,7 @@
                 "cdif:name"
               ]
             },
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "not": {}
             },
             "cdif:refersTo": {
@@ -2352,26 +2352,74 @@
           "description": "Web location of a page describing the codelist. Where there is none, use the OGC nil URI http://www.opengis.net/def/nil/OGC/0/missing, the default.",
           "default": "http://www.opengis.net/def/nil/OGC/0/missing"
         },
-        "schema:license": {
-          "description": "License for the codelist.",
-          "type": "array",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/ObjectReference"
+        "schema:creator": {
+          "description": "Author or originator of the vocabulary. One agent or an array of agents; where the order of authors matters, a JSON-LD @list object holding the agents (a plain array is unordered in RDF).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/creatorAgent"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/creatorAgent"
               }
-            ]
-          }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@list": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "$ref": "#/$defs/creatorAgent"
+                  }
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "schema:license": {
+          "description": "License for the codelist. One value or an array.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/ObjectReference"
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/ObjectReference"
+                  }
+                ]
+              }
+            }
+          ]
         },
         "schema:conditionsOfAccess": {
-          "description": "Text statement of access conditions for the codelist.",
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
+          "description": "Text statement of access conditions for the codelist. One value or an array.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
         },
         "skos:prefLabel": {
           "description": "Preferred lexical label for the concept scheme. Required. A single\nstring, a single language-tagged value, or an array of language-tagged\nvalues.\n\n**Uniqueness rule.** Each language should appear at most once in the\nset of prefLabel values. Two prefLabel values with duplicate `@language`\ntags are non-conformant. Consumers may reject or arbitrarily pick one.\n\n**Multilinguality.** For codelists intended for multilingual use,\nsupply an array of language-tagged values — one per supported locale.\nWhen a bare string is supplied (no `@language` tag), consumers treat\nit as untagged and MAY infer the language from the enclosing document's\n`@context` or from `schema:inLanguage` on the codelist itself.\n\n**Relationship to skos:altLabel.** Alternate labels (acronyms,\nspelling variants, obsolete names) go on `skos:altLabel`, NOT on\n`prefLabel`. A concept scheme has exactly one preferred label per\nlanguage.\n",
@@ -2391,21 +2439,32 @@
             }
           ]
         },
+        "skos:altLabel": {
+          "$ref": "#/$defs/LangStringOrString",
+          "description": "Alternative lexical labels (acronyms, abbreviations, spelling variants)."
+        },
         "skos:definition": {
-          "description": "Formal explanation of the meaning or purpose of this concept scheme.",
-          "type": "string"
+          "$ref": "#/$defs/LangStringOrString",
+          "description": "Formal explanation of the meaning or purpose of this concept scheme."
         },
         "skos:note": {
-          "description": "General note about the concept scheme.",
-          "type": "string"
+          "$ref": "#/$defs/LangStringOrString",
+          "description": "General note about the concept scheme."
         },
         "skos:hasTopConcept": {
-          "description": "Top-level concepts that have no skos:broader in this scheme. Required for hierarchical codelists.",
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "$ref": "#/$defs/CdifCodelistConcept"
-          }
+          "description": "Top-level concepts that have no skos:broader in this scheme. Required for hierarchical codelists. One concept or an array.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CdifCodelistConcept"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/CdifCodelistConcept"
+              }
+            }
+          ]
         },
         "schema:subjectOf": {
           "description": "Catalog record describing this codelist as CDIF-conformant metadata. Must declare conformance to the cdifCodelist profile via dcterms:conformsTo and be typed as schema:Dataset with schema:additionalType including dcat:CatalogRecord.",
@@ -2432,31 +2491,7 @@
             "schema:additionalType": {
               "type": "array",
               "items": {
-                "description": "A schema:additionalType value. As the union above, except that an inline skos:Concept must have an @id, matching the SHACL rule on schema:additionalType.",
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "$ref": "#/$defs/ObjectReference"
-                  },
-                  {
-                    "$ref": "#/$defs/DefinedTerm"
-                  },
-                  {
-                    "allOf": [
-                      {
-                        "$ref": "#/$defs/Concept"
-                      },
-                      {
-                        "type": "object",
-                        "required": [
-                          "@id"
-                        ]
-                      }
-                    ]
-                  }
-                ]
+                "$ref": "#/$defs/ObjectReference"
               },
               "contains": {
                 "type": "object",
@@ -2539,7 +2574,7 @@
           "$ref": "#/$defs/Identifier",
           "description": "Identifier for objects requiring short- or long-lasting referencing and management."
         },
-        "cdif:isDefinedByRepresentedVariable": {
+        "cdif:isDefinedByVariable": {
           "description": "The variable this component is a role of -- a RepresentedVariable or an InstanceVariable, inline or by @id reference. See the note above $defs.",
           "anyOf": [
             {
@@ -3065,7 +3100,7 @@
                 },
                 "cdif:isDefinedByRepresentedVariable": {
                   "$ref": "#/$defs/ObjectReference",
-                  "description": "The RepresentedVariable this InstanceVariable instantiates. A reference only (@id, nothing else): the point of the link is that the represented-variable-level properties are defined once on the RepresentedVariable and NOT duplicated here, so an inline copy would defeat it. The equivalent link within a data structure is cdif:isDefinedByRepresentedVariable on cdifDataStructureComponent -- a different name because it means something wider: it accepts an InstanceVariable as well (in DDI-CDI an InstanceVariable IS a RepresentedVariable), and accepts one inline, because a structure may define a variable that exists nowhere else. This property stays narrow: the RepresentedVariable an InstanceVariable instantiates, by reference."
+                  "description": "The RepresentedVariable this InstanceVariable instantiates. A reference only (@id, nothing else): the point of the link is that the represented-variable-level properties are defined once on the RepresentedVariable and NOT duplicated here, so an inline copy would defeat it. The equivalent link within a data structure is cdif:isDefinedByVariable on cdifDataStructureComponent -- a different name because it means something wider: it accepts an InstanceVariable as well (in DDI-CDI an InstanceVariable IS a RepresentedVariable), and accepts one inline, because a structure may define a variable that exists nowhere else. This property stays narrow: the RepresentedVariable an InstanceVariable instantiates, by reference."
                 },
                 "cdif:function": {
                   "type": "array",
@@ -3638,6 +3673,406 @@
         }
       ]
     },
+    "creatorAgent": {
+      "description": "One creator, a Person, an Organization or an @id reference.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ObjectReference"
+        },
+        {
+          "description": "schema for cdif profile of schema.org/Person",
+          "type": "object",
+          "properties": {
+            "@id": {
+              "type": "string"
+            },
+            "@type": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "contains": {
+                "const": "schema:Person"
+              },
+              "minItems": 1
+            },
+            "schema:name": {
+              "type": "string",
+              "description": "string label for person that is meaningful for human users, should format consistently. Recommend 'Family Name, Given name' format."
+            },
+            "schema:description": {
+              "type": "string",
+              "description": "additional information about the agent or their relation to the described resource"
+            },
+            "schema:identifier": {
+              "description": "identifier for person, recommend ORCID",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Identifier"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "schema:alternateName": {
+              "description": "other labels by which the person might be known. A list when there are several; a single label may be a plain string, as JSON-LD framing writes a one-item list.",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "schema:affiliation": {
+              "type": "object",
+              "properties": {
+                "@id": {
+                  "type": "string"
+                },
+                "@type": {
+                  "default": [
+                    "schema:Organization"
+                  ],
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "schema:Organization",
+                      "schema:FundingAgency",
+                      "schema:Consortium",
+                      "schema:Corporation",
+                      "schema:EducationalOrganization",
+                      "schema:FundingScheme",
+                      "schema:GovernmentOrganization",
+                      "schema:NGO",
+                      "schema:Project",
+                      "schema:ResearchOrganization"
+                    ]
+                  },
+                  "contains": {
+                    "const": "schema:Organization"
+                  },
+                  "minItems": 1
+                },
+                "schema:additionalType": {
+                  "type": "array",
+                  "items": {
+                    "description": "A schema:additionalType value. As the union above, except that an inline skos:Concept must have an @id, matching the SHACL rule on schema:additionalType.",
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "$ref": "#/$defs/ObjectReference"
+                      },
+                      {
+                        "$ref": "#/$defs/DefinedTerm"
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "$ref": "#/$defs/Concept"
+                          },
+                          {
+                            "type": "object",
+                            "required": [
+                              "@id"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "schema:name": {
+                  "type": "string",
+                  "description": "string label for organization that is meaningful for human users"
+                },
+                "schema:alternateName": {
+                  "description": "other labels by which the organization might be known. A list when there are several; a single label may be a plain string, as JSON-LD framing writes a one-item list.",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                },
+                "schema:description": {
+                  "type": "string",
+                  "description": "additional information about the agent or their relation to the described resource"
+                },
+                "schema:identifier": {
+                  "description": "identifier for organization",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Identifier"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "schema:sameAs": {
+                  "type": "array",
+                  "description": "other identifiers for the organization",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "$ref": "#/$defs/ObjectReference"
+                      }
+                    ]
+                  }
+                }
+              },
+              "allOf": [
+                {
+                  "required": [
+                    "@type"
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "schema:name"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "schema:identifier"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "description": "if affiliation is present, value must be a schema:Organization."
+            },
+            "schema:contactPoint": {
+              "type": "object",
+              "description": "An email address or a contact web page (a form, an issue tracker), or both; at least one is required. Schema.org also allows telephone and postal contacts. A URL-only contact is ordinary in DCAT (a vcard:Kind with only vcard:hasURL), so requiring email made such records invalid.",
+              "properties": {
+                "@type": {
+                  "default": [
+                    "schema:ContactPoint"
+                  ],
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "contains": {
+                    "const": "schema:ContactPoint"
+                  },
+                  "minItems": 1
+                },
+                "schema:email": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
+                },
+                "schema:url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "@type"
+              ],
+              "anyOf": [
+                {
+                  "required": [
+                    "schema:email"
+                  ]
+                },
+                {
+                  "required": [
+                    "schema:url"
+                  ]
+                }
+              ]
+            },
+            "schema:sameAs": {
+              "type": "array",
+              "description": "other identifiers for the person",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/ObjectReference"
+                  }
+                ]
+              }
+            }
+          },
+          "allOf": [
+            {
+              "required": [
+                "@type"
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "required": [
+                    "schema:name"
+                  ]
+                },
+                {
+                  "required": [
+                    "schema:identifier"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "@id": {
+              "type": "string"
+            },
+            "@type": {
+              "default": [
+                "schema:Organization"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "schema:Organization",
+                  "schema:FundingAgency",
+                  "schema:Consortium",
+                  "schema:Corporation",
+                  "schema:EducationalOrganization",
+                  "schema:FundingScheme",
+                  "schema:GovernmentOrganization",
+                  "schema:NGO",
+                  "schema:Project",
+                  "schema:ResearchOrganization"
+                ]
+              },
+              "contains": {
+                "const": "schema:Organization"
+              },
+              "minItems": 1
+            },
+            "schema:additionalType": {
+              "type": "array",
+              "items": {
+                "description": "A schema:additionalType value. As the union above, except that an inline skos:Concept must have an @id, matching the SHACL rule on schema:additionalType.",
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/ObjectReference"
+                  },
+                  {
+                    "$ref": "#/$defs/DefinedTerm"
+                  },
+                  {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/Concept"
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "@id"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "schema:name": {
+              "type": "string",
+              "description": "string label for organization that is meaningful for human users"
+            },
+            "schema:alternateName": {
+              "description": "other labels by which the organization might be known. A list when there are several; a single label may be a plain string, as JSON-LD framing writes a one-item list.",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "schema:description": {
+              "type": "string",
+              "description": "additional information about the agent or their relation to the described resource"
+            },
+            "schema:identifier": {
+              "description": "identifier for organization",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Identifier"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "schema:sameAs": {
+              "type": "array",
+              "description": "other identifiers for the organization",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/ObjectReference"
+                  }
+                ]
+              }
+            }
+          },
+          "allOf": [
+            {
+              "required": [
+                "@type"
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "required": [
+                    "schema:name"
+                  ]
+                },
+                {
+                  "required": [
+                    "schema:identifier"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "CdifCodelist_LanguageTaggedValue": {
       "type": "object",
       "description": "An RDF literal value with a language tag, serialized as a JSON-LD value object.",
@@ -3657,6 +4092,30 @@
         "@language"
       ],
       "additionalProperties": false
+    },
+    "LangStringOrString": {
+      "description": "Text, plain or language-tagged. One value, or an array of values (for example one per language).",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/CdifCodelist_LanguageTaggedValue"
+        },
+        {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/CdifCodelist_LanguageTaggedValue"
+              }
+            ]
+          }
+        }
+      ]
     },
     "CdifCodelistConcept": {
       "description": "A SKOS Concept constrained for CDIF codelist use. Must be typed skos:Concept and have a resolvable @id, skos:inScheme, skos:notation, and skos:prefLabel. Because JSON-LD is an open-world implementation, any other skos properties may be included.",
@@ -3679,10 +4138,17 @@
         },
         "skos:inScheme": {
           "description": "The concept scheme this concept belongs to. Required for CDIF codelist concepts.",
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/ObjectReference"
-          }
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ObjectReference"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ObjectReference"
+              }
+            }
+          ]
         },
         "skos:prefLabel": {
           "description": "Preferred lexical label for this concept. A single string,\na single language-tagged value, or an array of language-tagged values.\nEach language should appear at most once.\n\n**Uniqueness rule.** Each language should appear at most once in the\nset of prefLabel values. Two prefLabel values with duplicate `@language`\ntags are non-conformant. Consumers may reject or arbitrarily pick one.\n\n**Relationship to skos:altLabel.** Alternate labels (acronyms,\nspelling variants, obsolete names) go on `skos:altLabel`, NOT on\n`prefLabel`. A concept has exactly one preferred label per language.\n",
@@ -3706,39 +4172,59 @@
           "description": "Classification code for this concept within a scheme.",
           "type": "string"
         },
+        "skos:altLabel": {
+          "$ref": "#/$defs/LangStringOrString",
+          "description": "Alternative lexical labels (acronyms, abbreviations, spelling variants)."
+        },
         "skos:definition": {
-          "description": "Formal definition of this concept. Optional for CDIF codelist concepts. A plain string.",
-          "type": "string"
+          "$ref": "#/$defs/LangStringOrString",
+          "description": "Formal definition of this concept. Optional for CDIF codelist concepts."
+        },
+        "skos:note": {
+          "$ref": "#/$defs/LangStringOrString",
+          "description": "General note about this concept."
+        },
+        "skos:topConceptOf": {
+          "description": "Concept scheme(s) for which this is a top concept, by @id.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ObjectReference"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ObjectReference"
+              }
+            }
+          ]
         },
         "skos:narrower": {
           "description": "Narrower (child) concepts. If present, each inline concept must also declare skos:broader pointing back to the parent concept. Both skos:narrower and skos:broader must be explicit in CDIF codelists.",
-          "type": "array",
-          "items": {
-            "anyOf": [
-              {
-                "$ref": "#/$defs/ObjectReference"
-              },
-              {
-                "allOf": [
-                  {
-                    "$ref": "#/$defs/CdifCodelistConcept"
-                  },
-                  {
-                    "required": [
-                      "skos:broader"
-                    ]
-                  }
-                ]
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CdifNarrowerConcept"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CdifNarrowerConcept"
               }
-            ]
-          }
+            }
+          ]
         },
         "skos:broader": {
           "description": "Broader (parent) concepts. Required on any concept that appears as a skos:narrower value of another concept. CDIF requires both directions to be explicit for hierarchy traversal.",
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/ObjectReference"
-          }
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ObjectReference"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ObjectReference"
+              }
+            }
+          ]
         }
       },
       "required": [
@@ -3747,6 +4233,26 @@
         "skos:inScheme",
         "skos:prefLabel",
         "skos:notation"
+      ]
+    },
+    "CdifNarrowerConcept": {
+      "description": "A skos:narrower value, a reference or an inline concept that declares skos:broader.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ObjectReference"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/CdifCodelistConcept"
+            },
+            {
+              "required": [
+                "skos:broader"
+              ]
+            }
+          ]
+        }
       ]
     }
   }

@@ -135,6 +135,7 @@ The profile defines the data structure classes, the role-typed components that m
 |-|-|-|
 |[cdi:DataStructure](#cdidatastructure-and-subtypes)|none (abstract)|Common properties of the three layouts below.|
 |[cdi:DimensionalDataStructure](#cdidimensionaldatastructure)|`cdi:DimensionalDataStructure`|Structure of a multidimensional ("cube") dataset.|
+|[cdi:DimensionGroup](#cdidimensiongroup)|`cdi:DimensionGroup`|A reusable set of dimensions. A value of `cdif:usesDimensionGroup`.|
 |[cdi:LongDataStructure](#cdilongdatastructure)|`cdi:LongDataStructure`|Structure of a long ("entity-attribute-value") dataset.|
 |[cdi:WideDataStructure](#cdiwidedatastructure)|`cdi:WideDataStructure`|Structure of a wide (one-row-per-unit) dataset.|
 |[cdi:DataStructureComponent](#cdidatastructurecomponent-abstract)|none (abstract)|Base of the role-typed components; each binds a variable to a role in the structure.|
@@ -205,6 +206,7 @@ Structure of a multidimensional ("cube") dataset, described by dimension, measur
 |-|-|-|
 |`@type`|**Required**, repeatable|array of string, contains `cdi:DimensionalDataStructure`|
 |`cdif:hasDataStructureComponent`|**Required**, repeatable (≥1)|array of `cdi:DimensionComponent`, `cdi:MeasureComponent`, `cdi:AttributeComponent` or `@id` references; at least one dimension component|
+|`cdif:usesDimensionGroup`|Optional, Repeatable|array of [cdi:DimensionGroup](#cdidimensiongroup) or `@id` references|
 
 ### @type
 
@@ -216,6 +218,32 @@ Structure of a multidimensional ("cube") dataset, described by dimension, measur
 * **Cardinality:** Required, Repeatable (≥1)
 * **Content:** array; each item is one of `cdi:DimensionComponent`, `cdi:MeasureComponent`, `cdi:AttributeComponent`. At least one item must be a `cdi:DimensionComponent`; a structure of measures only is not a dimensional structure. An `@id` reference also satisfies the schema, which cannot see what a reference points to, so it should point to a dimension component.
 * **Description:** a list of data structure component object that associate variable with their roles in the data structure
+
+### cdif:usesDimensionGroup
+
+* **Cardinality:** Optional, Repeatable
+* **Content:** array of [cdi:DimensionGroup](#cdidimensiongroup) or `@id` references
+* **Description:** groups of dimensions that this structure uses, inline or by reference.
+
+## cdi:DimensionGroup
+
+[^ Back to TOC](#table-of-contents)
+
+A named set of dimensions that can be reused across dimensional structures. Its dimension components are also components of each structure that uses it, and the structure still lists its own components in `cdif:hasDataStructureComponent`.
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, Repeatable|array of strings, contains `cdi:DimensionGroup`|
+|`cdif:hasDimensionComponent`|**Required**, Repeatable|array of cdi:DimensionComponent or `@id` references, at least one|
+|`@id`|Optional|string|
+|`schema:identifier`|Optional|identifier of the group, as for other classes|
+|`cdif:name`|Optional, Repeatable|string or array of string|
+
+### cdif:hasDimensionComponent
+
+* **Cardinality:** Required, Repeatable
+* **Content:** array of cdi:DimensionComponent or `@id` references, at least one
+* **Description:** the dimension components in this group, inline or by reference.
 
 ## cdi:LongDataStructure
 
@@ -281,7 +309,7 @@ Role given to a represented variable in the context of a data structure to quali
 |-|-|-|
 |`@type`|**Required**, repeatable|array of string, contains `cdi:AttributeComponent`|
 |`@id`|Optional|string|
-|`cdif:isDefinedByRepresentedVariable`|Optional|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
+|`cdif:isDefinedByVariable`|Optional|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
 |`cdif:qualifies`|Optional, repeatable|array of inline `cdi:DataStructureComponent` or `@id` references|
 |`schema:identifier`|Optional|inline `schema:PropertyValue` (see [schema:Identifier](#schemaidentifier))|
 |`cdif:semantic`|Optional, repeatable|array; each item is either a string IRI or a `cdifConceptOrTerm` (object or `@id` reference)|
@@ -296,7 +324,7 @@ Role given to a represented variable in the context of a data structure to quali
 * **Cardinality:** Optional
 * **Content:** string. Identifier for this node in the rdf graph.
 
-### cdif:isDefinedByRepresentedVariable
+### cdif:isDefinedByVariable
 
 * **Cardinality:** Optional
 * **Content:** `cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference. Logical variable that contains values for this component.
@@ -329,7 +357,7 @@ Role given to a represented variable that acts as a coordinate axis in a multidi
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, repeatable|array of string, contains `cdi:DimensionComponent`|
-|`cdif:isDefinedByRepresentedVariable`|**Required**|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
+|`cdif:isDefinedByVariable`|**Required**|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
 |`@id`|Optional|string|
 |`schema:identifier`|Optional|inline `schema:PropertyValue` (see [schema:Identifier](#schemaidentifier))|
 |`cdif:semantic`|Optional, repeatable|array; each item is either a string IRI or a `cdifConceptOrTerm`|
@@ -344,7 +372,7 @@ Role given to a represented variable that acts as a coordinate axis in a multidi
 * **Cardinality:** Optional
 * **Content:** string. Identifier for this node in the rdf graph.
 
-### cdif:isDefinedByRepresentedVariable
+### cdif:isDefinedByVariable
 
 * **Cardinality:** Required
 * **Content:** `cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference. Logical variable that contains values for this component.
@@ -371,7 +399,7 @@ Role given to a represented variable that identifies the unit (individual) that 
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, repeatable|array of string, contains `cdi:IdentifierComponent`|
-|`cdif:isDefinedByRepresentedVariable`|**Required**|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
+|`cdif:isDefinedByVariable`|**Required**|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
 |`@id`|Optional|string|
 |`schema:identifier`|Optional|inline `schema:PropertyValue` (see [schema:Identifier](#schemaidentifier))|
 |`cdif:semantic`|Optional, repeatable|array; each item is either a string IRI or a `cdifConceptOrTerm`|
@@ -386,7 +414,7 @@ Role given to a represented variable that identifies the unit (individual) that 
 * **Cardinality:** Optional
 * **Content:** string, identifier for this node in the rdf graph.
 
-### cdif:isDefinedByRepresentedVariable
+### cdif:isDefinedByVariable
 
 * **Cardinality:** Required
 * **Content:** `cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference. Logical variable that contains values for this component.
@@ -414,7 +442,7 @@ Role given to a represented variable that holds the observed or derived values o
 |-|-|-|
 |`@type`|**Required**, repeatable|array of string, contains `cdi:MeasureComponent`|
 |`@id`|Optional|string|
-|`cdif:isDefinedByRepresentedVariable`|Optional|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
+|`cdif:isDefinedByVariable`|Optional|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
 |`cdif:name`|Optional, repeatable|array of string|
 |`schema:identifier`|Optional|inline `schema:PropertyValue` (see [schema:Identifier](#schemaidentifier))|
 |`cdif:semantic`|Optional, repeatable|array; each item is either a string IRI or a `cdifConceptOrTerm`|
@@ -429,7 +457,7 @@ Role given to a represented variable that holds the observed or derived values o
 * **Cardinality:** Optional
 * **Content:** string. Identifier for this node in the rdf graph.
 
-### cdif:isDefinedByRepresentedVariable
+### cdif:isDefinedByVariable
 
 * **Cardinality:** Optional
 * **Content:** `cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference.
@@ -512,7 +540,7 @@ Role given to a represented variable that carries the value of whichever logical
 |-|-|-|
 |`@type`|**Required**, repeatable|array of string, contains `cdi:VariableValueComponent`|
 |`@id`|Optional|string|
-|`cdif:isDefinedByRepresentedVariable`|Optional|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
+|`cdif:isDefinedByVariable`|Optional|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
 |`schema:identifier`|Optional|inline `schema:PropertyValue` (see [schema:Identifier](#schemaidentifier))|
 |`cdif:semantic`|Optional, repeatable|array; each item is either a string IRI or a `cdifConceptOrTerm`|
 
@@ -526,7 +554,7 @@ Role given to a represented variable that carries the value of whichever logical
 * **Cardinality:** Optional
 * **Content:** string. Identifier for this node in the rdf graph.
 
-### cdif:isDefinedByRepresentedVariable
+### cdif:isDefinedByVariable
 
 * **Cardinality:** Optional
 * **Content:** `cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference.
@@ -1212,12 +1240,13 @@ A SKOS Concept constrained for CDIF codelist use. Must have a resolvable `@id`, 
 |property|cardinality|content|
 |-|-|-|
 |`@id`|**Required**|string|
-|`skos:inScheme`|**Required**, repeatable|array of object|
-|`skos:prefLabel`|**Required**|string|
+|`@type`|**Required**|contains `skos:Concept`|
+|`skos:inScheme`|**Required**, repeatable|object reference or array of object references|
+|`skos:prefLabel`|**Required**|string, language-tagged value, or array|
 |`skos:notation`|**Required**|string|
-|`skos:broader`|Required if this concept is a `skos:narrower` value; repeatable|array of object|
-|`skos:definition`|Optional|string|
-|`skos:narrower`|Optional, repeatable|array of object|
+|`skos:broader`|Required if this concept is a `skos:narrower` value; repeatable|object reference or array of object references|
+|`skos:definition`|Optional|string, language-tagged value, or array|
+|`skos:narrower`|Optional, repeatable|inline concept or array of inline concepts|
 
 ### @id
 
@@ -1228,13 +1257,13 @@ A SKOS Concept constrained for CDIF codelist use. Must have a resolvable `@id`, 
 ### skos:inScheme
 
 * **Cardinality:** Required, Repeatable
-* **Content:** array of object
+* **Content:** object reference or array of object references
 * **Description:** The concept scheme this concept belongs to. Required for CDIF codelist concepts.
 
 ### skos:prefLabel
 
 * **Cardinality:** Required
-* **Content:** string
+* **Content:** string, language-tagged value, or array
 * **Description:** Preferred lexical label for this concept. A single string, a single language-tagged value, or an array of language-tagged values. Each language should appear at most once.
 
 ### skos:notation
@@ -1246,19 +1275,19 @@ A SKOS Concept constrained for CDIF codelist use. Must have a resolvable `@id`, 
 ### skos:definition
 
 * **Cardinality:** Optional
-* **Content:** string
-* **Description:** Formal definition of this concept. Optional for CDIF codelist concepts. A plain string.
+* **Content:** string, language-tagged value, or array
+* **Description:** Formal definition of this concept. Optional for CDIF codelist concepts. A string, a language-tagged value, or an array of them.
 
 ### skos:narrower
 
 * **Cardinality:** Optional, Repeatable
-* **Content:** array of object
+* **Content:** inline concept or array of inline concepts
 * **Description:** Narrower (child) concepts. If present, each inline concept must also declare `skos:broader` pointing back to the parent concept. Both `skos:narrower` and `skos:broader` must be explicit in CDIF codelists.
 
 ### skos:broader
 
 * **Cardinality:** Required if this concept appears as a `skos:narrower` value; Repeatable
-* **Content:** array of object
+* **Content:** object reference or array of object references
 * **Description:** Broader (parent) concepts. Required on any concept that appears as a `skos:narrower` value of another concept. CDIF requires both directions to be explicit for hierarchy traversal.
 
 ## cdi:ValueAndConceptDescription

@@ -45,6 +45,9 @@
         "geosparql": {
           "const": "http://www.opengis.net/ont/geosparql#"
         },
+        "sf": {
+          "const": "http://www.opengis.net/ont/sf#"
+        },
         "cdi": {
           "const": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
         },
@@ -709,36 +712,7 @@
                 "$ref": "#/$defs/AttributeComponent"
               },
               {
-                "description": "Role given to a represented variable in the context of a dimensional data structure to identify the universes associated with data points. The variable acts as a field in the compound identifier (the key structure) to disambiguate the cells in the multi-dimensional \"cube\".  AG: references to the variables which are the components of a compound identifier, in which each variable is a single field - an axis - in a coordinate system addressing a location in a matrix. These variables are often categorical, but also commonly include time. Unlike other Components, they may be ordered using instances of cdi:ComponentPosition.",
-                "allOf": [
-                  {
-                    "$ref": "#/$defs/DataStructureComponent"
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "@type": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        },
-                        "contains": {
-                          "const": "cdi:DimensionComponent"
-                        },
-                        "minItems": 1
-                      },
-                      "cdif:categoricalAdditivity": {
-                        "type": "boolean",
-                        "default": false,
-                        "description": "Indicates whether categories at a specific level can be combined to provide the value for their shared parent category. Value is True if categories can be added together (collapsed) to create higher-level categories. An example would be age categories: five-year age categories can be collapsed into 10-year age categories."
-                      }
-                    },
-                    "required": [
-                      "@type",
-                      "cdif:isDefinedByRepresentedVariable"
-                    ]
-                  }
-                ]
+                "$ref": "#/$defs/DimensionComponent"
               },
               {
                 "$ref": "#/$defs/ObjectReference"
@@ -760,6 +734,75 @@
                     }
                   }
                 }
+              },
+              {
+                "$ref": "#/$defs/ObjectReference"
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "cdif:usesDimensionGroup": {
+          "type": "array",
+          "description": "Groups of dimensions this structure uses, inline or by @id.",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "description": "A named set of dimensions that can be reused across dimensional structures. Its dimension components are also components of each structure that uses it.",
+                "properties": {
+                  "@type": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "contains": {
+                      "const": "cdi:DimensionGroup"
+                    },
+                    "minItems": 1
+                  },
+                  "@id": {
+                    "type": "string",
+                    "description": "Identifier for this DimensionGroup node"
+                  },
+                  "schema:identifier": {
+                    "$ref": "#/$defs/Identifier"
+                  },
+                  "cdif:name": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "minItems": 1
+                      }
+                    ],
+                    "description": "Human-understandable name of the group."
+                  },
+                  "cdif:hasDimensionComponent": {
+                    "type": "array",
+                    "description": "The dimension components in this group, inline or by @id.",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/$defs/DimensionComponent"
+                        },
+                        {
+                          "$ref": "#/$defs/ObjectReference"
+                        }
+                      ]
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "@type",
+                  "cdif:hasDimensionComponent"
+                ]
               },
               {
                 "$ref": "#/$defs/ObjectReference"
@@ -1145,36 +1188,7 @@
                     "$ref": "#/$defs/MeasureComponent"
                   },
                   {
-                    "description": "Role given to a represented variable in the context of a dimensional data structure to identify the universes associated with data points. The variable acts as a field in the compound identifier (the key structure) to disambiguate the cells in the multi-dimensional \"cube\".  AG: references to the variables which are the components of a compound identifier, in which each variable is a single field - an axis - in a coordinate system addressing a location in a matrix. These variables are often categorical, but also commonly include time. Unlike other Components, they may be ordered using instances of cdi:ComponentPosition.",
-                    "allOf": [
-                      {
-                        "$ref": "#/$defs/DataStructureComponent"
-                      },
-                      {
-                        "type": "object",
-                        "properties": {
-                          "@type": {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            },
-                            "contains": {
-                              "const": "cdi:DimensionComponent"
-                            },
-                            "minItems": 1
-                          },
-                          "cdif:categoricalAdditivity": {
-                            "type": "boolean",
-                            "default": false,
-                            "description": "Indicates whether categories at a specific level can be combined to provide the value for their shared parent category. Value is True if categories can be added together (collapsed) to create higher-level categories. An example would be age categories: five-year age categories can be collapsed into 10-year age categories."
-                          }
-                        },
-                        "required": [
-                          "@type",
-                          "cdif:isDefinedByRepresentedVariable"
-                        ]
-                      }
-                    ]
+                    "$ref": "#/$defs/DimensionComponent"
                   },
                   {
                     "$ref": "#/$defs/VariableValueComponent"
@@ -1192,6 +1206,38 @@
           },
           "required": [
             "@type"
+          ]
+        }
+      ]
+    },
+    "DimensionComponent": {
+      "description": "Role given to a represented variable in the context of a dimensional data structure to identify the universes associated with data points. The variable acts as a field in the compound identifier (the key structure) to disambiguate the cells in the multi-dimensional \"cube\".  AG: references to the variables which are the components of a compound identifier, in which each variable is a single field - an axis - in a coordinate system addressing a location in a matrix. These variables are often categorical, but also commonly include time. Unlike other Components, they may be ordered using instances of cdi:ComponentPosition.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/DataStructureComponent"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "@type": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "contains": {
+                "const": "cdi:DimensionComponent"
+              },
+              "minItems": 1
+            },
+            "cdif:categoricalAdditivity": {
+              "type": "boolean",
+              "default": false,
+              "description": "Indicates whether categories at a specific level can be combined to provide the value for their shared parent category. Value is True if categories can be added together (collapsed) to create higher-level categories. An example would be age categories: five-year age categories can be collapsed into 10-year age categories."
+            }
+          },
+          "required": [
+            "@type",
+            "cdif:isDefinedByRepresentedVariable"
           ]
         }
       ]
@@ -3166,62 +3212,8 @@
                                           "minItems": 1
                                         },
                                         "cdif:for": {
-                                          "description": "The Category this CategoryStatistics is for (inline Category node or an @id-reference).",
-                                          "anyOf": [
-                                            {
-                                              "title": "Category",
-                                              "description": "Minimal Category shape used as a CategoryStatistics target. CDIF simplifies the DDI-CDI InternationalString / LabelForDisplay / ObjectName valued properties to plain strings carried under the cdif: namespace. A full CDIF treatment of categories lives in cdifEnumerationDomain / SKOS Concept.",
-                                              "type": "object",
-                                              "properties": {
-                                                "@id": {
-                                                  "type": "string"
-                                                },
-                                                "@type": {
-                                                  "type": "array",
-                                                  "items": {
-                                                    "type": "string"
-                                                  },
-                                                  "contains": {
-                                                    "const": "cdi:Category"
-                                                  },
-                                                  "minItems": 1
-                                                },
-                                                "cdif:name": {
-                                                  "anyOf": [
-                                                    {
-                                                      "type": "string"
-                                                    },
-                                                    {
-                                                      "type": "array",
-                                                      "items": {
-                                                        "type": "string"
-                                                      },
-                                                      "minItems": 1
-                                                    }
-                                                  ],
-                                                  "description": "Human-understandable name(s). CDIF-simplified from DDI-CDI Category.name (ObjectName) to plain strings."
-                                                },
-                                                "cdif:descriptiveText": {
-                                                  "type": "string",
-                                                  "description": "Short natural-language account of the category. CDIF-simplified from DDI-CDI Category.descriptiveText (InternationalString)."
-                                                },
-                                                "cdif:definition": {
-                                                  "type": "string",
-                                                  "description": "Natural-language definition of the category. CDIF-simplified from DDI-CDI Category.definition (InternationalString)."
-                                                },
-                                                "cdif:displayLabel": {
-                                                  "type": "array",
-                                                  "items": {
-                                                    "type": "string"
-                                                  },
-                                                  "description": "Human-readable display label(s). CDIF-simplified from DDI-CDI Category.displayLabel (LabelForDisplay)."
-                                                }
-                                              }
-                                            },
-                                            {
-                                              "$ref": "#/$defs/ObjectReference"
-                                            }
-                                          ]
+                                          "$ref": "#/$defs/cdifConceptOrTermOrString",
+                                          "description": "The category this CategoryStatistics is for: a string, a defined term, a skos:Concept, or an @id reference to one."
                                         },
                                         "cdif:typeOfStatistic": {
                                           "$ref": "#/$defs/cdifConceptOrTermOrString",

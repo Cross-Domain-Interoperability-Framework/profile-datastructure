@@ -93,7 +93,7 @@ cdifd:CDIFDataStructureConformsToShape a sh:NodeShape ;
             sh:message "A catalog record on a dataset using CDIF data structure properties should include dcterms:conformsTo <https://w3id.org/cdif/data_structure/2.0>." ;
             sh:minCount 1 ;
             sh:path dcterms:conformsTo ;
-            sh:severity sh:Warning ] ;
+            sh:severity sh:Violation ] ;
     sh:target [ a sh:SPARQLTarget ;
             sh:select """
 			PREFIX schema: <http://schema.org/>
@@ -494,7 +494,7 @@ cdifd:catalogRecordNotAClassShape a sh:NodeShape ;
     sh:targetClass dcat:CatalogRecord .
 
 cdifd:cdifCategoryStatisticShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:CategoryStatistics must carry a cdif:for reference to the Category it applies to." ;
+    sh:property [ sh:message "A cdi:CategoryStatistics must carry a cdif:for value naming its category." ;
             sh:minCount 1 ;
             sh:path <https://w3id.org/cdif/for> ;
             sh:severity sh:Violation ],
@@ -852,6 +852,21 @@ cdifd:conceptBroaderNotSelfShape a sh:NodeShape ;
             }
         """ ] ;
     sh:targetClass skos:Concept .
+
+cdifd:dimensionGroupShape a sh:NodeShape ;
+    sh:class cdi:DimensionGroup ;
+    sh:message "The value of cdif:usesDimensionGroup must be a cdi:DimensionGroup." ;
+    sh:property [ sh:message "A cdi:DimensionGroup must list its dimension components in cdif:hasDimensionComponent." ;
+            sh:minCount 1 ;
+            sh:path <https://w3id.org/cdif/hasDimensionComponent> ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:select """
+            PREFIX cdif: <https://w3id.org/cdif/>
+            SELECT DISTINCT ?this WHERE {
+                ?structure cdif:usesDimensionGroup ?this .
+                FILTER EXISTS { ?this ?p ?o }
+            }
+        """ ] .
 
 cdifd:prefLabelUniqueLangShape a sh:NodeShape ;
     sh:property [ sh:message "A Concept should have at most one skos:prefLabel per language tag (SKOS integrity condition S14)." ;

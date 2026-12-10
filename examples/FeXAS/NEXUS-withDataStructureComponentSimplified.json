@@ -41,7 +41,7 @@
               "@type": [
                 "cdi:DimensionComponent"
               ],
-              "cdif:isDefinedByVariable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:Monochromator_Energy_Variable",
                 "@type": [
                   "cdi:InstanceVariable",
@@ -64,7 +64,7 @@
               "@type": [
                 "cdi:MeasureComponent"
               ],
-              "cdif:isDefinedByVariable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:Incident_Intensity_Variable",
                 "@type": [
                   "cdi:InstanceVariable",
@@ -84,7 +84,7 @@
               "@type": [
                 "cdi:MeasureComponent"
               ],
-              "cdif:isDefinedByVariable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:Fluorescence_Intensity_Variable",
                 "@type": [
                   "cdi:InstanceVariable",
@@ -104,7 +104,7 @@
               "@type": [
                 "cdi:MeasureComponent"
               ],
-              "cdif:isDefinedByVariable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:Fluorescence_Absorption_Coefficient_Variable"
               }
             }
@@ -124,7 +124,7 @@
               ],
               "cdi:has_ValueMappingPosition": 0,
               "cdi:name": "energy",
-              "cdif:isDefinedByVariable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:Monochromator_Energy_Variable"
               }
             },
@@ -134,7 +134,7 @@
               ],
               "cdi:has_ValueMappingPosition": 1,
               "cdi:name": "tscaler",
-              "cdif:isDefinedByVariable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:tscaler_Variable"
               }
             },
@@ -144,7 +144,7 @@
               ],
               "cdi:has_ValueMappingPosition": 2,
               "cdi:name": "i0",
-              "cdif:isDefinedByVariable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:Incident_Intensity_Variable"
               }
             },
@@ -154,7 +154,7 @@
               ],
               "cdi:has_ValueMappingPosition": 3,
               "cdi:name": "i1",
-              "cdif:isDefinedByVariable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:i1_Variable"
               }
             },
@@ -164,7 +164,7 @@
               ],
               "cdi:has_ValueMappingPosition": 4,
               "cdi:name": "i2",
-              "cdif:isDefinedByVariable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:i2_Variable"
               }
             },
@@ -174,7 +174,7 @@
               ],
               "cdi:has_ValueMappingPosition": 5,
               "cdi:name": "sum_outputcounts",
-              "cdif:isDefinedByVariable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:sum_outputcounts_Variable"
               }
             },
@@ -184,7 +184,7 @@
               ],
               "cdi:has_ValueMappingPosition": 6,
               "cdi:name": "sum_fe_ka",
-              "cdif:isDefinedByVariable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:sum_fe_ka_Variable"
               }
             },
@@ -194,7 +194,7 @@
               ],
               "cdi:has_ValueMappingPosition": 7,
               "cdi:name": "outputcounts_mca1",
-              "cdif:isDefinedByVariable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:outputcounts_mcal_Variable"
               }
             },
@@ -204,7 +204,7 @@
               ],
               "cdi:has_ValueMappingPosition": 8,
               "cdi:name": "outputcounts_mca2",
-              "cdif:isDefinedByVariable": {
+              "cdif:isDefinedByRepresentedVariable": {
                 "@id": "xas:outputcounts_mca2_Variable"
               }
             }
@@ -516,8 +516,7 @@
   ],
   "schema:subjectOf": {
     "@type": [
-      "schema:Dataset",
-      "dcat:CatalogRecord"
+      "schema:Dataset"
     ],
     "schema:additionalType": [
       {

@@ -309,7 +309,7 @@ Role given to a represented variable in the context of a data structure to quali
 |-|-|-|
 |`@type`|**Required**, repeatable|array of string, contains `cdi:AttributeComponent`|
 |`@id`|Optional|string|
-|`cdif:isDefinedByVariable`|Optional|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
+|`cdif:isDefinedByRepresentedVariable`|Optional|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
 |`cdif:qualifies`|Optional, repeatable|array of inline `cdi:DataStructureComponent` or `@id` references|
 |`schema:identifier`|Optional|inline `schema:PropertyValue` (see [schema:Identifier](#schemaidentifier))|
 |`cdif:semantic`|Optional, repeatable|array; each item is either a string IRI or a `cdifConceptOrTerm` (object or `@id` reference)|
@@ -324,7 +324,7 @@ Role given to a represented variable in the context of a data structure to quali
 * **Cardinality:** Optional
 * **Content:** string. Identifier for this node in the rdf graph.
 
-### cdif:isDefinedByVariable
+### cdif:isDefinedByRepresentedVariable
 
 * **Cardinality:** Optional
 * **Content:** `cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference. Logical variable that contains values for this component.
@@ -357,7 +357,7 @@ Role given to a represented variable that acts as a coordinate axis in a multidi
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, repeatable|array of string, contains `cdi:DimensionComponent`|
-|`cdif:isDefinedByVariable`|**Required**|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
+|`cdif:isDefinedByRepresentedVariable`|**Required**|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
 |`@id`|Optional|string|
 |`schema:identifier`|Optional|inline `schema:PropertyValue` (see [schema:Identifier](#schemaidentifier))|
 |`cdif:semantic`|Optional, repeatable|array; each item is either a string IRI or a `cdifConceptOrTerm`|
@@ -372,7 +372,7 @@ Role given to a represented variable that acts as a coordinate axis in a multidi
 * **Cardinality:** Optional
 * **Content:** string. Identifier for this node in the rdf graph.
 
-### cdif:isDefinedByVariable
+### cdif:isDefinedByRepresentedVariable
 
 * **Cardinality:** Required
 * **Content:** `cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference. Logical variable that contains values for this component.
@@ -399,7 +399,7 @@ Role given to a represented variable that identifies the unit (individual) that 
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, repeatable|array of string, contains `cdi:IdentifierComponent`|
-|`cdif:isDefinedByVariable`|**Required**|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
+|`cdif:isDefinedByRepresentedVariable`|**Required**|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
 |`@id`|Optional|string|
 |`schema:identifier`|Optional|inline `schema:PropertyValue` (see [schema:Identifier](#schemaidentifier))|
 |`cdif:semantic`|Optional, repeatable|array; each item is either a string IRI or a `cdifConceptOrTerm`|
@@ -414,7 +414,7 @@ Role given to a represented variable that identifies the unit (individual) that 
 * **Cardinality:** Optional
 * **Content:** string, identifier for this node in the rdf graph.
 
-### cdif:isDefinedByVariable
+### cdif:isDefinedByRepresentedVariable
 
 * **Cardinality:** Required
 * **Content:** `cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference. Logical variable that contains values for this component.
@@ -442,7 +442,7 @@ Role given to a represented variable that holds the observed or derived values o
 |-|-|-|
 |`@type`|**Required**, repeatable|array of string, contains `cdi:MeasureComponent`|
 |`@id`|Optional|string|
-|`cdif:isDefinedByVariable`|Optional|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
+|`cdif:isDefinedByRepresentedVariable`|Optional|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
 |`cdif:name`|Optional, repeatable|array of string|
 |`schema:identifier`|Optional|inline `schema:PropertyValue` (see [schema:Identifier](#schemaidentifier))|
 |`cdif:semantic`|Optional, repeatable|array; each item is either a string IRI or a `cdifConceptOrTerm`|
@@ -457,7 +457,7 @@ Role given to a represented variable that holds the observed or derived values o
 * **Cardinality:** Optional
 * **Content:** string. Identifier for this node in the rdf graph.
 
-### cdif:isDefinedByVariable
+### cdif:isDefinedByRepresentedVariable
 
 * **Cardinality:** Optional
 * **Content:** `cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference.
@@ -540,7 +540,7 @@ Role given to a represented variable that carries the value of whichever logical
 |-|-|-|
 |`@type`|**Required**, repeatable|array of string, contains `cdi:VariableValueComponent`|
 |`@id`|Optional|string|
-|`cdif:isDefinedByVariable`|Optional|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
+|`cdif:isDefinedByRepresentedVariable`|Optional|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
 |`schema:identifier`|Optional|inline `schema:PropertyValue` (see [schema:Identifier](#schemaidentifier))|
 |`cdif:semantic`|Optional, repeatable|array; each item is either a string IRI or a `cdifConceptOrTerm`|
 
@@ -554,7 +554,7 @@ Role given to a represented variable that carries the value of whichever logical
 * **Cardinality:** Optional
 * **Content:** string. Identifier for this node in the rdf graph.
 
-### cdif:isDefinedByVariable
+### cdif:isDefinedByRepresentedVariable
 
 * **Cardinality:** Optional
 * **Content:** `cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference.

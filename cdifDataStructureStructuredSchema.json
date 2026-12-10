@@ -84,13 +84,309 @@
       {
         "anyOf": [
           {
-            "$ref": "#/$defs/DimensionalDataStructure"
+            "type": "object",
+            "description": "Structure of a dimensional data set (organized collection of multidimensional data). It is described by dimension, measure and attribute components.",
+            "properties": {
+              "@type": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "contains": {
+                  "const": "cdi:DimensionalDataStructure"
+                },
+                "not": {
+                  "contains": {
+                    "const": "cdi:DataStructure"
+                  }
+                },
+                "minItems": 1
+              },
+              "@id": {
+                "type": "string",
+                "description": "Identifier for this DimensionalDataStructure node"
+              },
+              "cdif:hasDataStructureComponent": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/MeasureComponent"
+                    },
+                    {
+                      "$ref": "#/$defs/AttributeComponent"
+                    },
+                    {
+                      "$ref": "#/$defs/DimensionComponent"
+                    },
+                    {
+                      "$ref": "#/$defs/ObjectReference"
+                    }
+                  ]
+                },
+                "minItems": 1
+              },
+              "cdif:usesDimensionGroup": {
+                "type": "array",
+                "description": "Groups of dimensions this structure uses, inline or by @id.",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "description": "A named set of dimensions that can be reused across dimensional structures. Its dimension components are also components of each structure that uses it.",
+                      "properties": {
+                        "@type": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "contains": {
+                            "const": "cdi:DimensionGroup"
+                          },
+                          "minItems": 1
+                        },
+                        "@id": {
+                          "type": "string",
+                          "description": "Identifier for this DimensionGroup node"
+                        },
+                        "schema:identifier": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "$ref": "#/$defs/Identifier"
+                            }
+                          ]
+                        },
+                        "cdif:name": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "minItems": 1
+                            }
+                          ],
+                          "description": "Human-understandable name of the group."
+                        },
+                        "cdif:hasDimensionComponent": {
+                          "type": "array",
+                          "description": "The dimension components in this group, inline or by @id.",
+                          "items": {
+                            "anyOf": [
+                              {
+                                "$ref": "#/$defs/DimensionComponent"
+                              },
+                              {
+                                "$ref": "#/$defs/ObjectReference"
+                              }
+                            ]
+                          },
+                          "minItems": 1
+                        }
+                      },
+                      "required": [
+                        "@type",
+                        "cdif:hasDimensionComponent"
+                      ]
+                    },
+                    {
+                      "$ref": "#/$defs/ObjectReference"
+                    }
+                  ]
+                },
+                "minItems": 1
+              },
+              "cdif:hasPrimaryKey": {
+                "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/PrimaryKey"
+                  },
+                  {
+                    "$ref": "#/$defs/ObjectReference"
+                  }
+                ]
+              },
+              "cdif:hasForeignKey": {
+                "description": "Variables whose values identify records in a different dataset.",
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/ForeignKey"
+                    },
+                    {
+                      "$ref": "#/$defs/ObjectReference"
+                    }
+                  ]
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "@type",
+              "cdif:hasDataStructureComponent"
+            ]
           },
           {
-            "$ref": "#/$defs/LongDataStructure"
+            "type": "object",
+            "description": "Structure of a long dataset (organized collection of long data). It is described by identifier, measure, attribute, variable descriptor and variable value components.",
+            "properties": {
+              "@type": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "contains": {
+                  "const": "cdi:LongDataStructure"
+                },
+                "not": {
+                  "contains": {
+                    "const": "cdi:DataStructure"
+                  }
+                },
+                "minItems": 1
+              },
+              "@id": {
+                "type": "string",
+                "description": "Identifier for this LongDataStructure node"
+              },
+              "cdif:hasDataStructureComponent": {
+                "type": "array",
+                "description": "A LongDataStructure is expected to include exactly one IdentifierComponent, exactly one VariableDescriptorComponent and exactly one VariableValueComponent, plus zero or more AttributeComponents. That count is advisory (a SHACL Warning, review C17, R-DS-07), not a schema requirement. Measure and Dimension components are not allowed. Any component may be given inline or as an @id reference.",
+                "items": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/IdentifierComponent"
+                    },
+                    {
+                      "$ref": "#/$defs/VariableDescriptorComponent"
+                    },
+                    {
+                      "$ref": "#/$defs/VariableValueComponent"
+                    },
+                    {
+                      "$ref": "#/$defs/AttributeComponent"
+                    },
+                    {
+                      "$ref": "#/$defs/ObjectReference"
+                    }
+                  ]
+                },
+                "minItems": 1
+              },
+              "cdif:hasPrimaryKey": {
+                "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/PrimaryKey"
+                  },
+                  {
+                    "$ref": "#/$defs/ObjectReference"
+                  }
+                ]
+              },
+              "cdif:hasForeignKey": {
+                "description": "Variables whose values identify records in a different dataset.",
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/ForeignKey"
+                    },
+                    {
+                      "$ref": "#/$defs/ObjectReference"
+                    }
+                  ]
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "@type",
+              "cdif:hasDataStructureComponent"
+            ]
           },
           {
-            "$ref": "#/$defs/WideDataStructure"
+            "type": "object",
+            "description": "Structure of a wide dataset (organized collection of wide data). It is described by identifier, measure and attribute components.",
+            "properties": {
+              "@type": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "contains": {
+                  "const": "cdi:WideDataStructure"
+                },
+                "not": {
+                  "contains": {
+                    "const": "cdi:DataStructure"
+                  }
+                },
+                "minItems": 1
+              },
+              "@id": {
+                "type": "string",
+                "description": "Identifier for this WideDataStructure node"
+              },
+              "cdif:hasDataStructureComponent": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/IdentifierComponent"
+                    },
+                    {
+                      "$ref": "#/$defs/MeasureComponent"
+                    },
+                    {
+                      "$ref": "#/$defs/AttributeComponent"
+                    },
+                    {
+                      "$ref": "#/$defs/ObjectReference"
+                    }
+                  ]
+                },
+                "minItems": 1
+              },
+              "cdif:hasPrimaryKey": {
+                "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/PrimaryKey"
+                  },
+                  {
+                    "$ref": "#/$defs/ObjectReference"
+                  }
+                ]
+              },
+              "cdif:hasForeignKey": {
+                "description": "Variables whose values identify records in a different dataset.",
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/ForeignKey"
+                    },
+                    {
+                      "$ref": "#/$defs/ObjectReference"
+                    }
+                  ]
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "@type",
+              "cdif:hasDataStructureComponent"
+            ]
           }
         ]
       },
@@ -637,387 +933,316 @@
       ]
     },
     "IsStructuredByProperty": {
+      "description": "Reusable data-structure description for this distribution. One of the three layouts (Dimensional, Long, Wide) as an inline definition, or an @id reference to one declared elsewhere in the document or published at a resolvable URI. (A profile may further require the inline form via SHACL.)",
       "anyOf": [
         {
-          "description": "Reusable data-structure description for this distribution. One of the three layouts (Dimensional, Long, Wide) as an inline definition, or an @id reference to one declared elsewhere in the document or published at a resolvable URI. (A profile may further require the inline form via SHACL.)",
-          "anyOf": [
-            {
-              "$ref": "#/$defs/DimensionalDataStructure"
-            },
-            {
-              "$ref": "#/$defs/LongDataStructure"
-            },
-            {
-              "$ref": "#/$defs/WideDataStructure"
-            },
-            {
-              "$ref": "#/$defs/ObjectReference"
-            }
-          ]
-        },
-        {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "description": "Reusable data-structure description for this distribution. One of the three layouts (Dimensional, Long, Wide) as an inline definition, or an @id reference to one declared elsewhere in the document or published at a resolvable URI. (A profile may further require the inline form via SHACL.)",
-            "anyOf": [
-              {
-                "$ref": "#/$defs/DimensionalDataStructure"
+          "type": "object",
+          "description": "Structure of a dimensional data set (organized collection of multidimensional data). It is described by dimension, measure and attribute components.",
+          "properties": {
+            "@type": {
+              "type": "array",
+              "items": {
+                "type": "string"
               },
-              {
-                "$ref": "#/$defs/LongDataStructure"
+              "contains": {
+                "const": "cdi:DimensionalDataStructure"
               },
-              {
-                "$ref": "#/$defs/WideDataStructure"
-              },
-              {
-                "$ref": "#/$defs/ObjectReference"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "DimensionalDataStructure": {
-      "type": "object",
-      "description": "Structure of a dimensional data set (organized collection of multidimensional data). It is described by dimension, measure and attribute components.",
-      "properties": {
-        "@type": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "contains": {
-            "const": "cdi:DimensionalDataStructure"
-          },
-          "not": {
-            "contains": {
-              "const": "cdi:DataStructure"
-            }
-          },
-          "minItems": 1
-        },
-        "@id": {
-          "type": "string",
-          "description": "Identifier for this DimensionalDataStructure node"
-        },
-        "cdif:hasDataStructureComponent": {
-          "type": "array",
-          "items": {
-            "anyOf": [
-              {
-                "$ref": "#/$defs/MeasureComponent"
-              },
-              {
-                "$ref": "#/$defs/AttributeComponent"
-              },
-              {
-                "$ref": "#/$defs/DimensionComponent"
-              },
-              {
-                "$ref": "#/$defs/ObjectReference"
-              }
-            ]
-          },
-          "contains": {
-            "anyOf": [
-              {
-                "type": "object",
-                "required": [
-                  "@type"
-                ],
-                "properties": {
-                  "@type": {
-                    "type": "array",
-                    "contains": {
-                      "const": "cdi:DimensionComponent"
-                    }
-                  }
+              "not": {
+                "contains": {
+                  "const": "cdi:DataStructure"
                 }
               },
-              {
-                "$ref": "#/$defs/ObjectReference"
-              }
-            ]
-          },
-          "minItems": 1
-        },
-        "cdif:usesDimensionGroup": {
-          "type": "array",
-          "description": "Groups of dimensions this structure uses, inline or by @id.",
-          "items": {
-            "anyOf": [
-              {
-                "type": "object",
-                "description": "A named set of dimensions that can be reused across dimensional structures. Its dimension components are also components of each structure that uses it.",
-                "properties": {
-                  "@type": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "contains": {
-                      "const": "cdi:DimensionGroup"
-                    },
-                    "minItems": 1
+              "minItems": 1
+            },
+            "@id": {
+              "type": "string",
+              "description": "Identifier for this DimensionalDataStructure node"
+            },
+            "cdif:hasDataStructureComponent": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/MeasureComponent"
                   },
-                  "@id": {
-                    "type": "string",
-                    "description": "Identifier for this DimensionGroup node"
+                  {
+                    "$ref": "#/$defs/AttributeComponent"
                   },
-                  "schema:identifier": {
-                    "$ref": "#/$defs/Identifier"
+                  {
+                    "$ref": "#/$defs/DimensionComponent"
                   },
-                  "cdif:name": {
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
+                  {
+                    "$ref": "#/$defs/ObjectReference"
+                  }
+                ]
+              },
+              "minItems": 1
+            },
+            "cdif:usesDimensionGroup": {
+              "type": "array",
+              "description": "Groups of dimensions this structure uses, inline or by @id.",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "description": "A named set of dimensions that can be reused across dimensional structures. Its dimension components are also components of each structure that uses it.",
+                    "properties": {
+                      "@type": {
                         "type": "array",
                         "items": {
                           "type": "string"
                         },
+                        "contains": {
+                          "const": "cdi:DimensionGroup"
+                        },
+                        "minItems": 1
+                      },
+                      "@id": {
+                        "type": "string",
+                        "description": "Identifier for this DimensionGroup node"
+                      },
+                      "schema:identifier": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "$ref": "#/$defs/Identifier"
+                          }
+                        ]
+                      },
+                      "cdif:name": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "minItems": 1
+                          }
+                        ],
+                        "description": "Human-understandable name of the group."
+                      },
+                      "cdif:hasDimensionComponent": {
+                        "type": "array",
+                        "description": "The dimension components in this group, inline or by @id.",
+                        "items": {
+                          "anyOf": [
+                            {
+                              "$ref": "#/$defs/DimensionComponent"
+                            },
+                            {
+                              "$ref": "#/$defs/ObjectReference"
+                            }
+                          ]
+                        },
                         "minItems": 1
                       }
-                    ],
-                    "description": "Human-understandable name of the group."
-                  },
-                  "cdif:hasDimensionComponent": {
-                    "type": "array",
-                    "description": "The dimension components in this group, inline or by @id.",
-                    "items": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/$defs/DimensionComponent"
-                        },
-                        {
-                          "$ref": "#/$defs/ObjectReference"
-                        }
-                      ]
                     },
-                    "minItems": 1
+                    "required": [
+                      "@type",
+                      "cdif:hasDimensionComponent"
+                    ]
+                  },
+                  {
+                    "$ref": "#/$defs/ObjectReference"
                   }
-                },
-                "required": [
-                  "@type",
-                  "cdif:hasDimensionComponent"
                 ]
               },
-              {
-                "$ref": "#/$defs/ObjectReference"
-              }
-            ]
-          },
-          "minItems": 1
-        },
-        "cdif:hasPrimaryKey": {
-          "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
-          "anyOf": [
-            {
-              "$ref": "#/$defs/PrimaryKey"
+              "minItems": 1
             },
-            {
-              "$ref": "#/$defs/ObjectReference"
+            "cdif:hasPrimaryKey": {
+              "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/PrimaryKey"
+                },
+                {
+                  "$ref": "#/$defs/ObjectReference"
+                }
+              ]
+            },
+            "cdif:hasForeignKey": {
+              "description": "Variables whose values identify records in a different dataset.",
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ForeignKey"
+                  },
+                  {
+                    "$ref": "#/$defs/ObjectReference"
+                  }
+                ]
+              },
+              "minItems": 1
             }
+          },
+          "required": [
+            "@type",
+            "cdif:hasDataStructureComponent"
           ]
         },
-        "cdif:hasForeignKey": {
-          "description": "Variables whose values identify records in a different dataset.",
-          "type": "array",
-          "items": {
-            "anyOf": [
-              {
-                "$ref": "#/$defs/ForeignKey"
+        {
+          "type": "object",
+          "description": "Structure of a long dataset (organized collection of long data). It is described by identifier, measure, attribute, variable descriptor and variable value components.",
+          "properties": {
+            "@type": {
+              "type": "array",
+              "items": {
+                "type": "string"
               },
-              {
-                "$ref": "#/$defs/ObjectReference"
-              }
-            ]
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "@type",
-        "cdif:hasDataStructureComponent"
-      ]
-    },
-    "LongDataStructure": {
-      "type": "object",
-      "description": "Structure of a long dataset (organized collection of long data). It is described by identifier, measure, attribute, variable descriptor and variable value components.",
-      "properties": {
-        "@type": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "contains": {
-            "const": "cdi:LongDataStructure"
-          },
-          "not": {
-            "contains": {
-              "const": "cdi:DataStructure"
+              "contains": {
+                "const": "cdi:LongDataStructure"
+              },
+              "not": {
+                "contains": {
+                  "const": "cdi:DataStructure"
+                }
+              },
+              "minItems": 1
+            },
+            "@id": {
+              "type": "string",
+              "description": "Identifier for this LongDataStructure node"
+            },
+            "cdif:hasDataStructureComponent": {
+              "type": "array",
+              "description": "A LongDataStructure is expected to include exactly one IdentifierComponent, exactly one VariableDescriptorComponent and exactly one VariableValueComponent, plus zero or more AttributeComponents. That count is advisory (a SHACL Warning, review C17, R-DS-07), not a schema requirement. Measure and Dimension components are not allowed. Any component may be given inline or as an @id reference.",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/IdentifierComponent"
+                  },
+                  {
+                    "$ref": "#/$defs/VariableDescriptorComponent"
+                  },
+                  {
+                    "$ref": "#/$defs/VariableValueComponent"
+                  },
+                  {
+                    "$ref": "#/$defs/AttributeComponent"
+                  },
+                  {
+                    "$ref": "#/$defs/ObjectReference"
+                  }
+                ]
+              },
+              "minItems": 1
+            },
+            "cdif:hasPrimaryKey": {
+              "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/PrimaryKey"
+                },
+                {
+                  "$ref": "#/$defs/ObjectReference"
+                }
+              ]
+            },
+            "cdif:hasForeignKey": {
+              "description": "Variables whose values identify records in a different dataset.",
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ForeignKey"
+                  },
+                  {
+                    "$ref": "#/$defs/ObjectReference"
+                  }
+                ]
+              },
+              "minItems": 1
             }
           },
-          "minItems": 1
-        },
-        "@id": {
-          "type": "string",
-          "description": "Identifier for this LongDataStructure node"
-        },
-        "cdif:hasDataStructureComponent": {
-          "type": "array",
-          "description": "A LongDataStructure must include exactly one IdentifierComponent, exactly one VariableDescriptorComponent, exactly one VariableValueComponent, plus zero or more AttributeComponents. Those three required components must be given inline: the schema recognises a component by its @type, which an @id reference does not carry, so a reference cannot count as one of them. AttributeComponents may be given inline or as @id references.",
-          "items": {
-            "anyOf": [
-              {
-                "$ref": "#/$defs/IdentifierComponent"
-              },
-              {
-                "$ref": "#/$defs/VariableDescriptorComponent"
-              },
-              {
-                "$ref": "#/$defs/VariableValueComponent"
-              },
-              {
-                "$ref": "#/$defs/AttributeComponent"
-              },
-              {
-                "$ref": "#/$defs/ObjectReference"
-              }
-            ]
-          },
-          "allOf": [
-            {
-              "contains": {
-                "$ref": "#/$defs/IdentifierComponent"
-              },
-              "minContains": 1,
-              "maxContains": 1
-            },
-            {
-              "contains": {
-                "$ref": "#/$defs/VariableDescriptorComponent"
-              },
-              "minContains": 1,
-              "maxContains": 1
-            },
-            {
-              "contains": {
-                "$ref": "#/$defs/VariableValueComponent"
-              },
-              "minContains": 1,
-              "maxContains": 1
-            }
-          ],
-          "minItems": 3
-        },
-        "cdif:hasPrimaryKey": {
-          "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
-          "anyOf": [
-            {
-              "$ref": "#/$defs/PrimaryKey"
-            },
-            {
-              "$ref": "#/$defs/ObjectReference"
-            }
+          "required": [
+            "@type",
+            "cdif:hasDataStructureComponent"
           ]
         },
-        "cdif:hasForeignKey": {
-          "description": "Variables whose values identify records in a different dataset.",
-          "type": "array",
-          "items": {
-            "anyOf": [
-              {
-                "$ref": "#/$defs/ForeignKey"
+        {
+          "type": "object",
+          "description": "Structure of a wide dataset (organized collection of wide data). It is described by identifier, measure and attribute components.",
+          "properties": {
+            "@type": {
+              "type": "array",
+              "items": {
+                "type": "string"
               },
-              {
-                "$ref": "#/$defs/ObjectReference"
-              }
-            ]
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "@type",
-        "cdif:hasDataStructureComponent"
-      ]
-    },
-    "WideDataStructure": {
-      "type": "object",
-      "description": "Structure of a wide dataset (organized collection of wide data). It is described by identifier, measure and attribute components.",
-      "properties": {
-        "@type": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "contains": {
-            "const": "cdi:WideDataStructure"
-          },
-          "not": {
-            "contains": {
-              "const": "cdi:DataStructure"
-            }
-          },
-          "minItems": 1
-        },
-        "@id": {
-          "type": "string",
-          "description": "Identifier for this WideDataStructure node"
-        },
-        "cdif:hasDataStructureComponent": {
-          "type": "array",
-          "items": {
-            "anyOf": [
-              {
-                "$ref": "#/$defs/IdentifierComponent"
+              "contains": {
+                "const": "cdi:WideDataStructure"
               },
-              {
-                "$ref": "#/$defs/MeasureComponent"
+              "not": {
+                "contains": {
+                  "const": "cdi:DataStructure"
+                }
               },
-              {
-                "$ref": "#/$defs/AttributeComponent"
-              },
-              {
-                "$ref": "#/$defs/ObjectReference"
-              }
-            ]
-          },
-          "minItems": 1
-        },
-        "cdif:hasPrimaryKey": {
-          "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
-          "anyOf": [
-            {
-              "$ref": "#/$defs/PrimaryKey"
+              "minItems": 1
             },
-            {
-              "$ref": "#/$defs/ObjectReference"
+            "@id": {
+              "type": "string",
+              "description": "Identifier for this WideDataStructure node"
+            },
+            "cdif:hasDataStructureComponent": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/IdentifierComponent"
+                  },
+                  {
+                    "$ref": "#/$defs/MeasureComponent"
+                  },
+                  {
+                    "$ref": "#/$defs/AttributeComponent"
+                  },
+                  {
+                    "$ref": "#/$defs/ObjectReference"
+                  }
+                ]
+              },
+              "minItems": 1
+            },
+            "cdif:hasPrimaryKey": {
+              "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/PrimaryKey"
+                },
+                {
+                  "$ref": "#/$defs/ObjectReference"
+                }
+              ]
+            },
+            "cdif:hasForeignKey": {
+              "description": "Variables whose values identify records in a different dataset.",
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ForeignKey"
+                  },
+                  {
+                    "$ref": "#/$defs/ObjectReference"
+                  }
+                ]
+              },
+              "minItems": 1
             }
+          },
+          "required": [
+            "@type",
+            "cdif:hasDataStructureComponent"
           ]
         },
-        "cdif:hasForeignKey": {
-          "description": "Variables whose values identify records in a different dataset.",
-          "type": "array",
-          "items": {
-            "anyOf": [
-              {
-                "$ref": "#/$defs/ForeignKey"
-              },
-              {
-                "$ref": "#/$defs/ObjectReference"
-              }
-            ]
-          },
-          "minItems": 1
+        {
+          "$ref": "#/$defs/ObjectReference"
         }
-      },
-      "required": [
-        "@type",
-        "cdif:hasDataStructureComponent"
       ]
     },
     "ForeignKey": {
@@ -1111,7 +1336,7 @@
           },
           "required": [
             "@type",
-            "cdif:isDefinedByVariable"
+            "cdif:isDefinedByRepresentedVariable"
           ]
         }
       ]
@@ -1237,7 +1462,7 @@
           },
           "required": [
             "@type",
-            "cdif:isDefinedByVariable"
+            "cdif:isDefinedByRepresentedVariable"
           ]
         }
       ]
@@ -1407,7 +1632,14 @@
                                                       "description": "Identifier for this EnumerationDomain node"
                                                     },
                                                     "schema:identifier": {
-                                                      "$ref": "#/$defs/Identifier",
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "string"
+                                                        },
+                                                        {
+                                                          "$ref": "#/$defs/Identifier"
+                                                        }
+                                                      ],
                                                       "description": "Identifier for this enumerated (categorical) domain."
                                                     },
                                                     "schema:name": {
@@ -1552,7 +1784,14 @@
                                                     "description": "Identifier for this EnumerationDomain node"
                                                   },
                                                   "schema:identifier": {
-                                                    "$ref": "#/$defs/Identifier",
+                                                    "anyOf": [
+                                                      {
+                                                        "type": "string"
+                                                      },
+                                                      {
+                                                        "$ref": "#/$defs/Identifier"
+                                                      }
+                                                    ],
                                                     "description": "Identifier for this enumerated (categorical) domain."
                                                   },
                                                   "schema:name": {
@@ -1702,7 +1941,14 @@
                                             "description": "A reference to an external definition of a concept (that is, a concept which is described outside the content of the DDI-CDI metadata description). An example is a SKOS concept. The definition property is assumed to duplicate the external one referenced if externalDefinition is used. Other corresponding properties are assumed to be included unchanged if used."
                                           },
                                           "schema:identifier": {
-                                            "$ref": "#/$defs/Identifier",
+                                            "anyOf": [
+                                              {
+                                                "type": "string"
+                                              },
+                                              {
+                                                "$ref": "#/$defs/Identifier"
+                                              }
+                                            ],
                                             "description": "Identifier for objects requiring short- or long-lasting referencing and management."
                                           },
                                           "cdif:name": {
@@ -1772,7 +2018,14 @@
                                     "description": "A reference to an external definition of a concept (that is, a concept which is described outside the content of the DDI-CDI metadata description). An example is a SKOS concept. The definition property is assumed to duplicate the external one referenced if externalDefinition is used. Other corresponding properties are assumed to be included unchanged if used."
                                   },
                                   "schema:identifier": {
-                                    "$ref": "#/$defs/Identifier",
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "$ref": "#/$defs/Identifier"
+                                      }
+                                    ],
                                     "description": "Identifier for objects requiring short- or long-lasting referencing and management."
                                   },
                                   "cdif:name": {
@@ -1858,7 +2111,7 @@
                 "cdif:name"
               ]
             },
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "not": {}
             },
             "cdif:refersTo": {
@@ -2572,10 +2825,17 @@
           "description": "Identifier for this DataStructureComponent node"
         },
         "schema:identifier": {
-          "$ref": "#/$defs/Identifier",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/Identifier"
+            }
+          ],
           "description": "Identifier for objects requiring short- or long-lasting referencing and management."
         },
-        "cdif:isDefinedByVariable": {
+        "cdif:isDefinedByRepresentedVariable": {
           "description": "The variable this component is a role of -- a RepresentedVariable or an InstanceVariable, inline or by @id reference. See the note above $defs.",
           "anyOf": [
             {
@@ -2649,7 +2909,14 @@
                                     "description": "Identifier for this EnumerationDomain node"
                                   },
                                   "schema:identifier": {
-                                    "$ref": "#/$defs/Identifier",
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "$ref": "#/$defs/Identifier"
+                                      }
+                                    ],
                                     "description": "Identifier for this enumerated (categorical) domain."
                                   },
                                   "schema:name": {
@@ -2794,7 +3061,14 @@
                                   "description": "Identifier for this EnumerationDomain node"
                                 },
                                 "schema:identifier": {
-                                  "$ref": "#/$defs/Identifier",
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "$ref": "#/$defs/Identifier"
+                                    }
+                                  ],
                                   "description": "Identifier for this enumerated (categorical) domain."
                                 },
                                 "schema:name": {
@@ -2944,7 +3218,14 @@
                           "description": "A reference to an external definition of a concept (that is, a concept which is described outside the content of the DDI-CDI metadata description). An example is a SKOS concept. The definition property is assumed to duplicate the external one referenced if externalDefinition is used. Other corresponding properties are assumed to be included unchanged if used."
                         },
                         "schema:identifier": {
-                          "$ref": "#/$defs/Identifier",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "$ref": "#/$defs/Identifier"
+                            }
+                          ],
                           "description": "Identifier for objects requiring short- or long-lasting referencing and management."
                         },
                         "cdif:name": {
@@ -3014,7 +3295,14 @@
                   "description": "A reference to an external definition of a concept (that is, a concept which is described outside the content of the DDI-CDI metadata description). An example is a SKOS concept. The definition property is assumed to duplicate the external one referenced if externalDefinition is used. Other corresponding properties are assumed to be included unchanged if used."
                 },
                 "schema:identifier": {
-                  "$ref": "#/$defs/Identifier",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "$ref": "#/$defs/Identifier"
+                    }
+                  ],
                   "description": "Identifier for objects requiring short- or long-lasting referencing and management."
                 },
                 "cdif:name": {
@@ -3101,7 +3389,7 @@
                 },
                 "cdif:isDefinedByRepresentedVariable": {
                   "$ref": "#/$defs/ObjectReference",
-                  "description": "The RepresentedVariable this InstanceVariable instantiates. A reference only (@id, nothing else): the point of the link is that the represented-variable-level properties are defined once on the RepresentedVariable and NOT duplicated here, so an inline copy would defeat it. The equivalent link within a data structure is cdif:isDefinedByVariable on cdifDataStructureComponent -- a different name because it means something wider: it accepts an InstanceVariable as well (in DDI-CDI an InstanceVariable IS a RepresentedVariable), and accepts one inline, because a structure may define a variable that exists nowhere else. This property stays narrow: the RepresentedVariable an InstanceVariable instantiates, by reference."
+                  "description": "The RepresentedVariable this InstanceVariable instantiates. A reference only (@id, nothing else): the point of the link is that the represented-variable-level properties are defined once on the RepresentedVariable and NOT duplicated here, so an inline copy would defeat it. The equivalent link within a data structure is cdif:isDefinedByRepresentedVariable on cdifDataStructureComponent -- a different name because it means something wider: it accepts an InstanceVariable as well (in DDI-CDI an InstanceVariable IS a RepresentedVariable), and accepts one inline, because a structure may define a variable that exists nowhere else. This property stays narrow: the RepresentedVariable an InstanceVariable instantiates, by reference."
                 },
                 "cdif:function": {
                   "type": "array",

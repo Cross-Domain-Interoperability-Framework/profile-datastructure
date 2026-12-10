@@ -30,200 +30,119 @@
         "schema:DataDownload",
         "cdi:StructuredDataset"
       ],
-      "cdif:isStructuredBy": [
-        {
-          "@id": "ex:testComplexStructure_346",
-          "@type": [
-            "cdi:DimensionalDataStructure"
-          ],
-          "cdif:hasDataStructureComponent": [
-            {
-              "@type": [
-                "cdi:DimensionComponent"
-              ],
-              "cdif:isDefinedByRepresentedVariable": {
-                "@id": "xas:Monochromator_Energy_Variable",
-                "@type": [
-                  "cdi:InstanceVariable",
-                  "schema:PropertyValue"
-                ],
-                "schema:maxValue": 7380.83,
-                "schema:minValue": 7052,
-                "schema:name": "energy",
-                "schema:propertyID": [
-                  {"@id": "xas:Monochromator_Energy"}
-                ],
-                "schema:unitText": "eV",
-                "schema:alternateName": [
-                  "Monochromator energy",
-                  "mono energy"
-                ]
-              }
-            },
-            {
-              "@type": [
-                "cdi:MeasureComponent"
-              ],
-              "cdif:isDefinedByRepresentedVariable": {
-                "@id": "xas:Incident_Intensity_Variable",
-                "@type": [
-                  "cdi:InstanceVariable",
-                  "schema:PropertyValue"
-                ],
-                "schema:alternateName": [
-                  "Monitor intensity"
-                ],
-                "schema:name": "i0",
-                "schema:propertyID": [
-                  {"@id": "xas:Incident_Intensity"}
-                ],
-                "schema:unitText": "counts"
-              }
-            },
-            {
-              "@type": [
-                "cdi:MeasureComponent"
-              ],
-              "cdif:isDefinedByRepresentedVariable": {
-                "@id": "xas:Fluorescence_Intensity_Variable",
-                "@type": [
-                  "cdi:InstanceVariable",
-                  "schema:PropertyValue"
-                ],
-                "schema:alternateName": [
-                  "fluorescence intensity"
-                ],
-                "schema:name": "ifluor",
-                "schema:propertyID": [
-                  {"@id": "xas:Fluorescence_Intensity"}
-                ],
-                "schema:unitText": "counts"
-              }
-            },
-            {
-              "@type": [
-                "cdi:MeasureComponent"
-              ],
-              "cdif:isDefinedByRepresentedVariable": {
-                "@id": "xas:Fluorescence_Absorption_Coefficient_Variable"
-              }
-            }
-          ]
-        },
-        {
-          "@id": "xas:fec3d001RawData",
-          "@type": [
-            "cdi:WideDataStructure"
-          ],
-          "cdifq:nColumns": 9,
-          "cdifq:nRows": 443,
-          "cdif:hasDataStructureComponent": [
-            {
-              "@type": [
-                "cdi:IdentifierComponent"
-              ],
-              "cdi:has_ValueMappingPosition": 0,
-              "cdi:name": "energy",
-              "cdif:isDefinedByRepresentedVariable": {
-                "@id": "xas:Monochromator_Energy_Variable"
-              }
-            },
-            {
-              "@type": [
-                "cdi:MeasureComponent"
-              ],
-              "cdi:has_ValueMappingPosition": 1,
-              "cdi:name": "tscaler",
-              "cdif:isDefinedByRepresentedVariable": {
-                "@id": "xas:tscaler_Variable"
-              }
-            },
-            {
-              "@type": [
-                "cdi:MeasureComponent"
-              ],
-              "cdi:has_ValueMappingPosition": 2,
-              "cdi:name": "i0",
-              "cdif:isDefinedByRepresentedVariable": {
-                "@id": "xas:Incident_Intensity_Variable"
-              }
-            },
-            {
-              "@type": [
-                "cdi:MeasureComponent"
-              ],
-              "cdi:has_ValueMappingPosition": 3,
-              "cdi:name": "i1",
-              "cdif:isDefinedByRepresentedVariable": {
-                "@id": "xas:i1_Variable"
-              }
-            },
-            {
-              "@type": [
-                "cdi:MeasureComponent"
-              ],
-              "cdi:has_ValueMappingPosition": 4,
-              "cdi:name": "i2",
-              "cdif:isDefinedByRepresentedVariable": {
-                "@id": "xas:i2_Variable"
-              }
-            },
-            {
-              "@type": [
-                "cdi:MeasureComponent"
-              ],
-              "cdi:has_ValueMappingPosition": 5,
-              "cdi:name": "sum_outputcounts",
-              "cdif:isDefinedByRepresentedVariable": {
-                "@id": "xas:sum_outputcounts_Variable"
-              }
-            },
-            {
-              "@type": [
-                "cdi:MeasureComponent"
-              ],
-              "cdi:has_ValueMappingPosition": 6,
-              "cdi:name": "sum_fe_ka",
-              "cdif:isDefinedByRepresentedVariable": {
-                "@id": "xas:sum_fe_ka_Variable"
-              }
-            },
-            {
-              "@type": [
-                "cdi:MeasureComponent"
-              ],
-              "cdi:has_ValueMappingPosition": 7,
-              "cdi:name": "outputcounts_mca1",
-              "cdif:isDefinedByRepresentedVariable": {
-                "@id": "xas:outputcounts_mcal_Variable"
-              }
-            },
-            {
-              "@type": [
-                "cdi:MeasureComponent"
-              ],
-              "cdi:has_ValueMappingPosition": 8,
-              "cdi:name": "outputcounts_mca2",
-              "cdif:isDefinedByRepresentedVariable": {
-                "@id": "xas:outputcounts_mca2_Variable"
-              }
-            }
-          ],
-          "cdif:isDefinedByRepresentedVariable": {
-            "@id": "xas:Raw_Data_Variable",
+      "cdif:isStructuredBy": {
+        "@id": "xas:fec3d001RawData",
+        "@type": [
+          "cdi:WideDataStructure"
+        ],
+        "cdifq:nColumns": 9,
+        "cdifq:nRows": 443,
+        "cdif:hasDataStructureComponent": [
+          {
             "@type": [
-              "cdi:InstanceVariable",
-              "schema:PropertyValue"
+              "cdi:IdentifierComponent"
             ],
-            "schema:alternateName": [
-              "raw data array"
-            ],
-            "schema:name": "data"
+            "cdi:has_ValueMappingPosition": 0,
+            "cdi:name": "energy",
+            "cdif:isDefinedByRepresentedVariable": {
+              "@id": "xas:Monochromator_Energy_Variable"
+            }
           },
-          "schema:description": "this is the raw data in an array, represented here as a 35 column table with 443 rows",
+          {
+            "@type": [
+              "cdi:MeasureComponent"
+            ],
+            "cdi:has_ValueMappingPosition": 1,
+            "cdi:name": "tscaler",
+            "cdif:isDefinedByRepresentedVariable": {
+              "@id": "xas:tscaler_Variable"
+            }
+          },
+          {
+            "@type": [
+              "cdi:MeasureComponent"
+            ],
+            "cdi:has_ValueMappingPosition": 2,
+            "cdi:name": "i0",
+            "cdif:isDefinedByRepresentedVariable": {
+              "@id": "xas:Incident_Intensity_Variable"
+            }
+          },
+          {
+            "@type": [
+              "cdi:MeasureComponent"
+            ],
+            "cdi:has_ValueMappingPosition": 3,
+            "cdi:name": "i1",
+            "cdif:isDefinedByRepresentedVariable": {
+              "@id": "xas:i1_Variable"
+            }
+          },
+          {
+            "@type": [
+              "cdi:MeasureComponent"
+            ],
+            "cdi:has_ValueMappingPosition": 4,
+            "cdi:name": "i2",
+            "cdif:isDefinedByRepresentedVariable": {
+              "@id": "xas:i2_Variable"
+            }
+          },
+          {
+            "@type": [
+              "cdi:MeasureComponent"
+            ],
+            "cdi:has_ValueMappingPosition": 5,
+            "cdi:name": "sum_outputcounts",
+            "cdif:isDefinedByRepresentedVariable": {
+              "@id": "xas:sum_outputcounts_Variable"
+            }
+          },
+          {
+            "@type": [
+              "cdi:MeasureComponent"
+            ],
+            "cdi:has_ValueMappingPosition": 6,
+            "cdi:name": "sum_fe_ka",
+            "cdif:isDefinedByRepresentedVariable": {
+              "@id": "xas:sum_fe_ka_Variable"
+            }
+          },
+          {
+            "@type": [
+              "cdi:MeasureComponent"
+            ],
+            "cdi:has_ValueMappingPosition": 7,
+            "cdi:name": "outputcounts_mca1",
+            "cdif:isDefinedByRepresentedVariable": {
+              "@id": "xas:outputcounts_mcal_Variable"
+            }
+          },
+          {
+            "@type": [
+              "cdi:MeasureComponent"
+            ],
+            "cdi:has_ValueMappingPosition": 8,
+            "cdi:name": "outputcounts_mca2",
+            "cdif:isDefinedByRepresentedVariable": {
+              "@id": "xas:outputcounts_mca2_Variable"
+            }
+          }
+        ],
+        "cdif:isDefinedByRepresentedVariable": {
+          "@id": "xas:Raw_Data_Variable",
+          "@type": [
+            "cdi:InstanceVariable",
+            "schema:PropertyValue"
+          ],
+          "schema:alternateName": [
+            "raw data array"
+          ],
           "schema:name": "data"
-        }
-      ],
+        },
+        "schema:description": "this is the raw data in an array, represented here as a 35 column table with 443 rows",
+        "schema:name": "data"
+      },
       "cdi:allowsDuplicates": false,
       "cdi:has_LocatorMapping": [
         {

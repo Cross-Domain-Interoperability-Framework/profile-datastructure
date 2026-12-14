@@ -1,5 +1,6 @@
 {
   "@context": {
+    "schema": "http://schema.org/",
     "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cdif": "https://w3id.org/cdif/",
     "ex": "https://example.org/"
@@ -19,9 +20,7 @@
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/observations/rv/observationId",
-        "cdif:name": [
-          "observation_id"
-        ],
+        "schema:name": "observation_id",
         "cdif:hasIntendedDataType": "xsd:string"
       }
     },
@@ -35,9 +34,7 @@
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/observations/rv/observationValue",
-        "cdif:name": [
-          "observation_value"
-        ],
+        "schema:name": "observation_value",
         "cdif:hasIntendedDataType": "xsd:decimal"
       }
     }

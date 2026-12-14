@@ -1,5 +1,6 @@
 {
   "@context": {
+    "schema": "http://schema.org/",
     "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cdif": "https://w3id.org/cdif/",
     "ex": "https://example.org/"
@@ -19,9 +20,7 @@
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/measurements/rv/siteId",
-        "cdif:name": [
-          "site_id"
-        ],
+        "schema:name": "site_id",
         "cdif:hasIntendedDataType": "xsd:string"
       }
     },
@@ -35,9 +34,7 @@
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/measurements/rv/temperature",
-        "cdif:name": [
-          "temperature_c"
-        ],
+        "schema:name": "temperature_c",
         "cdif:hasIntendedDataType": "xsd:decimal"
       }
     }

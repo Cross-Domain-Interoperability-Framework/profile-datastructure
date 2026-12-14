@@ -237,7 +237,7 @@ A named set of dimensions that can be reused across dimensional structures. Its 
 |`cdif:hasDimensionComponent`|**Required**, Repeatable|array of cdi:DimensionComponent or `@id` references, at least one|
 |`@id`|Optional|string|
 |`schema:identifier`|Optional|identifier of the group, as for other classes|
-|`cdif:name`|Optional, Repeatable|string or array of string|
+|`schema:name`|Optional|string|
 
 ### cdif:hasDimensionComponent
 
@@ -443,7 +443,7 @@ Role given to a represented variable that holds the observed or derived values o
 |`@type`|**Required**, repeatable|array of string, contains `cdi:MeasureComponent`|
 |`@id`|Optional|string|
 |`cdif:isDefinedByRepresentedVariable`|Optional|`cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference|
-|`cdif:name`|Optional, repeatable|array of string|
+|`schema:name`|Optional|string|
 |`schema:identifier`|Optional|inline `schema:PropertyValue` (see [schema:Identifier](#schemaidentifier))|
 |`cdif:semantic`|Optional, repeatable|array; each item is either a string IRI or a `cdifConceptOrTerm`|
 
@@ -463,10 +463,10 @@ Role given to a represented variable that holds the observed or derived values o
 * **Content:** `cdi:RepresentedVariable` or `cdi:InstanceVariable`, inline or `@id` reference.
 * **Description:** a link (object reference) to the variable that contains values for a data structure component
 
-### cdif:name
+### schema:name
 
-* **Cardinality:** Optional, Repeatable
-* **Content:** array of string
+* **Cardinality:** Optional
+* **Content:** string
 * **Description:** Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.
 
 ### schema:identifier
@@ -647,14 +647,14 @@ A conceptual variable bound to a substantive value domain — *logical* in the s
 |-|-|-|
 |`@type`|**Required**, repeatable|array of string, contains `cdi:RepresentedVariable`|
 |`@id`|Optional|string|
-|`cdif:name`|Optional, repeatable|array of string|
-|`cdif:displayLabel`|Optional, repeatable|array of string|
+|`schema:name`|Optional|string|
+|`cdif:displayLabel`|Optional, repeatable|array of: string or language-tagged value (`@value` with `@language`)|
 |`cdif:definition`|Optional|string|
 |`cdif:externalDefinition`|Optional|object — reference to an external (e.g., SKOS) definition|
 |`cdif:descriptiveText`|Optional|string|
 |`schema:identifier`|Optional|inline `schema:PropertyValue` (see [schema:Identifier](#schemaidentifier))|
 |`cdif:hasIntendedDataType`|Optional|one of: string IRI, or `cdifConceptOrTerm` `@id` reference|
-|`cdif:describedUnitOfMeasure`|Optional|one of: string, `cdifConceptOrTerm` `@id` reference|
+|`cdif:describedUnitOfMeasure`|Optional|string, [object reference](#object-reference), DefinedTerm, or skos:Concept|
 |`cdif:simpleUnitOfMeasure`|Optional|string|
 |`cdif:unitOfMeasureKind`|Optional|one of: string, `cdifConceptOrTerm` `@id` reference|
 |`cdif:measures`|Optional|inline [`cdi:UnitType`](#cdiunittype) or `@id` reference to one|
@@ -672,16 +672,16 @@ A conceptual variable bound to a substantive value domain — *logical* in the s
 * **Cardinality:** Optional
 * **Content:** string. Identifier for this node in the rdf graph.
 
-### cdif:name
+### schema:name
 
-* **Cardinality:** Optional, Repeatable
-* **Content:** array of string
+* **Cardinality:** Optional
+* **Content:** string
 * **Description:** string used to identify the variable in data.
 
 ### cdif:displayLabel
 
 * **Cardinality:** Optional, Repeatable
-* **Content:** array of string
+* **Content:** array of: string or language-tagged value (`@value` with `@language`)
 * **Description:** A human-readable display label for the object for use in user interfaces.
 
 ### cdif:definition
@@ -718,7 +718,7 @@ A conceptual variable bound to a substantive value domain — *logical* in the s
 ### cdif:describedUnitOfMeasure
 
 * **Cardinality:** Optional
-* **Content:** one of: string, `cdifConceptOrTerm` `@id` reference.
+* **Content:** string, [object reference](#object-reference), DefinedTerm, or skos:Concept
 * **Description:** The unit in which the data values are measured (kg, pound, euro), expressed as a value from a controlled system of entries (i.e., QDT). Supports the provision of an identifier for the entry in the authoritative source (a URI, etc.), and the specific vocabulary.
 
 ### cdif:simpleUnitOfMeasure
@@ -995,8 +995,8 @@ A type or class of objects of interest (units): the type of unit (population) a 
 |-|-|-|
 |`@type`|**Required**, repeatable|array of string, contains `cdi:UnitType`|
 |`@id`|Optional|string|
-|`cdif:name`|Optional, repeatable|string or array of string|
-|`cdif:displayLabel`|Optional, repeatable|array of string|
+|`schema:name`|Optional|string|
+|`cdif:displayLabel`|Optional, repeatable|array of: string or language-tagged value (`@value` with `@language`)|
 |`cdif:definition`|Optional|string|
 |`cdif:externalDefinition`|Optional|object — reference to an external (e.g., SKOS) definition|
 |`cdif:descriptiveText`|Optional|string|
@@ -1013,16 +1013,16 @@ A type or class of objects of interest (units): the type of unit (population) a 
 * **Cardinality:** Optional
 * **Content:** string
 
-### cdif:name
+### schema:name
 
-* **Cardinality:** Optional, Repeatable
-* **Content:** string or array of string
+* **Cardinality:** Optional
+* **Content:** string
 * **Description:** Human-understandable name (linguistic signifier, word, phrase, or mnemonic) for the unit type.
 
 ### cdif:displayLabel
 
 * **Cardinality:** Optional, Repeatable
-* **Content:** array of string
+* **Content:** array of: string or language-tagged value (`@value` with `@language`)
 * **Description:** A human-readable display label for the object for use in user interfaces.
 
 ### cdif:definition
@@ -1066,7 +1066,7 @@ A presentational variable found only in long-format datasets. Its values referen
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, repeatable|array of string, contains `cdi:DescriptorVariable`|
-|`cdif:name`|**Required**, repeatable (≥1)|array of string|
+|`schema:name`|**Required**|string|
 |`cdif:hasValuesFrom`|**Required**|`cdif:DescriptorValueDomain` (inline)|
 |`@id`|Optional|string|
 
@@ -1080,10 +1080,10 @@ A presentational variable found only in long-format datasets. Its values referen
 * **Cardinality:** Optional
 * **Content:** string
 
-### cdif:name
+### schema:name
 
-* **Cardinality:** Required, Repeatable (≥1)
-* **Content:** array of string
+* **Cardinality:** Required
+* **Content:** string
 * **Description:** Human-understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles.
 
 ### cdif:hasValuesFrom
@@ -1137,7 +1137,7 @@ The substantive (meaningful-value) domain of a `cdi:RepresentedVariable`. Differ
 |`@type`|**Required**, repeatable|array of string, contains `cdif:SubstantiveValueDomain`|
 |`cdif:takesValuesFrom`|Required if no `cdif:recommendedDataType`|`cdif:EnumerationDomain` inline or `@id` reference|
 |`cdif:recommendedDataType`|Required if no `cdif:takesValuesFrom`; repeatable|array of xsd data type strings|
-|`cdif:displayLabel`|Optional, repeatable|string|
+|`cdif:displayLabel`|Optional, repeatable|array of: string or language-tagged value (`@value` with `@language`)|
 |`cdif:isDescribedBy`|Optional|`cdi:ValueAndConceptDescription` inline or `@id` reference|
 
 ### @type
@@ -1154,7 +1154,7 @@ The substantive (meaningful-value) domain of a `cdi:RepresentedVariable`. Differ
 ### cdif:displayLabel
 
 * **Cardinality:** Optional, Repeatable
-* **Content:** array of string
+* **Content:** array of: string or language-tagged value (`@value` with `@language`)
 * **Description:** A human-readable display label for the object for use in user interfaces.
 
 ### cdif:recommendedDataType

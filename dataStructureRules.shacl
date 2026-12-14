@@ -354,7 +354,7 @@ cdifd:CDIFVariableMeasuredShape a sh:NodeShape ;
             sh:path schema:description ;
             sh:severity sh:Warning ],
         [ sh:message "measurementTechnique describes how the variable values were determined" ;
-            sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:IRI ] [ sh:class schema:DefinedTerm ] ) ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:IRI ] [ sh:class schema:DefinedTerm ] [ sh:class skos:Concept ] ) ;
             sh:path schema:measurementTechnique ;
             sh:severity sh:Info ],
         [ sh:message "a propertID must be a uri reference, a name string, or a schema:DefinedTerm" ;
@@ -379,7 +379,7 @@ cdifd:CDIFVariableMeasuredShape a sh:NodeShape ;
             sh:path schema:unitText ;
             sh:severity sh:Info ],
         [ sh:message "unitCode identifies the unit of measurement, preferably as a URI from QUDT or similar vocabulary" ;
-            sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:IRI ] [ sh:class schema:DefinedTerm ] ) ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:class schema:DefinedTerm ] ) ;
             sh:path schema:unitCode ;
             sh:severity sh:Info ],
         [ sh:message "minValue is the minimum numeric value in the dataset for this variable" ;
@@ -434,6 +434,22 @@ cdifd:ConceptShape a sh:NodeShape ;
             sh:path skos:prefLabel ],
         cdifd:conceptPrefLabelProperty ;
     sh:targetClass skos:Concept .
+
+cdifd:InstanceVariableDefinedByRepresentedVariableTypeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "cdif:isDefinedByRepresentedVariable on a cdi:InstanceVariable must point to a cdi:RepresentedVariable; the target is typed otherwise (for example as another cdi:InstanceVariable)." ;
+            sh:select """
+            PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+            PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/>
+            PREFIX cdif: <https://w3id.org/cdif/>
+            SELECT $this ?value
+            WHERE {
+                $this cdif:isDefinedByRepresentedVariable ?value .
+                ?value rdf:type ?someType .
+                FILTER NOT EXISTS { ?value rdf:type cdi:RepresentedVariable }
+            }""" ] ;
+    sh:targetClass cdi:InstanceVariable .
 
 cdifd:InstanceVariableRepresentedVariableExclusivityShape a sh:NodeShape ;
     sh:property [ sh:maxCount 0 ;
@@ -734,9 +750,14 @@ cdifd:cdifQualifiesTargetShape a sh:NodeShape ;
     sh:targetObjectsOf <https://w3id.org/cdif/qualifies> .
 
 cdifd:cdifRepresentedVariable_RepresentedVariableShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:RepresentedVariable should carry at least one cdif:name: a plain string. CDIF flattens DDI-CDI's dt-ObjectName wrapper; writing the wrapper here fails the JSON Schema." ;
+    sh:property [ sh:message "A cdi:RepresentedVariable should carry a schema:name: one plain string (cdif:name until 2026-12-14). CDIF flattens DDI-CDI's dt-ObjectName wrapper; writing the wrapper here fails the JSON Schema." ;
             sh:minCount 1 ;
-            sh:path <https://w3id.org/cdif/name> ;
+            sh:path schema:name ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "A cdi:RepresentedVariable's schema:name, if given, must be one plain string; the JSON Schema rejects anything else. Further or language-tagged labels go in cdif:displayLabel." ;
+            sh:path schema:name ;
             sh:severity sh:Warning ],
         [ sh:message "A cdi:RepresentedVariable should carry at least one cdif:usesConcept naming the concept(s) it expresses." ;
             sh:minCount 1 ;
@@ -745,9 +766,14 @@ cdifd:cdifRepresentedVariable_RepresentedVariableShape a sh:NodeShape ;
     sh:targetClass cdi:RepresentedVariable .
 
 cdifd:cdifRepresentedVariable_UnitTypeShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:UnitType should carry at least one cdif:name: a plain string. CDIF flattens DDI-CDI's dt-ObjectName wrapper; writing the wrapper here fails the JSON Schema." ;
+    sh:property [ sh:message "A cdi:UnitType should carry a schema:name: one plain string (cdif:name until 2026-12-14). CDIF flattens DDI-CDI's dt-ObjectName wrapper; writing the wrapper here fails the JSON Schema." ;
             sh:minCount 1 ;
-            sh:path <https://w3id.org/cdif/name> ;
+            sh:path schema:name ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "A cdi:UnitType's schema:name, if given, must be one plain string; the JSON Schema rejects anything else. Further or language-tagged labels go in cdif:displayLabel." ;
+            sh:path schema:name ;
             sh:severity sh:Warning ] ;
     sh:targetClass cdi:UnitType .
 
@@ -760,8 +786,8 @@ cdifd:cdifSentinelValueDomainShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path <https://w3id.org/cdif/displayLabel> ;
             sh:severity sh:Warning ],
-        [ sh:datatype xsd:string ;
-            sh:message "A cdif:SentinelValueDomain's cdif:displayLabel must be a string." ;
+        [ sh:message "A cdif:SentinelValueDomain's cdif:displayLabel must be a string, plain or language-tagged." ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
             sh:path <https://w3id.org/cdif/displayLabel> ;
             sh:severity sh:Warning ] ;
     sh:severity sh:Violation ;
@@ -790,8 +816,8 @@ cdifd:cdifSubstantiveValueDomainShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path <https://w3id.org/cdif/displayLabel> ;
             sh:severity sh:Warning ],
-        [ sh:datatype xsd:string ;
-            sh:message "A cdif:SubstantiveValueDomain's cdif:displayLabel must be a string." ;
+        [ sh:message "A cdif:SubstantiveValueDomain's cdif:displayLabel must be a string, plain or language-tagged." ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
             sh:path <https://w3id.org/cdif/displayLabel> ;
             sh:severity sh:Warning ] ;
     sh:severity sh:Violation ;

@@ -237,19 +237,12 @@
             "cdif:typeOfStatistic": {"@embed": "@always"},
             "cdif:hasWeight": {"@embed": "@always"},
             "cdif:appliesTo": {"@embed": "@always"},
-            "cdif:hasCategoryStatistics": {
-                "@embed": "@always",
-                "cdif:for": {"@embed": "@always"},
-                "cdif:statistic": {"@embed": "@always"},
-                "cdif:typeOfStatistic": {"@embed": "@always"},
-                "cdif:hasWeight": {"@embed": "@always"}
-            }
+            "cdif:for": {"@embed": "@always"}
         },
         "cdif:statistic": {"@embed": "@always"},
         "cdif:typeOfStatistic": {"@embed": "@always"},
         "cdif:hasWeight": {"@embed": "@always"},
         "cdif:appliesTo": {"@embed": "@always"},
-        "cdif:hasCategoryStatistics": {"@embed": "@always"},
         "cdif:indexedBy": {"@embed": "@always"},
         "cdif:for": {"@embed": "@always"}
     },

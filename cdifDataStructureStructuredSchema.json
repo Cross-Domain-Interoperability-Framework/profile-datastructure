@@ -3365,7 +3365,7 @@
                   "anyOf": [
                     {
                       "title": "StatisticsCollection",
-                      "description": "Groups one or more Statistics nodes for an instance variable. A typical use is a dataset-level collection holding row-count / mean / stddev Statistics for each measured variable.",
+                      "description": "Groups one or more Statistics or CategoryStatistics nodes for an instance variable. A typical use is a collection holding count / mean / stddev Statistics for a variable, with a CategoryStatistics for each category of its values.",
                       "type": "object",
                       "properties": {
                         "@id": {
@@ -3388,12 +3388,12 @@
                         },
                         "cdif:hasStatistics": {
                           "type": "array",
-                          "description": "Statistics nodes carried by this collection (inline or @id-ref). cdif: namespaced and target-suffixed because the DDI-CDI cdi:has association is polymorphic.",
+                          "description": "Statistics and CategoryStatistics nodes carried by this collection (inline or @id-ref). cdif: namespaced and target-suffixed because the DDI-CDI cdi:has association is polymorphic.",
                           "items": {
                             "anyOf": [
                               {
                                 "title": "Statistics",
-                                "description": "A named bundle of one or more Statistic value objects for an instance variable, optionally weighted, optionally broken down by Category.",
+                                "description": "A named bundle of one or more Statistic value objects for an instance variable, optionally weighted. A per-category result is a CategoryStatistics, a sibling of this node in the same StatisticsCollection, not a property of it.",
                                 "type": "object",
                                 "properties": {
                                   "@id": {
@@ -3461,84 +3461,94 @@
                                     "minItems": 1
                                   },
                                   "cdif:hasCategoryStatistics": {
-                                    "type": "array",
-                                    "description": "CategoryStatistics entries breaking this Statistics bundle down by Category. cdif: namespaced and target-suffixed because the DDI-CDI cdi:has association is polymorphic.",
-                                    "items": {
-                                      "title": "CategoryStatistics",
-                                      "description": "Statistics for a specific Category of an instance variable within a data set.",
-                                      "type": "object",
-                                      "properties": {
-                                        "@id": {
-                                          "type": "string",
-                                          "description": "Identifier for this CategoryStatistics node."
-                                        },
-                                        "@type": {
-                                          "type": "array",
-                                          "items": {
-                                            "type": "string"
-                                          },
-                                          "contains": {
-                                            "const": "cdi:CategoryStatistics"
-                                          },
-                                          "minItems": 1
-                                        },
-                                        "cdif:for": {
-                                          "$ref": "#/$defs/cdifConceptOrTermOrString",
-                                          "description": "The category this CategoryStatistics is for: a string, a defined term, a skos:Concept, or an @id reference to one."
-                                        },
-                                        "cdif:typeOfStatistic": {
-                                          "$ref": "#/$defs/cdifConceptOrTermOrString",
-                                          "description": "Controlled-vocabulary entry naming the kind of statistic."
-                                        },
-                                        "cdif:statistic": {
-                                          "type": "array",
-                                          "description": "Per-category Statistic value objects.",
-                                          "items": {
-                                            "title": "Statistic",
-                                            "description": "DDI-CDI Statistic dataType — a single computed value (mean, count, median, etc.). A value object with no identity; appears inline inside a cdif:statistic array.",
-                                            "type": "object",
-                                            "properties": {
-                                              "cdif:computationBase": {
-                                                "type": "string",
-                                                "enum": [
-                                                  "MissingOnly",
-                                                  "Total",
-                                                  "ValidOnly"
-                                                ],
-                                                "description": "The cases included in determining the statistic — Total (all cases, valid and missing), ValidOnly (valid values only), MissingOnly (invalid cases only)."
-                                              },
-                                              "cdif:content": {
-                                                "type": "number",
-                                                "description": "The value of the statistic expressed as a real number."
-                                              },
-                                              "cdif:isWeighted": {
-                                                "type": "boolean",
-                                                "default": false,
-                                                "description": "True if the statistic was computed using a weighting variable."
-                                              },
-                                              "cdif:typeOfNumericValue": {
-                                                "type": "string",
-                                                "description": "The type of numeric value carried in cdif:content — decimal, float, or double."
-                                              }
-                                            }
-                                          },
-                                          "minItems": 1
-                                        },
-                                        "cdif:hasWeight": {
-                                          "$ref": "#/$defs/ObjectReference",
-                                          "description": "The InstanceVariable whose values were used as weights, as an @id reference to a variable declared in schema:variableMeasured."
-                                        }
-                                      },
-                                      "required": [
-                                        "@type",
-                                        "cdif:for",
-                                        "cdif:statistic"
-                                      ]
-                                    }
+                                    "not": {}
                                   }
                                 },
                                 "required": [
                                   "@type",
+                                  "cdif:statistic"
+                                ]
+                              },
+                              {
+                                "title": "CategoryStatistics",
+                                "description": "Statistics for a specific Category of an instance variable within a data set. A specialization of Statistics: it carries every Statistics property and adds cdif:for, the category the values are for.",
+                                "type": "object",
+                                "properties": {
+                                  "@id": {
+                                    "type": "string",
+                                    "description": "Identifier for this CategoryStatistics node."
+                                  },
+                                  "@type": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    },
+                                    "contains": {
+                                      "const": "cdi:CategoryStatistics"
+                                    },
+                                    "minItems": 1
+                                  },
+                                  "cdif:for": {
+                                    "$ref": "#/$defs/cdifConceptOrTermOrString",
+                                    "description": "The category this CategoryStatistics is for- a string, a defined term, a skos:Concept, or an @id reference to one."
+                                  },
+                                  "cdif:typeOfStatistic": {
+                                    "$ref": "#/$defs/cdifConceptOrTermOrString",
+                                    "description": "Controlled-vocabulary entry naming the kind of statistic."
+                                  },
+                                  "cdif:statistic": {
+                                    "type": "array",
+                                    "description": "Per-category Statistic value objects.",
+                                    "items": {
+                                      "title": "Statistic",
+                                      "description": "DDI-CDI Statistic dataType — a single computed value (mean, count, median, etc.). A value object with no identity; appears inline inside a cdif:statistic array.",
+                                      "type": "object",
+                                      "properties": {
+                                        "cdif:computationBase": {
+                                          "type": "string",
+                                          "enum": [
+                                            "MissingOnly",
+                                            "Total",
+                                            "ValidOnly"
+                                          ],
+                                          "description": "The cases included in determining the statistic — Total (all cases, valid and missing), ValidOnly (valid values only), MissingOnly (invalid cases only)."
+                                        },
+                                        "cdif:content": {
+                                          "type": "number",
+                                          "description": "The value of the statistic expressed as a real number."
+                                        },
+                                        "cdif:isWeighted": {
+                                          "type": "boolean",
+                                          "default": false,
+                                          "description": "True if the statistic was computed using a weighting variable."
+                                        },
+                                        "cdif:typeOfNumericValue": {
+                                          "type": "string",
+                                          "description": "The type of numeric value carried in cdif:content — decimal, float, or double."
+                                        }
+                                      }
+                                    },
+                                    "minItems": 1
+                                  },
+                                  "cdif:hasWeight": {
+                                    "$ref": "#/$defs/ObjectReference",
+                                    "description": "The InstanceVariable whose values were used as weights, as an @id reference to a variable declared in schema:variableMeasured."
+                                  },
+                                  "cdif:appliesTo": {
+                                    "type": "array",
+                                    "description": "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this CategoryStatistics summarizes. As on Statistics, used only inside a StatisticsCollection that indexes more than one variable.",
+                                    "items": {
+                                      "$ref": "#/$defs/ObjectReference"
+                                    },
+                                    "minItems": 1
+                                  },
+                                  "cdif:hasCategoryStatistics": {
+                                    "not": {}
+                                  }
+                                },
+                                "required": [
+                                  "@type",
+                                  "cdif:for",
                                   "cdif:statistic"
                                 ]
                               },

@@ -11,392 +11,505 @@
     "sf": "http://www.opengis.net/ont/sf#",
     "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cdif": "https://w3id.org/cdif/",
-    "csvw": "http://www.w3.org/ns/csvw#",
     "skos": "http://www.w3.org/2004/02/skos/core#",
-    "ada": "https://ada.astromat.org/metadata/",
-    "xas": "https://ada.astromat.org/metadata/xas/",
-    "nxs": "https://manual.nexusformat.org/classes/"
+    "xas": "https://w3id.org/cdif/xas/",
+    "nxs": "https://manual.nexusformat.org/classes/",
+    "ex": "https://example.org/"
   },
-  "@id": "xas:fe_c3d.001",
+  "@id": "ex:fe_c3d.001",
   "@type": [
     "schema:Dataset",
     "schema:Product"
   ],
-  "schema:contentUrl": "https://millenia.cars.aps.anl.gov/nxxas/MultiSpectrumFiles/FeXAS.nxs",
+  "schema:name": "X-ray fluorescence spectra for K edge, Iron c3d",
   "schema:description": "HDF5 file declared to conform with NEXUS NXxas application definition; the described data is one NEXUS entry in this file, which contains 26 total spectra, each as separate NEXUS entry",
+  "schema:identifier": "https://doi.org/10.xxxxx/fe_c3d001",
+  "schema:dateModified": "2024-01-01",
+  "schema:license": [
+    {
+      "@id": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
   "schema:distribution": [
     {
       "@type": [
         "schema:DataDownload",
-        "cdi:StructuredDataset"
+        "cdi:StructuredDataSet"
+      ],
+      "schema:contentUrl": "https://millenia.cars.aps.anl.gov/nxxas/MultiSpectrumFiles/FeXAS.nxs",
+      "schema:description": "NeXus/HDF5 file. This record describes the entry /Fe_c3d.001; each locator is the absolute path of an array in the file.",
+      "schema:encodingFormat": [
+        "application/x-hdf5"
+      ],
+      "schema:contentSize": "2.7 MB",
+      "spdx:checksum": {
+        "@type": [
+          "spdx:Checksum"
+        ],
+        "spdx:algorithm": "SHA256",
+        "spdx:checksumValue": "d120698cd72a70f437c7860fd7fd66eb5c5007a0ac0e68d643d6a4b37b185ca5"
+      },
+      "dcterms:conformsTo": [
+        {
+          "@id": "nxs:applications/NXxas.html"
+        }
+      ],
+      "cdif:hasPhysicalMapping": [
+        {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
+          "cdif:locator": "/Fe_c3d.001/scan/data",
+          "cdif:index": 0,
+          "cdif:physicalDataType": "float64",
+          "cdif:formatsInstanceVariable": {
+            "@id": "ex:var/energy"
+          }
+        },
+        {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
+          "cdif:locator": "/Fe_c3d.001/scan/data",
+          "cdif:index": 1,
+          "cdif:physicalDataType": "float64",
+          "cdif:formatsInstanceVariable": {
+            "@id": "ex:var/tscaler"
+          }
+        },
+        {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
+          "cdif:locator": "/Fe_c3d.001/scan/data",
+          "cdif:index": 2,
+          "cdif:physicalDataType": "float64",
+          "cdif:formatsInstanceVariable": {
+            "@id": "ex:var/i0"
+          }
+        },
+        {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
+          "cdif:locator": "/Fe_c3d.001/scan/data",
+          "cdif:index": 3,
+          "cdif:physicalDataType": "float64",
+          "cdif:formatsInstanceVariable": {
+            "@id": "ex:var/i1"
+          }
+        },
+        {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
+          "cdif:locator": "/Fe_c3d.001/scan/data",
+          "cdif:index": 4,
+          "cdif:physicalDataType": "float64",
+          "cdif:formatsInstanceVariable": {
+            "@id": "ex:var/i2"
+          }
+        },
+        {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
+          "cdif:locator": "/Fe_c3d.001/scan/data",
+          "cdif:index": 5,
+          "cdif:physicalDataType": "float64",
+          "cdif:formatsInstanceVariable": {
+            "@id": "ex:var/sum_outputcounts"
+          }
+        },
+        {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
+          "cdif:locator": "/Fe_c3d.001/scan/data",
+          "cdif:index": 6,
+          "cdif:physicalDataType": "float64",
+          "cdif:formatsInstanceVariable": {
+            "@id": "ex:var/sum_fe_ka"
+          }
+        },
+        {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
+          "cdif:locator": "/Fe_c3d.001/scan/data",
+          "cdif:index": 7,
+          "cdif:physicalDataType": "float64",
+          "cdif:formatsInstanceVariable": {
+            "@id": "ex:var/outputcounts_mca1"
+          }
+        },
+        {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
+          "cdif:locator": "/Fe_c3d.001/scan/data",
+          "cdif:index": 8,
+          "cdif:physicalDataType": "float64",
+          "cdif:formatsInstanceVariable": {
+            "@id": "ex:var/outputcounts_mca2"
+          }
+        },
+        {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
+          "cdif:locator": "/Fe_c3d.001/instrument/monochromator/energy",
+          "cdif:physicalDataType": "float64",
+          "cdif:formatsInstanceVariable": {
+            "@id": "ex:var/energy"
+          }
+        },
+        {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
+          "cdif:locator": "/Fe_c3d.001/instrument/i0/data",
+          "cdif:physicalDataType": "float64",
+          "cdif:formatsInstanceVariable": {
+            "@id": "ex:var/i0"
+          }
+        },
+        {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
+          "cdif:locator": "/Fe_c3d.001/instrument/ifluor/data",
+          "cdif:physicalDataType": "float64",
+          "cdif:formatsInstanceVariable": {
+            "@id": "ex:var/ifluor"
+          }
+        },
+        {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
+          "cdif:locator": "/Fe_c3d.001/data/mufluor",
+          "cdif:physicalDataType": "float64",
+          "cdif:formatsInstanceVariable": {
+            "@id": "ex:var/mufluor"
+          }
+        }
       ],
       "cdif:isStructuredBy": {
-        "@id": "xas:fec3d001RawData",
+        "@id": "ex:struct/fe_c3d.001_raw",
         "@type": [
           "cdi:WideDataStructure"
         ],
-        "cdifq:nColumns": 9,
-        "cdifq:nRows": 443,
+        "schema:name": "raw scan data",
+        "schema:description": "The raw scan array /Fe_c3d.001/scan/data: 443 rows (one per energy step) by 35 columns. The first nine columns are described here.",
         "cdif:hasDataStructureComponent": [
           {
             "@type": [
               "cdi:IdentifierComponent"
             ],
-            "cdi:has_ValueMappingPosition": 0,
-            "cdi:name": "energy",
             "cdif:isDefinedByRepresentedVariable": {
-              "@id": "xas:Monochromator_Energy_Variable"
+              "@id": "ex:rv/energy",
+              "@type": [
+                "cdi:RepresentedVariable"
+              ],
+              "schema:name": "energy",
+              "cdif:usesConcept": [
+                {
+                  "@id": "xas:monochromatorenergy"
+                }
+              ]
             }
           },
           {
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdi:has_ValueMappingPosition": 1,
-            "cdi:name": "tscaler",
             "cdif:isDefinedByRepresentedVariable": {
-              "@id": "xas:tscaler_Variable"
+              "@id": "ex:rv/tscaler",
+              "@type": [
+                "cdi:RepresentedVariable"
+              ],
+              "schema:name": "tscaler"
             }
           },
           {
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdi:has_ValueMappingPosition": 2,
-            "cdi:name": "i0",
             "cdif:isDefinedByRepresentedVariable": {
-              "@id": "xas:Incident_Intensity_Variable"
+              "@id": "ex:rv/i0",
+              "@type": [
+                "cdi:RepresentedVariable"
+              ],
+              "schema:name": "i0",
+              "cdif:usesConcept": [
+                {
+                  "@id": "xas:incidentintensity"
+                }
+              ]
             }
           },
           {
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdi:has_ValueMappingPosition": 3,
-            "cdi:name": "i1",
             "cdif:isDefinedByRepresentedVariable": {
-              "@id": "xas:i1_Variable"
+              "@id": "ex:rv/i1",
+              "@type": [
+                "cdi:RepresentedVariable"
+              ],
+              "schema:name": "i1"
             }
           },
           {
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdi:has_ValueMappingPosition": 4,
-            "cdi:name": "i2",
             "cdif:isDefinedByRepresentedVariable": {
-              "@id": "xas:i2_Variable"
+              "@id": "ex:rv/i2",
+              "@type": [
+                "cdi:RepresentedVariable"
+              ],
+              "schema:name": "i2"
             }
           },
           {
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdi:has_ValueMappingPosition": 5,
-            "cdi:name": "sum_outputcounts",
             "cdif:isDefinedByRepresentedVariable": {
-              "@id": "xas:sum_outputcounts_Variable"
+              "@id": "ex:rv/sum_outputcounts",
+              "@type": [
+                "cdi:RepresentedVariable"
+              ],
+              "schema:name": "sum_outputcounts"
             }
           },
           {
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdi:has_ValueMappingPosition": 6,
-            "cdi:name": "sum_fe_ka",
             "cdif:isDefinedByRepresentedVariable": {
-              "@id": "xas:sum_fe_ka_Variable"
+              "@id": "ex:rv/sum_fe_ka",
+              "@type": [
+                "cdi:RepresentedVariable"
+              ],
+              "schema:name": "sum_fe_ka"
             }
           },
           {
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdi:has_ValueMappingPosition": 7,
-            "cdi:name": "outputcounts_mca1",
             "cdif:isDefinedByRepresentedVariable": {
-              "@id": "xas:outputcounts_mcal_Variable"
+              "@id": "ex:rv/outputcounts_mca1",
+              "@type": [
+                "cdi:RepresentedVariable"
+              ],
+              "schema:name": "outputcounts_mca1"
             }
           },
           {
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdi:has_ValueMappingPosition": 8,
-            "cdi:name": "outputcounts_mca2",
             "cdif:isDefinedByRepresentedVariable": {
-              "@id": "xas:outputcounts_mca2_Variable"
+              "@id": "ex:rv/outputcounts_mca2",
+              "@type": [
+                "cdi:RepresentedVariable"
+              ],
+              "schema:name": "outputcounts_mca2"
             }
           }
-        ],
-        "cdif:isDefinedByRepresentedVariable": {
-          "@id": "xas:Raw_Data_Variable",
-          "@type": [
-            "cdi:InstanceVariable",
-            "schema:PropertyValue"
-          ],
-          "schema:alternateName": [
-            "raw data array"
-          ],
-          "schema:name": "data"
-        },
-        "schema:description": "this is the raw data in an array, represented here as a 35 column table with 443 rows",
-        "schema:name": "data"
-      },
-      "cdi:allowsDuplicates": false,
-      "cdi:has_LocatorMapping": [
-        {
-          "@type": [
-            "cdi:LocatorMapping"
-          ],
-          "cdifq:length": 443,
-          "cdi:formats": {
-            "@id": "xas:Monochromator_Energy_Variable",
-            "@type": [
-              "cdi:InstanceVariable",
-              "schema:PropertyValue"
-            ],
-            "schema:maxValue": 7380.83,
-            "schema:minValue": 7052,
-            "schema:name": "energy",
-            "schema:propertyID": [
-              {"@id": "xas:Monochromator_Energy"}
-            ],
-            "schema:unitText": "eV",
-            "schema:alternateName": [
-              "Monochromator energy",
-              "mono energy"
-            ]
-          },
-          "cdif:locator": "Fe_c3d.001/instrument/monochromator/energy"
-        },
-        {
-          "@type": [
-            "cdi:LocatorMapping"
-          ],
-          "cdi:formats": {
-            "@id": "xas:Incident_Intensity_Variable",
-            "@type": [
-              "cdi:InstanceVariable",
-              "schema:PropertyValue"
-            ],
-            "schema:alternateName": "Monitor intensity",
-            "schema:name": "i0",
-            "schema:propertyID": {"@id": "xas:Incident_Intensity"},
-            "schema:unitText": "counts"
-          },
-          "cdif:locator": "Fe_c3d.001/instrument/i0/data"
-        },
-        {
-          "@type": [
-            "cdi:LocatorMapping"
-          ],
-          "cdi:formats": {
-            "@id": "xas:Fluorescence_Intensity_Variable",
-            "@type": [
-              "cdi:InstanceVariable",
-              "schema:PropertyValue"
-            ],
-            "schema:alternateName": [
-              "fluorescence intensity"
-            ],
-            "schema:name": "ifluor",
-            "schema:propertyID": [
-              {"@id": "xas:Fluorescence_Intensity"}
-            ],
-            "schema:unitText": "counts"
-          },
-          "cdif:locator": "Fe_c3d.001/instrument/ifluor/data"
-        },
-        {
-          "@type": [
-            "cdi:LocatorMapping"
-          ],
-          "cdifq:shape": [
-            443,
-            9
-          ],
-          "cdi:formats": {
-            "@id": "xas:Raw_Data_Variable",
-            "@type": [
-              "cdi:InstanceVariable",
-              "schema:PropertyValue"
-            ],
-            "schema:alternateName": [
-              "raw data array"
-            ],
-            "schema:name": "data"
-          },
-          "cdif:locator": "Fe_c3d.001/scan/data"
-        }
-      ],
-      "dcterms:conformsTo": [
-        {
-          "@id": "https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/spec.md"
-        }
-      ],
-      "schema:contentSize": "30 kb",
-      "schema:contentUrl": "https://github.com/XraySpectroscopy/XASDataLibrary/blob/master/data/Se/Se_Na2SeO4_rt_01.xdi",
-      "schema:description": "Distribution = PhysicalDataSet text file conformant with XDI specification",
-      "schema:encodingFormat": [
-        "text/plain"
-      ]
+        ]
+      }
     }
   ],
-  "schema:identifier": "https://doi.org/10.xxxxx/fe_c3d001",
-  "schema:name": "X-ray fluorescence spectra for K edge, Iron c3d",
   "schema:variableMeasured": [
     {
-      "@id": "xas:Monochromator_Energy_Variable",
+      "@id": "ex:var/energy",
       "@type": [
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:maxValue": 7380.83,
-      "schema:minValue": 7052,
       "schema:name": "energy",
-      "schema:propertyID": [
-        {"@id": "xas:Monochromator_Energy"}
-      ],
-      "schema:unitText": "eV",
       "schema:alternateName": [
         "Monochromator energy",
         "mono energy"
       ],
-      "cdif:usesConcept": [
-        {
-          "@id": "xas:Monochromator_Energy"
-        }
-      ]
-    },
-    {
-      "@id": "xas:Incident_Intensity_Variable",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:alternateName": [
-        "Monitor intensity"
-      ],
-      "schema:name": "i0",
+      "schema:description": "The energy selected by the X-ray monochromator and delivered to the sample during the scan.",
+      "schema:unitText": "eV",
+      "schema:minValue": 7052,
+      "schema:maxValue": 7380.83,
+      "cdif:physicalDataType": "float64",
       "schema:propertyID": [
-        {"@id": "xas:Incident_Intensity"}
-      ],
-      "schema:unitText": "counts",
-      "cdif:usesConcept": [
         {
-          "@id": "xas:Incident_Intensity"
+          "@id": "xas:monochromatorenergy"
         }
-      ]
+      ],
+      "cdif:isDefinedByRepresentedVariable": {
+        "@id": "ex:rv/energy"
+      }
     },
     {
-      "@id": "xas:Fluorescence_Intensity_Variable",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:alternateName": [
-        "fluorescence intensity"
-      ],
-      "schema:name": "ifluor",
-      "schema:propertyID": [
-        {"@id": "xas:Fluorescence_Intensity"}
-      ],
-      "schema:unitText": "counts",
-      "cdif:usesConcept": [
-        {
-          "@id": "xas:Fluorescence_Intensity"
-        }
-      ]
-    },
-    {
-      "@id": "xas:Raw_Data_Variable",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:alternateName": [
-        "raw data array"
-      ],
-      "schema:name": "data"
-    },
-    {
+      "@id": "ex:var/tscaler",
       "@type": [
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
       "schema:name": "tscaler",
-      "cdif:usesConcept": [
-        {
-          "@id": "xas:tscaler"
-        }
-      ],
-      "@id": "xas:tscaler_IV"
+      "schema:description": "Values recorded under the column label tscaler in the raw scan array.",
+      "cdif:physicalDataType": "float64",
+      "cdif:isDefinedByRepresentedVariable": {
+        "@id": "ex:rv/tscaler"
+      }
     },
     {
+      "@id": "ex:var/i0",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "i0",
+      "schema:alternateName": [
+        "Monitor intensity"
+      ],
+      "schema:description": "The measured X-ray intensity before it interacts with the sample.",
+      "schema:unitText": "counts",
+      "cdif:physicalDataType": "float64",
+      "schema:propertyID": [
+        {
+          "@id": "xas:incidentintensity"
+        }
+      ],
+      "cdif:isDefinedByRepresentedVariable": {
+        "@id": "ex:rv/i0"
+      }
+    },
+    {
+      "@id": "ex:var/i1",
       "@type": [
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
       "schema:name": "i1",
-      "cdif:usesConcept": [
-        {
-          "@id": "xas:i1_Variable"
-        }
-      ],
-      "@id": "xas:i1_IV"
+      "schema:description": "Values recorded under the column label i1 in the raw scan array.",
+      "cdif:physicalDataType": "float64",
+      "cdif:isDefinedByRepresentedVariable": {
+        "@id": "ex:rv/i1"
+      }
     },
     {
+      "@id": "ex:var/i2",
       "@type": [
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
       "schema:name": "i2",
-      "cdif:usesConcept": [
-        {
-          "@id": "xas:i2_Variable"
-        }
-      ],
-      "@id": "xas:i2_IV"
+      "schema:description": "Values recorded under the column label i2 in the raw scan array.",
+      "cdif:physicalDataType": "float64",
+      "cdif:isDefinedByRepresentedVariable": {
+        "@id": "ex:rv/i2"
+      }
     },
     {
+      "@id": "ex:var/sum_outputcounts",
       "@type": [
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "sum outputcounts",
-      "cdif:usesConcept": [
-        {
-          "@id": "xas:sum_outputcounts"
-        }
-      ],
-      "@id": "xas:sum_outputcounts_IV"
+      "schema:name": "sum_outputcounts",
+      "schema:description": "Values recorded under the column label sum_outputcounts in the raw scan array.",
+      "cdif:physicalDataType": "float64",
+      "cdif:isDefinedByRepresentedVariable": {
+        "@id": "ex:rv/sum_outputcounts"
+      }
     },
     {
+      "@id": "ex:var/sum_fe_ka",
       "@type": [
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "outputcounts mcal",
-      "cdif:usesConcept": [
-        {
-          "@id": "xas:outputcounts_mcal"
-        }
-      ],
-      "@id": "xas:outputcounts_mcal_IV"
+      "schema:name": "sum_fe_ka",
+      "schema:description": "Values recorded under the column label sum_fe_ka in the raw scan array. The same values are stored separately as ifluor.",
+      "cdif:physicalDataType": "float64",
+      "cdif:isDefinedByRepresentedVariable": {
+        "@id": "ex:rv/sum_fe_ka"
+      }
     },
     {
+      "@id": "ex:var/outputcounts_mca1",
       "@type": [
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "outputcounts mca2",
-      "cdif:usesConcept": [
+      "schema:name": "outputcounts_mca1",
+      "schema:description": "Values recorded under the column label outputcounts_mca1 in the raw scan array.",
+      "cdif:physicalDataType": "float64",
+      "cdif:isDefinedByRepresentedVariable": {
+        "@id": "ex:rv/outputcounts_mca1"
+      }
+    },
+    {
+      "@id": "ex:var/outputcounts_mca2",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "outputcounts_mca2",
+      "schema:description": "Values recorded under the column label outputcounts_mca2 in the raw scan array.",
+      "cdif:physicalDataType": "float64",
+      "cdif:isDefinedByRepresentedVariable": {
+        "@id": "ex:rv/outputcounts_mca2"
+      }
+    },
+    {
+      "@id": "ex:var/ifluor",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "ifluor",
+      "schema:alternateName": [
+        "fluorescence intensity"
+      ],
+      "schema:description": "X-ray intensity emitted by the sample due to fluorescence, following absorption of incident X-rays.",
+      "schema:unitText": "counts",
+      "cdif:physicalDataType": "float64",
+      "schema:propertyID": [
         {
-          "@id": "xas:outputcounts_mca2"
+          "@id": "xas:fluorescenceintensity"
         }
       ],
-      "@id": "xas:outputcounts_mca2_IV"
+      "cdif:usesConcept": [
+        {
+          "@id": "xas:fluorescenceintensity"
+        }
+      ]
+    },
+    {
+      "@id": "ex:var/mufluor",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Fluorescence absorption coefficient",
+      "schema:alternateName": [
+        "mufluor"
+      ],
+      "schema:description": "Ratio of the fluorescence intensity (ifluor) to the incident intensity (i0).",
+      "cdif:physicalDataType": "float64",
+      "schema:propertyID": [
+        {
+          "@id": "xas:fluorescenceabsorptioncoefficient"
+        }
+      ],
+      "cdif:usesConcept": [
+        {
+          "@id": "xas:fluorescenceabsorptioncoefficient"
+        }
+      ]
     }
   ],
   "schema:subjectOf": {
@@ -422,15 +535,9 @@
         "@id": "https://w3id.org/cdif/data_structure/2.0"
       }
     ],
-    "@id": "xas:fe_c3d.001_metadata",
+    "@id": "ex:fe_c3d.001_metadata",
     "schema:about": {
-      "@id": "xas:fe_c3d.001"
+      "@id": "ex:fe_c3d.001"
     }
-  },
-  "schema:dateModified": "2024-01-01",
-  "schema:license": [
-    {
-      "@id": "https://creativecommons.org/licenses/by/4.0/"
-    }
-  ]
+  }
 }
